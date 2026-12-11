@@ -5,7 +5,7 @@ Flexible Voiceover Generator for gadget-review-studio.
 Engines:
   - gemini (Default / Recommended): Auto Google AI Studio Gemini TTS API with
     Primary -> Secondary API key fallback (loaded from
-    %USERPROFILE_ESCAPED%\\.gemini\\config\\shared\\gemini_tts.env).
+    C:\\Users\\wiroa\\.gemini\\config\\shared\\gemini_tts.env).
     Never silently downgrades to edge-tts.
   - edge (Explicit opt-in only): Free local Microsoft edge-tts fallback.
 
@@ -29,7 +29,7 @@ import urllib.request
 import wave
 from pathlib import Path
 
-ENV_PATH = r"%USERPROFILE%\.gemini\config\shared\gemini_tts.env"
+ENV_PATH = r"C:\Users\wiroa\.gemini\config\shared\gemini_tts.env"
 MODELS_PRIORITY = [
     "gemini-3.8-flash-tts",
     "gemini-3.1-flash-tts-preview",

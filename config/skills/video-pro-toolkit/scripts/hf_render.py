@@ -176,6 +176,16 @@ def main() -> int:
         action="store_true",
         help="Render with transparent background (use .webm or .mov output)",
     )
+    parser.add_argument(
+        "--font-preset",
+        default=None,
+        help="Optional Text Style Preset ID from data/thai_google_fonts.json (e.g. viral_double_stroke, sports_impact_glow, brush_dramatic, creator_condensed, editorial_serif)",
+    )
+    parser.add_argument(
+        "--google-font",
+        default=None,
+        help="Optional Thai Google Font name from data/thai_google_fonts.json (overrides preset/theme display font, e.g. 'Sriracha', 'Mitr', 'Chakra Petch')",
+    )
     parser.add_argument("--quality", default="standard", choices=["draft", "standard", "high"])
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", required=True, help="Output video path (.mp4 or .webm)")
@@ -241,6 +251,51 @@ def main() -> int:
         "props": props,
     }
 
+    # Optional Font & Text Style Preset injection (from data/thai_google_fonts.json)
+    extra_head_html = ""
+    if args.font_preset or args.google_font:
+        cat_path = SCRIPT_DIR.parent / "data" / "thai_google_fonts.json"
+        if cat_path.exists():
+            cat = json.loads(cat_path.read_text(encoding="utf-8"))
+            specs = []
+            chosen_font = None
+            effect_css = ""
+            if args.font_preset:
+                for pr in cat.get("presets", []):
+                    if pr["id"] == args.font_preset:
+                        specs.extend(pr.get("google_specs", []))
+                        chosen_font = pr.get("default_font")
+                        et = pr.get("effect_type", "")
+                        if et == "neon_red_impact":
+                            effect_css = "h1, .split-left, .split-right, .w-line1, .cta-title { text-shadow: 0 0 14px rgba(255,30,30,0.9), 0 0 28px rgba(220,38,38,0.75), 0 6px 18px rgba(0,0,0,0.85) !important; }"
+                        elif et == "double_stroke_fire":
+                            effect_css = "h1, .split-left, .split-right, .w-line1, .cta-title { -webkit-text-stroke: 3px #111111; paint-order: stroke fill; filter: drop-shadow(0 0 8px #F97316) drop-shadow(0 4px 10px rgba(0,0,0,0.8)); }"
+                        elif et == "variety_brush_glow":
+                            effect_css = ".sub-model, .w-line2, .label-sub { font-family: 'Sriracha', cursive !important; text-shadow: 0 6px 18px rgba(185,28,28,0.75) !important; }"
+                        elif et == "tricolor_business_hook":
+                            effect_css = "h1, .split-left, .cta-title { color: #F5D042 !important; } .hl, .sub-model, .split-right { color: #EF4444 !important; } .w-line2, .cta-sub { color: #FFFFFF !important; }"
+                        elif et == "ecommerce_ribbon_sticker":
+                            effect_css = "h1, .split-left, .split-right, .w-line1, .cta-title { font-style: italic !important; color: #FDE047 !important; -webkit-text-stroke: 4px #111827; paint-order: stroke fill; filter: drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 6px 12px rgba(0,0,0,0.65)); }"
+                        break
+            if args.google_font:
+                for f in cat.get("fonts", []):
+                    if f["name"].lower() == args.google_font.strip().lower():
+                        specs.append(f["google_spec"])
+                        chosen_font = f["name"]
+                        break
+                if not chosen_font:
+                    chosen_font = args.google_font.strip()
+                    specs.append(chosen_font.replace(" ", "+") + ":wght@400;600;700;800")
+            if chosen_font:
+                theme["font_display"] = f"'{chosen_font}', 'Noto Sans Thai', sans-serif"
+            if specs:
+                uniq_specs = list(dict.fromkeys(specs))
+                gf_url = "https://fonts.googleapis.com/css2?" + "&".join(f"family={s}" for s in uniq_specs) + "&display=swap"
+                extra_head_html = (
+                    f'<link rel="stylesheet" href="{gf_url}" />'
+                    f"<style>:root {{ --font-display: {theme['font_display']}; }} body {{ font-family: {theme['font_display']}; }} {effect_css}</style>"
+                )
+
     html = tpl_path.read_text(encoding="utf-8")
     html = (
         html.replace("__WIDTH__", str(w))
@@ -248,6 +303,8 @@ def main() -> int:
         .replace("__DURATION__", str(payload["duration"]))
         .replace("__PAYLOAD_JSON__", json.dumps(payload, ensure_ascii=False))
     )
+    if extra_head_html and "</head>" in html:
+        html = html.replace("</head>", extra_head_html + "\n</head>", 1)
 
     out_path = Path(args.output).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)

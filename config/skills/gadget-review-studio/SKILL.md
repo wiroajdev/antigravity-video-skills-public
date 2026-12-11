@@ -25,9 +25,9 @@ End-to-end realistic gadget & product review video production pipeline in **1080
 
 ## Default Production Engine (`video-pro-toolkit` — Primary)
 
-Per global studio standards, this skill uses **`video-pro-toolkit`** (`%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`) as its core production engine:
+Per global studio standards, this skill uses **`video-pro-toolkit`** (`C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\SKILL.md`) as its core production engine:
 1. **Word-Level Sync & Subtitles (`whisper_sync.py`):** Forced-aligned Thai word timestamps (`.words.json`, `.karaoke.json`, `.srt`) so callouts, feature pointers, price pills, and SFX snap to speech.
-2. **Real SFX (`openverse_assets.py` + `sfx_mixer.py`):** CC0/PDM/BY tech clicks, whooshes, pops, camera shutters, and risers cached in `%USERPROFILE%\.gemini\config\shared\video_assets_cache\` with automatic `CREDITS.md`.
+2. **Real SFX (`openverse_assets.py` + `sfx_mixer.py`):** CC0/PDM/BY tech clicks, whooshes, pops, camera shutters, and risers cached in `C:\Users\wiroa\.gemini\config\shared\video_assets_cache\` with automatic `CREDITS.md`.
 3. **HyperFrames Motion Graphics (`hf_render.py`):** Native Chromium HarfBuzz Thai shaping for all animated overlays using this skill's custom templates in `templates/` and theme tokens in `themes/<theme>.json` (default: `freshz_clean`).
 4. **Static Image & QC Fallback (`scripts/thai_text.py`):** Mandatory `uharfbuzz` + `freetype-py` renderer for static thumbnails (`thumbnail_16x9.png` / `cover_9x16.png`) and Visual QC contact sheets (`stills_grid.jpg`). **NEVER use raw `PIL.ImageDraw.text()` for Thai text.**
 
@@ -82,6 +82,7 @@ Ask the user only for:
 Inspect the product photos & details, consult `themes/` (run `theme_importer.py --list` if needed) and `themes/environment_packs.json`, and present a concise **1-screen Interactive Plan** so the user can choose/confirm everything in one short reply:
 1. **Review Style / Theme Preset (Interactive Choice — recommend 1 + list all installed options):**
    - `freshz_clean` — **FreshZ Clean Thai Tech Review** (Dark Rim Hero + Warm Wood Unbox + Bright Desk + White Pill Badges + Callout Pointers + Cream Outro)
+   - `bright_minimal_prompt` — **Bright Minimal Apple-Style Studio (`Prompt` Font)** (Luminous Ice-White Studio + Pastel Sky-Cyan Aura + Frosted White Glass Spec Cards + `Prompt` Font + Bottom Thai Subtitles, no 9:16 end-screen clutter)
    - `fam_minimal_studio` — **FAM Space Minimalist Studio** (Matte White Desk + Pitch-Black Shadow Backdrop + Top-Down White Desk & Mini Succulent + Tiny Editorial Labels + Calm Cinematic Pacing)
    - `ctr_highspeed_neon` — **Consumer Tech Review High-Speed Neon** (Fast 2s Cuts + Dual Neon/RGB Glow + Dynamic Neon Screen Backdrop + Macro Tilts + Punchy Price/CTA)
    - *(Plus any custom themes added later via `rea-video`!)*
@@ -91,7 +92,7 @@ Inspect the product photos & details, consult `themes/` (run `theme_importer.py 
    - **Length:** **Short Review (`60–90s`, 4–5 Flow clips)** or **Full Review (`2–4 min`, 6–10 Flow clips)**.
    - **Presenter Mode:** **Faceless Pro Review** (default — B-roll + Hands-on + Motion Graphics) or **Optional Talking Head** if the user supplies their own clips.
 4. **Voiceover Option (ask per project):**
-   - **Option A — Auto Gemini TTS API (Recommended):** Automatically call Google AI Studio TTS via `scripts/review_tts.py` using the configured Primary -> Secondary API keys in `%USERPROFILE%\.gemini\config\shared\gemini_tts.env`.
+   - **Option A — Auto Gemini TTS API (Recommended):** Automatically call Google AI Studio TTS via `scripts/review_tts.py` using the configured Primary -> Secondary API keys in `C:\Users\wiroa\.gemini\config\shared\gemini_tts.env`.
    - **Option B — Manual Google AI Studio Web:** Output clean script + Style Direction Prompt for manual generation.
    - **Option C — Own Voiceover (`.wav`/`.mp3`)** or free `edge-tts`.
 

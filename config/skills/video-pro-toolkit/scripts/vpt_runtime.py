@@ -11,7 +11,7 @@ Provides:
 
 Usage in any render script:
     import sys
-    sys.path.insert(0, r"%USERPROFILE_ESCAPED%\\.gemini\\config\\skills\\video-pro-toolkit\\scripts")
+    sys.path.insert(0, r"C:\\Users\\wiroa\\.gemini\\config\\skills\\video-pro-toolkit\\scripts")
     from vpt_runtime import FastClipCache, SubtitleTrack
 
     clips = FastClipCache(base_dir=GRADED_DIR, fps=23.976)

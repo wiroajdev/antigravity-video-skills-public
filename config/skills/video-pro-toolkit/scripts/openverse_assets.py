@@ -30,7 +30,7 @@ import requests
 
 API_BASE = "https://api.openverse.org/v1"
 USER_AGENT = "AntigravityVideoProToolkit/1.0 (https://openverse.org)"
-SHARED_CACHE_DIR = Path(r"%USERPROFILE%\.gemini\config\shared\video_assets_cache")
+SHARED_CACHE_DIR = Path(r"C:\Users\wiroa\.gemini\config\shared\video_assets_cache")
 MANIFEST_FILE = SHARED_CACHE_DIR / "cache_manifest.json"
 
 

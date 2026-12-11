@@ -1,0 +1,150 @@
+{
+  "version": "1.0.0",
+  "description": "Curated 32 Thai Google Fonts catalog + 6 Signature Font x Effect Text Style Presets for video-pro-toolkit (HyperFrames / Chromium HarfBuzz).",
+  "fonts": [
+    { "name": "Kanit", "google_spec": "Kanit:wght@400;600;700;800;900", "category": "clean_sans", "mood": ["tech", "modern", "clean", "ทันสมัย", "คลีน", "เทค"] },
+    { "name": "Anuphan", "google_spec": "Anuphan:wght@400;500;600;700", "category": "clean_sans", "mood": ["editorial", "clean", "minimal", "มินิมอล", "สะอาด", "เอกสาร"] },
+    { "name": "IBM Plex Sans Thai", "google_spec": "IBM+Plex+Sans+Thai:wght@400;500;600;700", "category": "clean_sans", "mood": ["tech", "corporate", "pro", "โปร", "ทางการ"] },
+    { "name": "Prompt", "google_spec": "Prompt:wght@400;600;700;800;900", "category": "clean_sans", "mood": ["geometric", "modern", "bold", "เรขาคณิต", "หัวข้อ"] },
+    { "name": "Noto Sans Thai", "google_spec": "Noto+Sans+Thai:wght@400;600;700;800;900", "category": "clean_sans", "mood": ["neutral", "readable", "universal", "อ่านง่าย", "มาตรฐาน"] },
+    { "name": "Bai Jamjuree", "google_spec": "Bai+Jamjuree:wght@400;600;700", "category": "clean_sans", "mood": ["square", "tech", "sharp", "เหลี่ยม", "เท่"] },
+    { "name": "Sarabun", "google_spec": "Sarabun:wght@400;600;700;800", "category": "clean_sans", "mood": ["classic", "formal", "news", "ข่าว", "ทางการ"] },
+    { "name": "K2D", "google_spec": "K2D:wght@400;600;700;800", "category": "clean_sans", "mood": ["bold", "sports", "impact", "กีฬา", "หนักแน่น"] },
+    { "name": "Athiti", "google_spec": "Athiti:wght@400;600;700", "category": "clean_sans", "mood": ["soft", "friendly", "lifestyle", "ละมุน", "ไลฟ์สไตล์"] },
+    { "name": "Niramit", "google_spec": "Niramit:wght@400;600;700", "category": "clean_sans", "mood": ["neat", "light", "review", "เรียบร้อย", "รีวิว"] },
+    { "name": "Krub", "google_spec": "Krub:wght@400;600;700", "category": "clean_sans", "mood": ["sleek", "friendly", "minimal", "เรียบง่าย", "อบอุ่น"] },
+    { "name": "KoHo", "google_spec": "KoHo:wght@400;600;700", "category": "clean_sans", "mood": ["sleek", "narrow", "modern", "ผอมเพรียว", "โมเดิร์น"] },
+
+    { "name": "Mitr", "google_spec": "Mitr:wght@400;500;600;700", "category": "rounded_friendly", "mood": ["rounded", "viral", "news", "variety", "หัวมน", "วาไรตี้", "ข่าว"] },
+    { "name": "Mali", "google_spec": "Mali:wght@400;600;700", "category": "rounded_friendly", "mood": ["cute", "handwriting", "playful", "น่ารัก", "ลายมือ", "สดใส"] },
+    { "name": "Itim", "google_spec": "Itim", "category": "rounded_friendly", "mood": ["cute", "casual", "snack", "น่ารัก", "เป็นกันเอง"] },
+    { "name": "Pattaya", "google_spec": "Pattaya", "category": "rounded_friendly", "mood": ["retro", "bold", "poster", "วินเทจ", "ป้าย", "หนา"] },
+    { "name": "Kodchasan", "google_spec": "Kodchasan:wght@400;600;700", "category": "rounded_friendly", "mood": ["playful", "casual", "young", "วัยรุ่น", "ขี้เล่น"] },
+    { "name": "Khao", "google_spec": "Pridi:wght@400;600;700", "alias": "Pridi", "category": "editorial_serif", "mood": ["serif", "book", "story", "หนังสือ", "เรื่องเล่า"] },
+
+    { "name": "Sriracha", "google_spec": "Sriracha", "category": "brush_handwriting", "mood": ["brush", "dramatic", "variety", "พู่กัน", "ดราม่า", "ลายมือ"] },
+    { "name": "Charm", "google_spec": "Charm:wght@400;700", "category": "brush_handwriting", "mood": ["calligraphy", "elegant", "thai", "วิจิตร", "ลายมือ", "ไทย"] },
+    { "name": "Charmonman", "google_spec": "Charmonman:wght@400;700", "category": "brush_handwriting", "mood": ["script", "signature", "romantic", "ลายเซ็น", "อ่อนช้อย"] },
+    { "name": "Chonburi", "google_spec": "Chonburi", "category": "brush_handwriting", "mood": ["display", "headline", "vintage", "พาดหัว", "คลาสสิก"] },
+    { "name": "Srisakdi", "google_spec": "Srisakdi:wght@400;700", "category": "brush_handwriting", "mood": ["traditional", "history", "thai", "ประวัติศาสตร์", "โบราณ"] },
+    { "name": "Fahkwang", "google_spec": "Fahkwang:wght@400;600;700", "category": "brush_handwriting", "mood": ["wide", "artsy", "editorial", "อาร์ต", "แฟชั่น"] },
+
+    { "name": "Chakra Petch", "google_spec": "Chakra+Petch:wght@400;600;700", "category": "futuristic_tech", "mood": ["cyber", "sci-fi", "gaming", "sports", "ไซเบอร์", "เกม", "กีฬา"] },
+    { "name": "Playpen Sans Thai", "google_spec": "Playpen+Sans+Thai:wght@400;600;700;800", "category": "rounded_friendly", "mood": ["handwritten", "fun", "vlog", "วล็อก", "สนุก"] },
+    { "name": "Noto Sans Thai Looped", "google_spec": "Noto+Sans+Thai+Looped:wght@400;600;700;800", "category": "clean_sans", "mood": ["looped", "classic", "readable", "มีหัว", "อ่านง่าย"] },
+    { "name": "IBM Plex Sans Thai Looped", "google_spec": "IBM+Plex+Sans+Thai+Looped:wght@400;600;700", "category": "clean_sans", "mood": ["looped", "doc", "news", "สารคดี", "มีหัว"] },
+
+    { "name": "Noto Serif Thai", "google_spec": "Noto+Serif+Thai:wght@400;600;700;800;900", "category": "editorial_serif", "mood": ["luxury", "documentary", "magazine", "หรูหรา", "สารคดี", "นิตยสาร"] },
+    { "name": "Taviraj", "google_spec": "Taviraj:wght@400;600;700;800", "category": "editorial_serif", "mood": ["editorial", "elegant", "book", "นิตยสาร", "สุภาพ"] },
+    { "name": "Trirong", "google_spec": "Trirong:wght@400;600;700;800", "category": "editorial_serif", "mood": ["serif", "formal", "history", "ประวัติศาสตร์", "ทางการ"] },
+    { "name": "Maitree", "google_spec": "Maitree:wght@400;600;700", "category": "editorial_serif", "mood": ["slab", "story", "retro", "เรโทร", "เรื่องเล่า"] },
+    { "name": "Thasadith", "google_spec": "Thasadith:wght@400;700", "category": "editorial_serif", "mood": ["minimal", "thin", "fashion", "แฟชั่น", "มินิมอล"] },
+    { "name": "Oswald", "google_spec": "Oswald:wght@600;700", "category": "condensed_display", "mood": ["condensed", "creator", "numbers", "ตัวสูง", "บีบแคบ", "ครีเอเตอร์"] }
+  ],
+  "presets": [
+    {
+      "id": "clean_tech",
+      "label_th": "1. คลีนเทคพรีเมียม",
+      "label_en": "Clean Tech Minimal",
+      "default_font": "Kanit",
+      "secondary_font": "IBM Plex Mono",
+      "google_specs": ["Kanit:wght@600;700;800", "IBM+Plex+Mono:wght@600;700"],
+      "description": "คลีนคมชัด อ่านง่าย สไตล์รีวิวแกดเจ็ตและเทคสตูดิโอ",
+      "effect_type": "clean_drop_shadow",
+      "sample_line1": "จอ AMOLED 90Hz",
+      "sample_line2": "บางแค่ 8.9mm สเปกจัดเต็ม"
+    },
+    {
+      "id": "creator_condensed",
+      "label_th": "2. ครีเอเตอร์ตัวสูง + ซับกล่องขาว",
+      "label_en": "Creator Condensed + White Pill",
+      "default_font": "Anuphan",
+      "secondary_font": "Oswald",
+      "google_specs": ["Oswald:wght@700", "Anuphan:wght@600;700"],
+      "description": "ตัวเลขเหลืองสูงบีบแคบ + ซับไตเติลกล่องขาวมุมมน สไตล์ครีเอเตอร์เมืองนอก",
+      "effect_type": "condensed_white_pill",
+      "sample_line1": "#2 Wispr Shortcut",
+      "sample_line2": "ฟีเจอร์ลับที่ต้องรู้!"
+    },
+    {
+      "id": "viral_double_stroke",
+      "label_th": "3. ข่าวไวรัลขอบซ้อน 2 ชั้น",
+      "label_en": "Viral News Double-Stroke",
+      "default_font": "Mitr",
+      "secondary_font": "Pattaya",
+      "google_specs": ["Mitr:wght@600;700"],
+      "description": "ตัวหนาหัวมนสีขาว ขอบดำชั้นใน + ขอบนอกไล่สีเหลือง-ส้ม-แดง สไตล์ข่าว/TikTok ไวรัล",
+      "effect_type": "double_stroke_fire",
+      "sample_line1": "\"มือถือ AI ไซส์การ์ด\"",
+      "sample_line2": "พลิกกล้องได้ 180 องศา!"
+    },
+    {
+      "id": "sports_impact_glow",
+      "label_th": "4. พาดหัวกระแทกใจ + แสงนีออน",
+      "label_en": "Sports Impact Neon Glow",
+      "default_font": "Chakra Petch",
+      "secondary_font": "K2D",
+      "google_specs": ["Chakra+Petch:wght@700", "K2D:wght@800"],
+      "description": "ฟอนต์หนาคมตัดสีขาว-แดงเรืองแสงนีออน สไตล์กีฬา/วิเคราะห์เดือด",
+      "effect_type": "neon_red_impact",
+      "sample_line1": "ฟุตบอลไทย",
+      "sample_line2": "พัฒนาไม่ได้!"
+    },
+    {
+      "id": "brush_dramatic",
+      "label_th": "5. วาไรตี้ + ลายมือพู่กันดราม่า",
+      "label_en": "Variety Bold + Brush Script",
+      "default_font": "Mitr",
+      "secondary_font": "Sriracha",
+      "google_specs": ["Mitr:wght@700", "Sriracha"],
+      "description": "หัวข้อหนาหัวมนจับคู่ลายมือพู่กัน + เงาฟุ้งแดง สไตล์บันเทิง/เล่าเรื่อง",
+      "effect_type": "variety_brush_glow",
+      "sample_line1": "ตอนนี้เราเป็นพระเอก",
+      "sample_line2": "ทีวีพูล สเปเชียล"
+    },
+    {
+      "id": "editorial_serif",
+      "label_th": "6. สารคดี / นิตยสารเรียบหรู",
+      "label_en": "Editorial Documentary Serif",
+      "default_font": "Noto Serif Thai",
+      "secondary_font": "Anuphan",
+      "google_specs": ["Noto+Serif+Thai:wght@600;700;800", "Anuphan:wght@500;600"],
+      "description": "ฟอนต์มีเชิงเรียบหรู สง่างาม สไตล์สารคดี Netflix / เรื่องเล่าประวัติศาสตร์",
+      "effect_type": "luxury_editorial",
+      "sample_line1": "ความลับเบื้องหลังดีไซน์",
+      "sample_line2": "THE CARD-SIZED AI ERA"
+    },
+    {
+      "id": "business_tricolor_hook",
+      "label_th": "7. พาดหัว 3 สีสไตล์ธุรกิจ/คอร์ส",
+      "label_en": "Business Tri-Color YouTube Hook",
+      "default_font": "Prompt",
+      "secondary_font": "Anuphan",
+      "google_specs": ["Prompt:wght@500;600;700;800"],
+      "description": "พาดหัว 3 สี เหลืองทอง + ขาว + แดงสด บนพื้นดำด้าน สไตล์คลิปสอน/ธุรกิจ/พอดแคสต์",
+      "effect_type": "tricolor_business_hook",
+      "sample_line1": "วิธีขาย \"อะไรก็ได้\"",
+      "sample_line2": "ให้กับ ใครก็ได้ (คอร์สการขายฉบับเต็ม)"
+    },
+    {
+      "id": "ecommerce_ribbon_sticker",
+      "label_th": "8. ป้ายขายของริบบิ้นหลากสี (Auto โทนสี)",
+      "label_en": "E-Commerce Ribbon Sticker (Auto-Palette)",
+      "default_font": "Kanit",
+      "secondary_font": "Prompt",
+      "google_specs": ["Kanit:ital,wght@0,700;0,800;1,800;1,900", "Prompt:ital,wght@0,700;1,800"],
+      "description": "พาดหัวตัวหนาเอียงขอบสติกเกอร์ + แถบริบบิ้นเอียง + ป้ายติ๊กถูก (ระบบเลือกโทนสีย่อย 6 แบบให้เข้ากับธีมวิดีโออัตโนมัติ)",
+      "effect_type": "ecommerce_ribbon_sticker",
+      "auto_subvariants": {
+        "red_yellow_hot": { "headline": "#FDE047", "stroke": "#111827", "ribbon_bg": "#DC2626", "ribbon_ink": "#FFFFFF", "badge_bg": "#15803D", "best_for": ["flash_sale", "hardware", "deals", "โปรแรง", "งานช่าง"] },
+        "green_fresh": { "headline": "#FFFFFF", "stroke": "#14532D", "ribbon_bg": "#FACC15", "ribbon_ink": "#14532D", "badge_bg": "#16A34A", "best_for": ["garden", "home", "health", "organic", "เกษตร", "บ้านสวน", "สุขภาพ"] },
+        "navy_blue_pro": { "headline": "#FDE047", "stroke": "#0F172A", "ribbon_bg": "#1D4ED8", "ribbon_ink": "#FFFFFF", "badge_bg": "#DC2626", "best_for": ["tech", "gadget", "industrial", "แก็ดเจ็ต", "ไฟฟ้า"] },
+        "orange_shopee": { "headline": "#FFFFFF", "stroke": "#7C2D12", "ribbon_bg": "#EE4D2D", "ribbon_ink": "#FFFFFF", "badge_bg": "#FACC15", "best_for": ["shopee", "viral_review", "affiliate", "ป้ายยา"] },
+        "pink_beauty": { "headline": "#FFFFFF", "stroke": "#831843", "ribbon_bg": "#EC4899", "ribbon_ink": "#FFFFFF", "badge_bg": "#F472B6", "best_for": ["beauty", "skincare", "fashion", "บิวตี้", "สกินแคร์"] },
+        "gold_premium": { "headline": "#FDE047", "stroke": "#09090B", "ribbon_bg": "#18181B", "ribbon_ink": "#FACC15", "badge_bg": "#CA8A04", "best_for": ["luxury", "watch", "premium", "พรีเมียม"] }
+      },
+      "sample_line1": "ลวดตาข่ายถัก",
+      "sample_line2": "ทำรั้วคอกสัตว์ได้"
+    }
+  ]
+}

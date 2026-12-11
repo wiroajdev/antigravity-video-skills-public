@@ -1,0 +1,54 @@
+{
+  "name": "bright_minimal_prompt",
+  "display_name": "Bright Minimal Apple-Style Studio (Prompt Font)",
+  "source_reference": "custom_user_approved",
+  "description": "Airy, luminous Apple-keynote minimal gadget review aesthetic: ice-white studio backdrop with soft pastel sky-cyan & periwinkle ambient aura, frosted white glass spec cards, geometric Thai 'Prompt' typography with vibrant cyan-blue glow highlights, clean floating pills, and crisp bottom Thai subtitles (no YouTube end-screen clutter on 9:16).",
+  "colors": {
+    "bg": "#F4F8FD",
+    "bg_alt": "#EBF3FC",
+    "studio_surface": "#FFFFFF",
+    "rim_accent": "#0284C7",
+    "accent": "#0284C7",
+    "accent_2": "#22D3EE",
+    "card_bg": "rgba(255, 255, 255, 0.90)",
+    "card_border": "rgba(14, 165, 233, 0.30)",
+    "pill_bg": "#FFFFFF",
+    "pill_border": "#0F172A",
+    "ink": "#0F172A",
+    "ink_dark": "#0F172A",
+    "ink_muted": "#475569",
+    "outro_bg": "#F4F8FD",
+    "outro_accent": "#0284C7",
+    "grid_color": "rgba(14, 165, 233, 0.06)"
+  },
+  "typography": {
+    "font_display": "'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "hero_weight": 800,
+    "body_weight": 600,
+    "google_font": "Prompt",
+    "effect_preset": "clean_tech"
+  },
+  "pacing": {
+    "default_aspect": "9:16",
+    "fps": 30,
+    "avg_shot_sec": 3.5,
+    "intro_hook_sec": 4.5,
+    "transition_style": "clean_cut_and_soft_zoom",
+    "include_youtube_end_screen_in_9x16": false
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "bgm_style": "bright minimal ambient electronic / airy apple-style soft pluck",
+    "bgm_duck_db": -22.0,
+    "leading_silence_sec": 0.5,
+    "sfx_palette": ["soft_click", "subtle_whoosh", "minimal_pop"]
+  },
+  "chapters": [
+    { "id": "intro", "label": "HERO", "thai": "เปิดตัวดีไซน์" },
+    { "id": "design", "label": "CAMERA & BUILD", "thai": "กล้องและงานประกอบ" },
+    { "id": "specs", "label": "SPEC BREAKDOWN", "thai": "เจาะลึกสเปก" },
+    { "id": "usage", "label": "IN USE", "thai": "ใช้งานจริง" },
+    { "id": "verdict", "label": "VERDICT", "thai": "สรุปราคาและความคุ้มค่า" }
+  ]
+}

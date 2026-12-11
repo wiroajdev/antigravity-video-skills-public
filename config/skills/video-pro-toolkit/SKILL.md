@@ -19,16 +19,16 @@ description: >
 A centralized, opt-in toolkit designed to elevate every video skill in this workspace **without breaking each skill's unique brand identity**. Each domain skill keeps its own script style, pacing, and color palette, and calls these 3 engines with its theme preset.
 
 ## Directory & Shared Paths
-- **Scripts:** `%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\`
+- **Scripts:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\`
   - `whisper_sync.py` — Module 1: Word-level timestamps, `--script-file` Thai forced alignment, karaoke chunks, SRT, silence gaps
   - `openverse_assets.py` — Module 2: Free CC0/BY SFX & stock image fetcher with keyword relevance scoring + shared cache
   - `hf_render.py` — Module 3: Themeable HyperFrames HTML/GSAP renderer (`--props-file`, `--transparent` WebM/MOV alpha)
   - `sfx_mixer.py` — Module 4: One-command real SFX layer mixer (`bed.wav` + `cues.json` + Openverse SFX -> `bed_pro.wav`)
   - `vpt_runtime.py` — Module 5: Shared Python runtime (`FastClipCache` 4.5x faster sequential reader + `SubtitleTrack` `.karaoke.json` loader)
   - `thai_text.py` — Mandatory HarfBuzz + FreeType Thai renderer for any Pillow/PIL fallback
-- **Templates:** `%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\templates\`
+- **Templates:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\templates\`
   - `title_card.html`, `lower_third.html`, `callout_card.html`, `karaoke_subs.html`
-- **Shared Asset Cache:** `%USERPROFILE%\.gemini\config\shared\video_assets_cache\` (reused across all skills)
+- **Shared Asset Cache:** `C:\Users\wiroa\.gemini\config\shared\video_assets_cache\` (reused across all skills)
 
 > **Windows PowerShell Note:** Invoke HyperFrames via `hyperframes.cmd` (or `hf_render.py`, which handles `.cmd` automatically) because PowerShell ExecutionPolicy blocks `.ps1` shims.
 > **Thai Text Rule:** HyperFrames renders via Chromium HarfBuzz natively (100% accurate Thai vowels/tone marks + emojis). For any Pillow/PIL fallback image or storyboard, ALWAYS use `scripts/thai_text.py` (`thai_text.draw_text`) and NEVER raw `PIL.ImageDraw.text()`.
@@ -40,7 +40,7 @@ A centralized, opt-in toolkit designed to elevate every video skill in this work
 Run immediately after generating voiceover (Gemini TTS / edge-tts) or receiving a user's recorded voiceover / talking-head clip:
 
 ```powershell
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\whisper_sync.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\whisper_sync.py" `
   "path\to\voiceover.wav" --out-dir ".\sync" --lang th --model base --script-file ".\clean_script.txt"
 ```
 
@@ -55,19 +55,19 @@ python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\whisper_sy
 
 ## Module 2 — `openverse_assets.py` (Free Real SFX & Stock Images)
 
-Zero API key required. Filters strictly to safe licenses (`cc0,pdm,by`), prefers `CC0`/`PDM` first, caches in `%USERPROFILE%\.gemini\config\shared\video_assets_cache\`, and appends attribution to `CREDITS.md` in `--dest`.
+Zero API key required. Filters strictly to safe licenses (`cc0,pdm,by`), prefers `CC0`/`PDM` first, caches in `C:\Users\wiroa\.gemini\config\shared\video_assets_cache\`, and appends attribution to `CREDITS.md` in `--dest`.
 
 ```powershell
 # Search without downloading
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\openverse_assets.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\openverse_assets.py" `
   search audio "whoosh" --limit 5
 
 # Fetch best short SFX (<= 4s) into shared cache + copy to project folder
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\openverse_assets.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\openverse_assets.py" `
   fetch audio "deep whoosh" --max-sec 4 --dest ".\assets\sfx" --name sfx_whoosh
 
 # Fetch stock/historical image
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\openverse_assets.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\openverse_assets.py" `
   fetch image "server room dark" --dest ".\assets\images" --name bg_server
 ```
 
@@ -89,25 +89,25 @@ Render pro-grade HTML/CSS/GSAP motion graphics (with spring physics, glassmorphi
 
 ```powershell
 # 1) Chapter / Hook Title Card (9:16)
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
   --template title_card --theme netflix --aspect 9:16 --duration 3.5 `
   --props '{"badge":"CHAPTER 01","title":"เบื้องหลังดีลลับ","subtitle":"ข้อมูลจริง พ.ศ. 2569"}' `
   --output ".\renders\ch01_title.mp4"
 
 # 2) Transparent Lower Third Overlay (.webm with alpha — use --props-file on Windows PowerShell!)
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
   --template lower_third --theme cyber_indigo --aspect 9:16 --duration 4.0 --transparent `
   --props-file ".\props_lower_third.json" `
   --output ".\renders\lt_repo.webm"
 
 # 3) Metric / Price / Gauge Callout Card
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
   --template callout_card --theme shopee --aspect 9:16 --duration 3.0 `
   --props '{"label":"// FLASH SALE","pill":"ลด 50%","value":"฿299","percent":92,"note":"ส่งฟรี มีเก็บเงินปลายทาง"}' `
   --output ".\renders\price_card.mp4"
 
 # 4) Word-Highlight Karaoke Subtitles from Whisper JSON (transparent overlay)
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
   --template karaoke_subs --theme creator_cream --aspect 9:16 --transparent `
   --karaoke-json ".\sync\voiceover.karaoke.json" `
   --output ".\renders\karaoke_subs.webm"
@@ -127,7 +127,7 @@ ffmpeg -y -i base_video.mp4 -c:v libvpx-vp9 -i overlay.webm `
 Layer fetched Openverse SFX files directly onto `bed.wav` at exact `cues.json` timestamps (`boom`, `whoosh`, `slam`, `thunder`, `click`, `pop`) with automatic peak limiting:
 
 ```powershell
-python "%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts\sfx_mixer.py" `
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\sfx_mixer.py" `
   --bed ".\bed.wav" --cues ".\cues.json" --sfx-dir ".\sfx" --out ".\bed_pro.wav"
 ```
 
@@ -136,7 +136,7 @@ Import directly inside any skill's `render_*.py` to avoid rewriting video reader
 
 ```python
 import sys
-sys.path.insert(0, r"%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\scripts")
+sys.path.insert(0, r"C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts")
 from vpt_runtime import FastClipCache, SubtitleTrack
 
 clips = FastClipCache(base_dir=GRADED_DIR, fps=23.976)

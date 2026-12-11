@@ -79,7 +79,7 @@ DEFAULT_KANIT_BOLD = r"C:\Windows\Fonts\Kanit-Bold.ttf"
 DEFAULT_KANIT_FALLBACKS = [
     r"C:\Windows\Fonts\Kanit-Bold.ttf",
     r"C:\Windows\Fonts\Kanit-SemiBold.ttf",
-    r"%USERPROFILE%\AppData\Local\Microsoft\Windows\Fonts\Kanit-Bold.ttf",
+    r"C:\Users\wiroa\AppData\Local\Microsoft\Windows\Fonts\Kanit-Bold.ttf",
     r"C:\Windows\Fonts\leelawdb.ttf",
     r"C:\Windows\Fonts\tahoma.ttf",
 ]

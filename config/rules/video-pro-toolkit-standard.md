@@ -8,14 +8,14 @@ description: Mandatory Video Pro Toolkit (Whisper, Openverse, HyperFrames) produ
 To guarantee consistent, pro-grade video quality across all current and future skills:
 
 ## 1. Default Engine for All Video & Motion Graphics Tasks
-- **ALWAYS use `video-pro-toolkit` (`%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`) as the default production engine** for any video, motion-graphics, or animated-overlay workflow:
+- **ALWAYS use `video-pro-toolkit` (`C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\SKILL.md`) as the default production engine** for any video, motion-graphics, or animated-overlay workflow:
   1. **Word-Level Sync & Subtitles (`scripts/whisper_sync.py`):** Default tool for transcribing voiceovers / talking-head clips into `.words.json`, `.karaoke.json`, `.srt`, and silence gaps.
-  2. **Real SFX & Stock Media (`scripts/openverse_assets.py`):** Default primary source for CC0/PDM/BY sound effects and stock/archival images using the shared cache (`%USERPROFILE%\.gemini\config\shared\video_assets_cache\`) + automatic `CREDITS.md`. Use synthetic Python SFX only as a fallback when offline or when no suitable match exists.
+  2. **Real SFX & Stock Media (`scripts/openverse_assets.py`):** Default primary source for CC0/PDM/BY sound effects and stock/archival images using the shared cache (`C:\Users\wiroa\.gemini\config\shared\video_assets_cache\`) + automatic `CREDITS.md`. Use synthetic Python SFX only as a fallback when offline or when no suitable match exists.
   3. **Motion Graphics & Animated Overlays (`scripts/hf_render.py` / HyperFrames):** Default primary renderer for animated title cards, chapter cards, lower thirds, callout/metric/price cards, and karaoke subtitle overlays (native Chromium HarfBuzz Thai shaping). Keep `thai_text.py` (Pillow + HarfBuzz) for static cover images (`cover_9x16.jpg`) and storyboard QC sheets.
 
 ## 2. Automatic Wiring for Any New Video or Graphics Skill
 - **When creating a new video or motion-graphics Skill:**
-  - Automatically add a **`Default Production Engine (video-pro-toolkit — Primary)`** section in its `SKILL.md` referencing `%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`.
+  - Automatically add a **`Default Production Engine (video-pro-toolkit — Primary)`** section in its `SKILL.md` referencing `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\SKILL.md`.
   - Assign a dedicated `--theme` preset (or custom `--theme-json` palette/font tokens) so the new Skill preserves its own brand identity while sharing the same pro engine.
   - Also follow `thai-text-rendering.md` by copying `thai_text.py` for static image fallbacks.
 - **When installing or running a third-party video/graphics Skill:**
@@ -28,3 +28,15 @@ To guarantee consistent, pro-grade video quality across all current and future s
   - **Mechanical / Everyday Device Cutaway (`cutaway-lab-reel`):** Offer an Emerald Drafting Board cutaway + macro zoom PiP for home appliances, kitchen tools, or mechanical gear.
   - **Thailand Interactive Map & Diorama (`thai-geo-story-reel`):** Offer real Thailand province polygon pan/zoom + distance arcs for Thailand-focused documentaries or regional stories.
 - Always include a **"ไม่ต้องแทรกซีนเสริม (ใช้เฉพาะรูปแบบหลักของสกิลนี้)"** option so the user stays in full control.
+
+## 4. Thai Typography & Text Style Presets (32+ Google Fonts × 8 Effects)
+- **Catalog & Preview Engine:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\data\thai_google_fonts.json` + `scripts/font_catalog.py` (32+ Thai Google Fonts searchable by name/category/mood + 8 Signature Text Style Presets: `clean_tech`, `creator_condensed`, `viral_double_stroke`, `sports_impact_glow`, `brush_dramatic`, `editorial_serif`, `business_tricolor_hook`, `ecommerce_ribbon_sticker`).
+- **Auto-Matched Sub-Variants (`ecommerce_ribbon_sticker`):** Contains 6 theme-matched color sub-variants (`red_yellow_hot`, `green_fresh`, `navy_blue_pro`, `orange_shopee`, `pink_beauty`, `gold_premium`) that the skill automatically selects to match the video's product/category theme (unless the user specifies one).
+- **Interactive Planning (Step 2):** Always offer the **8 Signature Text Style Presets** (and link `data/presets_preview.png` if the user wants to compare). Users can freely mix-and-match any of the 32+ Thai Google Fonts with any Effect via `hf_render.py --font-preset <id> --google-font "<FontName>"`, or request on-demand font specimen previews via `font_catalog.py --search <keyword> --preview-out <png>`.
+
+## 5. Automatic GitHub Backup & Sync (Mandatory After Any Skill/Rule Change)
+- **Whenever any video skill, theme, font preset, script, or rule under `C:\Users\wiroa\.gemini\config\` is added or updated:**
+  1. Run `C:\DailyTalkWith_GemAntigravity\Anti Gravity Video Skill Personal\sync_from_machine.ps1`, then `git add -A`, `git commit`, and `git push` to `antigravity-video-skills-personal`.
+  2. Mirror all public video skills (excluding `html-doc-toc`, caches, `.env`, and any private keys/configs) + `rules/` into `C:\DailyTalkWith_GemAntigravity\Anti Gravity Video Skills Public\config\`, then `git add -A`, `git commit`, and `git push` to `antigravity-video-skills-public`.
+
+
