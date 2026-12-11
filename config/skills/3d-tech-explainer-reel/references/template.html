@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Tech Explainer Reel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0b0a08;
+      color: #f4f1ea;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 42%, #1d1711 0%, #0e0c0a 56%, #070605 100%);
+    }
+    #webgl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .studio-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 48%, rgba(5,4,3,0.72) 100%),
+        linear-gradient(to bottom, rgba(7,6,5,0.88) 0%, rgba(7,6,5,0.18) 20%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 76%, rgba(7,6,5,0.88) 100%);
+    }
+
+    /* Top-Zone Kinetic Blur-Reveal Captions */
+    .caption-stage {
+      position: absolute;
+      top: 195px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .caption-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 14px 18px;
+      font-size: 58px;
+      line-height: 1.24;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .cap-word {
+      display: inline-block;
+      transition: none;
+      will-change: opacity, filter, transform;
+    }
+    .cap-word.gold {
+      color: #f5c842 !important;
+      font-weight: 700;
+      text-shadow: 0 0 26px rgba(245, 200, 66, 0.38);
+    }
+
+    /* Formula & Technical Callouts */
+    .formula-box {
+      position: absolute;
+      top: 375px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 40px;
+      color: #f2ede4;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      z-index: 10;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+    .callout-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .callout-tag {
+      position: absolute;
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ebe6dc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+    }
+    .footnote {
+      position: absolute;
+      left: 60px;
+      bottom: 120px;
+      font-size: 21px;
+      color: rgba(214, 206, 194, 0.55);
+      letter-spacing: 0.01em;
+      z-index: 10;
+    }
+
+    /* Live Oscilloscope / Signal Sum HUD (Act 4) */
+    .scope-panel {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      bottom: 240px;
+      z-index: 11;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .scope-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .scope-card {
+      background: rgba(10, 14, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+    .scope-label {
+      font-family: 'SF Mono', 'Menlo', monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: #e6f5ee;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .scope-canvas {
+      width: 100%;
+      height: 78px;
+      display: block;
+    }
+    .scope-card.sum .scope-canvas {
+      height: 190px;
+    }
+    .handle-badge {
+      position: absolute;
+      right: 54px;
+      bottom: 64px;
+      font-family: 'SF Mono', 'Menlo', monospace;
+      font-size: 22px;
+      color: rgba(235, 228, 216, 0.65);
+      letter-spacing: 0.04em;
+      z-index: 12;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="3d-tech-explainer-reel" data-duration="24" data-width="1080" data-height="1920" data-fps="30">
+    <canvas id="webgl-canvas" width="1080" height="1920"></canvas>
+    <div class="studio-vignette"></div>
+
+    <div class="caption-stage">
+      <div class="caption-line" id="caption-line"></div>
+    </div>
+
+    <div class="formula-box" id="formula-box">C = ε₀A / g</div>
+
+    <div class="callout-layer">
+      <div class="callout-tag" id="tag-1" style="top: 650px; left: 110px;">CAPACITOR PLATE</div>
+      <div class="callout-tag" id="tag-2" style="top: 790px; right: 100px;">ACOUSTIC CHAMBER</div>
+    </div>
+
+    <div class="scope-panel" id="scope-panel">
+      <div class="scope-row">
+        <div class="scope-card"><div class="scope-label">CH 1</div><canvas class="scope-canvas" id="sc-0" width="200" height="78"></canvas></div>
+        <div class="scope-card"><div class="scope-label">CH 2</div><canvas class="scope-canvas" id="sc-1" width="200" height="78"></canvas></div>
+        <div class="scope-card"><div class="scope-label">CH 3</div><canvas class="scope-canvas" id="sc-2" width="200" height="78"></canvas></div>
+        <div class="scope-card"><div class="scope-label">CH 4</div><canvas class="scope-canvas" id="sc-3" width="200" height="78"></canvas></div>
+      </div>
+      <div class="scope-card sum">
+        <div class="scope-label">SUMMED OUTPUT</div>
+        <canvas class="scope-canvas" id="sc-sum" width="880" height="190"></canvas>
+      </div>
+    </div>
+
+    <div class="footnote" id="footnote">Cutaway diagram · magnified, not to scale</div>
+    <div class="handle-badge" id="handle-badge"></div>
+  </div>
+
+  <!-- Three.js ESM from CDN (or swap to local ./three.module.min.js) -->
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+    const CONFIG = {
+      duration: 24.0,
+      fps: 30,
+      handle: "",
+      formula: "C = ε₀A / g",
+      footnote: "Cutaway diagram · magnified, not to scale",
+    };
+
+    // Timed kinetic phrases (customize to match voiceover timestamps)
+    const CAPTIONS = [
+      { start: 0.0, end: 4.5, words: [
+        { text: "Inside", at: 0.2 }, { text: "your", at: 0.6 }, { text: "phone", at: 1.0 },
+        { text: "is", at: 1.6 }, { text: "a", at: 1.9 }, { text: "tiny", at: 2.2 }, { text: "chip.", at: 2.8, gold: true }
+      ]},
+      { start: 4.5, end: 10.5, words: [
+        { text: "It's", at: 4.7 }, { text: "a", at: 5.1 }, { text: "microscopic", at: 5.4 },
+        { text: "capacitor", at: 6.4, gold: true }, { text: "with", at: 7.4 }, { text: "two", at: 7.9 }, { text: "plates.", at: 8.5 }
+      ]},
+      { start: 10.5, end: 17.5, words: [
+        { text: "Sound", at: 10.7 }, { text: "pressure", at: 11.4, gold: true },
+        { text: "changes", at: 12.4 }, { text: "the", at: 13.1 }, { text: "gap", at: 13.5, gold: true },
+        { text: "and", at: 14.3 }, { text: "capacitance.", at: 14.9, gold: true }
+      ]},
+      { start: 17.5, end: 24.0, words: [
+        { text: "Four", at: 17.8 }, { text: "sensors", at: 18.4 }, { text: "combine", at: 19.3, gold: true },
+        { text: "to", at: 20.3 }, { text: "isolate", at: 20.8, gold: true }, { text: "your", at: 21.6 }, { text: "voice.", at: 22.1 }
+      ]},
+    ];
+
+    function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+    function smoothstep(a, b, x) {
+      const t = clamp((x - a) / (b - a), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+    function hash1(n) {
+      const s = Math.sin(n * 127.1) * 43758.5453123;
+      return s - Math.floor(s);
+    }
+
+    // --- Three.js Renderer & Warm Dark Studio Scene ---
+    const canvas = document.getElementById("webgl-canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(1080, 1920, false);
+    renderer.setPixelRatio(1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1080 / 1920, 0.1, 100);
+
+    // 3-Point Warm Engineering Studio Lights
+    scene.add(new THREE.AmbientLight(0x2a241d, 0.9));
+    const keyLight = new THREE.DirectionalLight(0xffe0b2, 2.4);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x4df2b8, 1.1);
+    rimLight.position.set(-6, 3, -4);
+    scene.add(rimLight);
+
+    const underLight = new THREE.PointLight(0x4df2b8, 2.2, 12);
+    underLight.position.set(0, -1.5, 1.5);
+    scene.add(underLight);
+
+    // Materials: Brushed Gold, Copper, PCB Green, Dark Silicon
+    const matGold = new THREE.MeshStandardMaterial({ color: 0xd9b36c, metalness: 0.85, roughness: 0.28 });
+    const matCopper = new THREE.MeshStandardMaterial({ color: 0xc97b4b, metalness: 0.82, roughness: 0.34 });
+    const matPcb = new THREE.MeshStandardMaterial({ color: 0x163826, metalness: 0.2, roughness: 0.55 });
+    const matSilicon = new THREE.MeshStandardMaterial({ color: 0x3b444f, metalness: 0.65, roughness: 0.35 });
+    const matGlow = new THREE.MeshBasicMaterial({ color: 0x4df2b8, transparent: true, opacity: 0.85 });
+
+    // Hero Cutaway Assembly Group
+    const assembly = new THREE.Group();
+    scene.add(assembly);
+
+    // PCB Base with acoustic port hole
+    const pcbBase = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.34, 3.6), matPcb);
+    pcbBase.position.y = -1.1;
+    assembly.add(pcbBase);
+
+    // Gold Cutaway Housing (lifts up during Act 2 cutaway)
+    const housing = new THREE.Group();
+    const topLid = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.22, 3.4), matGold);
+    topLid.position.y = 1.25;
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(5.4, 2.3, 0.2), matGold);
+    backWall.position.set(0, 0.1, -1.6);
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.3, 3.4), matGold);
+    leftWall.position.set(-2.6, 0.1, 0);
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.3, 3.4), matGold);
+    rightWall.position.set(2.6, 0.1, 0);
+    housing.add(topLid, backWall, leftWall, rightWall);
+    assembly.add(housing);
+
+    // Silicon Acoustic Chamber Walls
+    const chamberL = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.5, 2.0), matSilicon);
+    chamberL.position.set(-1.35, -0.15, 0);
+    const chamberR = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.5, 2.0), matSilicon);
+    chamberR.position.set(1.35, -0.15, 0);
+    assembly.add(chamberL, chamberR);
+
+    // Perforated Copper Backplate + Flexible Gold Membrane
+    const backplate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.14, 36), matCopper);
+    backplate.position.set(0, 0.55, 0);
+    assembly.add(backplate);
+
+    const membrane = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.08, 36), matGold);
+    membrane.position.set(0, 0.22, 0);
+    assembly.add(membrane);
+
+    // Glowing Emerald Acoustic Air-Pressure Particles (Deterministic)
+    const P_COUNT = 260;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(P_COUNT * 3);
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0x4df2b8, size: 0.09, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending });
+    const particles = new THREE.Points(pGeo, pMat);
+    assembly.add(particles);
+
+    // Live Oscilloscope Drawing Helper
+    function drawScope(canvasId, t, phaseOffset, ampScale, isSum) {
+      const c = document.getElementById(canvasId);
+      const g = c.getContext("2d");
+      const W = c.width, H = c.height;
+      g.clearRect(0, 0, W, H);
+      g.strokeStyle = "rgba(255,255,255,0.12)";
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(0, H / 2); g.lineTo(W, H / 2);
+      g.stroke();
+
+      g.strokeStyle = "#4df2b8";
+      g.shadowColor = "#4df2b8";
+      g.shadowBlur = isSum ? 12 : 6;
+      g.lineWidth = isSum ? 3.5 : 2.2;
+      g.beginPath();
+      for (let x = 0; x <= W; x += 3) {
+        const u = x / W;
+        const wave =
+          Math.sin(u * 18 - t * 6.5 + phaseOffset) * 0.45 +
+          Math.sin(u * 34 - t * 11.2 + phaseOffset * 1.4) * 0.28 +
+          Math.cos(u * 9 + t * 3.1) * 0.18;
+        const env = Math.sin(u * Math.PI);
+        const y = H / 2 - wave * (H * 0.38 * ampScale) * (0.45 + 0.55 * env);
+        if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+      g.shadowBlur = 0;
+    }
+
+    // Populate static UI metadata
+    const handleBadge = document.getElementById("handle-badge");
+    handleBadge.textContent = CONFIG.handle;
+    handleBadge.hidden = !CONFIG.handle;
+    document.getElementById("formula-box").textContent = CONFIG.formula;
+    document.getElementById("footnote").textContent = CONFIG.footnote;
+
+    function renderCaptions(t) {
+      const container = document.getElementById("caption-line");
+      const active = CAPTIONS.find((c) => t >= c.start && t < c.end) || CAPTIONS[CAPTIONS.length - 1];
+      container.innerHTML = active.words.map((w) => {
+        const p = clamp((t - w.at) / 0.35, 0, 1);
+        const blur = ((1 - p) * 10).toFixed(1);
+        const opacity = (0.28 + 0.72 * p).toFixed(2);
+        const color = p > 0.55 ? "#f8f6f2" : "#78736c";
+        return `<span class="cap-word${w.gold ? " gold" : ""}" style="opacity:${opacity};filter:blur(${blur}px);color:${color}">${w.text}</span>`;
+      }).join("");
+    }
+
+    function renderAt(t) {
+      const ct = clamp(t, 0, CONFIG.duration);
+
+      // Smooth 4-Act Camera & Cutaway Choreography
+      const cutOpen = smoothstep(4.2, 6.2, ct) - smoothstep(17.5, 19.2, ct) * 0.65;
+      const scopeIn = smoothstep(17.4, 18.8, ct);
+      const formulaIn = smoothstep(11.8, 13.0, ct) * (1 - smoothstep(16.8, 17.6, ct));
+
+      housing.position.y = cutOpen * 1.35;
+      const wavePulse = Math.sin(ct * 9.5) * 0.14 * smoothstep(9.0, 11.0, ct);
+      membrane.position.y = 0.22 + wavePulse;
+
+      // Orbit & frame 3D assembly cleanly above oscilloscope in Act 4
+      const orbit = Math.sin(ct * 0.28) * 1.15;
+      camera.position.set(orbit, 1.55 - cutOpen * 0.35 + scopeIn * 0.25, 11.4 - smoothstep(4.0, 9.0, ct) * 1.6 + scopeIn * 1.6);
+      camera.lookAt(0, -0.25 - scopeIn * 0.45, 0);
+      assembly.position.y = scopeIn * 0.65;
+
+      // Update deterministic emerald acoustic particles
+      const arr = pGeo.attributes.position.array;
+      for (let i = 0; i < P_COUNT; i++) {
+        const s1 = hash1(i * 3.1 + 1);
+        const s2 = hash1(i * 7.3 + 2);
+        const s3 = hash1(i * 11.7 + 5);
+        const rise = ((ct * (0.65 + s2 * 0.5) + s1 * 3.2) % 3.2) - 2.3;
+        const spread = rise < -0.9 ? 1.5 : 0.85;
+        arr[i * 3]     = (s2 - 0.5) * 2 * spread + Math.sin(ct * 4 + i) * 0.08;
+        arr[i * 3 + 1] = rise;
+        arr[i * 3 + 2] = (s3 - 0.5) * 1.4;
+      }
+      pGeo.attributes.position.needsUpdate = true;
+
+      renderer.render(scene, camera);
+      renderCaptions(ct);
+
+      // Update HUD callouts, formula, and oscilloscopes
+      document.getElementById("formula-box").style.opacity = formulaIn.toFixed(2);
+      document.getElementById("tag-1").style.opacity = (smoothstep(5.5, 6.6, ct) * (1 - scopeIn)).toFixed(2);
+      document.getElementById("tag-2").style.opacity = (smoothstep(7.0, 8.2, ct) * (1 - scopeIn)).toFixed(2);
+      document.getElementById("scope-panel").style.opacity = scopeIn.toFixed(2);
+
+      if (scopeIn > 0.02) {
+        drawScope("sc-0", ct, 0.0, 0.85, false);
+        drawScope("sc-1", ct, 0.35, 0.90, false);
+        drawScope("sc-2", ct, 0.70, 0.88, false);
+        drawScope("sc-3", ct, 1.05, 0.82, false);
+        drawScope("sc-sum", ct, 0.45, 1.0, true);
+      }
+    }
+
+    // Register deterministic HyperFrames timeline
+    const rootEl = document.getElementById("root");
+    const compId = rootEl.getAttribute("data-composition-id") || "3d-tech-explainer-reel";
+    let currentT = 0;
+    const timelineApi = {
+      seek: (t) => { currentT = typeof t === "number" ? t : 0; renderAt(currentT); return timelineApi; },
+      time: (t) => { if (typeof t === "number") { currentT = t; renderAt(currentT); return timelineApi; } return currentT; },
+      progress: (p) => { if (typeof p === "number") { currentT = p * CONFIG.duration; renderAt(currentT); return timelineApi; } return currentT / CONFIG.duration; },
+      pause: () => timelineApi,
+      play: () => timelineApi,
+      paused: () => true,
+      duration: () => CONFIG.duration,
+      totalDuration: () => CONFIG.duration,
+    };
+    window.__timelines = window.__timelines || {};
+    window.__timelines[compId] = timelineApi;
+    window.addEventListener("hf-seek", (e) => {
+      const t = e && e.detail && typeof e.detail.time === "number" ? e.detail.time : 0;
+      currentT = t;
+      renderAt(t);
+    });
+    renderAt(0);
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 
 ## 1. ชุดนี้ทำอะไรได้บ้าง?
 
-รวม **15 Skills** + **4 Global Rules** + **Thai HarfBuzz Renderer (`thai_text.py`)** สำหรับผลิตวิดีโอภาษาไทยระดับมืออาชีพบน **Google Antigravity**:
+รวม **19 Skills** + **4 Global Rules** + **Thai HarfBuzz Renderer (`thai_text.py`)** สำหรับผลิตวิดีโอภาษาไทยระดับมืออาชีพบน **Google Antigravity**:
 
 ### สกิลผลิตวิดีโอ & คอนเทนต์
 - **`shopee-affiliate-video`** — ทำคลิปโฆษณา Shopee Affiliate แนวตั้ง 9:16 (6 ธีม, ซับไทย, ป้ายราคา/รีวิว, CTA ตะกร้าส้ม)
@@ -15,6 +15,10 @@
 - **`paul-kimmy-netflix-doc`** — ทำสารคดีสไตล์ Netflix 1080p (Cold open, Chapter cards, Lower thirds, Sound design -14 LUFS)
 - **`ww-marvel-epic`** — ทำคลิปเล่าเรื่อง/เทรลเลอร์แนวตั้งสไตล์ Marvel Studios 9:16
 - **`github-skill-tutorial-video`** — ทำคลิปสอนใช้ GitHub Repo หรือ Skill แนวตั้งสไตล์ Screen Studio
+- **`3d-tech-explainer-reel`** — คลิป 9:16 อธิบายเทคโนโลยี/แกดเจ็ตแบบ 3D Cutaway (Three.js WebGL + HyperFrames)
+- **`cutaway-lab-reel`** — คลิป 9:16 ผ่ากลไกของใช้/อุปกรณ์สไตล์ Emerald Drafting Board (SVG/Canvas2D)
+- **`tech-neon-breakdown-reel`** — คลิป 9:16 เทียบสเปก/ชิป/สถาปัตยกรรมเทคโนโลยีสไตล์ Dark-Neon
+- **`thai-geo-story-reel`** — คลิป 9:16 แผนที่ไทยพิกัดจริง + ไดโอราม่าเล่าประวัติศาสตร์/ภูมิศาสตร์ไทย
 - **`video-pro-toolkit`** — เอนจินกลางสำหรับทุกสกิลวิดีโอ (`faster-whisper` + Silero VAD ซิงก์ซับระดับคำ, Openverse SFX ฟรี, HyperFrames HTML/GSAP Motion Graphics)
 - **`hyperframes` / `hyperframes-cli` / `hyperframes-registry`** — สร้างกราฟิกโมชันและซับคาราโอเกะไทย (Chromium HarfBuzz สระไม่ลอย)
 - **`media-use`** — จัดการสื่อ, ตัดพื้นหลัง, เกรดสี, มิกซ์เสียง

@@ -8,6 +8,9 @@
       "default_rim_accent": "#E50914",
       "zones": {
         "hero_studio": "clean matte light-gray studio tabletop with deep dark charcoal background illuminated by a dramatic glowing colored LED rim backlight, crisp product reflections, shallow depth of field",
+        "minimal_white_studio": "ultra-clean matte pure-white tabletop against a pitch-black architectural curtain shadow backdrop, soft overhead diffused studio key light, letting the product silhouette and subtle RGB accents stand out",
+        "minimal_white_topdown": "locked-off 90-degree overhead top-down shot on a pristine matte pure-white desk with a single tiny green succulent plant in a white ceramic pot at the upper-right corner, soft even studio lighting",
+        "neon_rgb_backdrop": "bright modern white gaming desk with vibrant dual-color neon green and magenta RGB ambient glow, indoor green plants, and a glowing abstract neon swirl monitor blurred softly behind the product",
         "unbox_topdown": "warm light-oak wooden desk shot from overhead top-down angle with soft natural morning sunlight streaks coming through window blinds",
         "lifestyle_hands": "modern bright minimalist white and wood gaming/creator desk setup with dual monitors softly blurred in background, subtle RGB ambient glow behind desk, clean mechanical keyboard nearby"
       }

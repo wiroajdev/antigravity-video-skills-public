@@ -1,0 +1,51 @@
+{
+  "name": "ctr_highspeed_neon",
+  "display_name": "Consumer Tech Review High-Speed Neon",
+  "source_reference": "https://www.youtube.com/watch?v=FdZ-mcS6UbQ",
+  "description": "Fast-paced, high-retention 2-3 minute punchy gadget review: rapid 1.8-2.5s B-roll cuts, vibrant dual-color neon/RGB ambient lighting (emerald green + magenta), bright modern desk with plants and geometric wall lights, dramatic close-up tilt shots, dynamic neon screen backdrop, and bold high-impact price & CTA typography.",
+  "colors": {
+    "bg": "#090B12",
+    "bg_alt": "#121826",
+    "studio_surface": "#F8FAFC",
+    "rim_accent": "#22C55E",
+    "accent": "#22C55E",
+    "accent_2": "#D946EF",
+    "card_bg": "rgba(15, 23, 42, 0.90)",
+    "card_border": "rgba(34, 197, 94, 0.55)",
+    "pill_bg": "#FFFFFF",
+    "pill_border": "#22C55E",
+    "ink": "#FFFFFF",
+    "ink_dark": "#0F172A",
+    "ink_muted": "#CBD5E1",
+    "outro_bg": "#0F172A",
+    "outro_accent": "#22C55E",
+    "grid_color": "rgba(34, 197, 94, 0.08)"
+  },
+  "typography": {
+    "font_display": "'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "hero_weight": 900,
+    "body_weight": 700,
+    "label_style": "bold_white_heavy_shadow_high_impact"
+  },
+  "pacing": {
+    "default_aspect": "16:9",
+    "fps": 30,
+    "avg_shot_sec": 2.2,
+    "intro_hook_sec": 5.0,
+    "transition_style": "fast_punchy_cut_and_whip_pan"
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "bgm_style": "upbeat modern electronic tech beat, energetic and crisp",
+    "bgm_duck_db": -20.0,
+    "leading_silence_sec": 0.5,
+    "sfx_palette": ["punch_whoosh", "pop", "tech_click", "riser", "cash_ding"]
+  },
+  "chapters": [
+    { "id": "intro", "label": "PRICE & HOOK", "thai": "เปิดราคาและจุดขาย" },
+    { "id": "design", "label": "BUILD", "thai": "ดีไซน์และวัสดุ" },
+    { "id": "usage", "label": "IN ACTION", "thai": "ใช้งานจริงบนโต๊ะ" },
+    { "id": "verdict", "label": "WORTH IT?", "thai": "คุ้มไหม สรุปจบไว" }
+  ]
+}

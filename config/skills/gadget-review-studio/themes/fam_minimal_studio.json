@@ -1,0 +1,53 @@
+{
+  "name": "fam_minimal_studio",
+  "display_name": "FAM Space Minimalist Architectural Studio",
+  "source_reference": "https://www.youtube.com/watch?v=FCBmmKbCLBc",
+  "description": "High-contrast monochrome studio aesthetic: matte white tabletop against pitch-black shadow backdrop, signature overhead top-down white desk with a mini green succulent prop, subtle product RGB glow as the sole color pop, tiny editorial mono labels floating on clean negative space, and calm 25fps cinematic pacing.",
+  "colors": {
+    "bg": "#0A0A0C",
+    "bg_alt": "#141417",
+    "studio_surface": "#F3F4F6",
+    "rim_accent": "#22D3EE",
+    "accent": "#22D3EE",
+    "accent_2": "#111827",
+    "card_bg": "rgba(255, 255, 255, 0.96)",
+    "card_border": "rgba(17, 24, 39, 0.12)",
+    "pill_bg": "#FFFFFF",
+    "pill_border": "#111827",
+    "ink": "#FFFFFF",
+    "ink_dark": "#111827",
+    "ink_muted": "#6B7280",
+    "outro_bg": "#F8FAFC",
+    "outro_accent": "#0F172A",
+    "grid_color": "rgba(255, 255, 255, 0.03)"
+  },
+  "typography": {
+    "font_display": "'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "hero_weight": 700,
+    "body_weight": 500,
+    "label_style": "tiny_editorial_floating_black_on_white"
+  },
+  "pacing": {
+    "default_aspect": "16:9",
+    "optional_cinema_crop": "2:1",
+    "fps": 25,
+    "avg_shot_sec": 4.2,
+    "intro_hook_sec": 10.0,
+    "transition_style": "calm_hard_cut_and_soft_fade"
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "bgm_style": "minimal ambient lo-fi jazz / soft studio keys, calm and clean",
+    "bgm_duck_db": -24.0,
+    "leading_silence_sec": 0.5,
+    "sfx_palette": ["soft_click", "subtle_whoosh", "minimal_pop"]
+  },
+  "chapters": [
+    { "id": "intro", "label": "OVERVIEW", "thai": "ภาพรวมดีไซน์" },
+    { "id": "unbox", "label": "IN THE BOX", "thai": "อุปกรณ์ในกล่อง" },
+    { "id": "design", "label": "BUILD & PORTS", "thai": "งานประกอบและพอร์ตเชื่อมต่อ" },
+    { "id": "usage", "label": "TESTING", "thai": "ทดสอบใช้งานจริง" },
+    { "id": "verdict", "label": "SUMMARY", "thai": "สรุปความน่าใช้" }
+  ]
+}

@@ -147,3 +147,13 @@ Once approved:
 - **Default Highlight Subtitles (`whisper_sync.py`):** Always run on voiceover (Gemini TTS / manual / edge-tts) to produce `.karaoke.json` so every highlighted keyword pops on the exact spoken syllable.
 - **Default Commercial SFX (`openverse_assets.py`):** Fetch crisp CC0/CC-BY `pop`, `whoosh`, `cash register`, and `sparkle` SFX (`--max-sec 3`) from Openverse into the shared cache first.
 - **Default Offer Overlays (`hf_render.py --theme shopee`):** Render spring-animated price/discount cards (`callout_card`), product title hooks (`title_card`), and karaoke captions (`karaoke_subs --transparent`) with native Chromium Thai shaping.
+
+---
+
+## Optional Companion Visual Skills (Zero-Credit Feature Proof Inserts)
+
+When selling **Tech/Gadget, Home & Lifestyle, or Health & Care** products where showing *how the product works inside* boosts trust and conversion (without spending extra Google Flow credits), optionally insert a 3–8s HyperFrames cutaway/explainer shot from:
+
+- **`cutaway-lab-reel`:** Clean SVG/Canvas2D mechanical cutaway & macro zoom PiP for home appliances, kitchen tools, or mechanical products.
+- **`3d-tech-explainer-reel`:** Three.js 3D cutaway with glowing physics/airflow/battery particles for electronics and smart gadgets.
+- **`tech-neon-breakdown-reel`:** Neon spec-comparison bars and chip/feature breakdown cards for comparing product tiers or models.

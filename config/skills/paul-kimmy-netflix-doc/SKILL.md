@@ -171,3 +171,12 @@ Once approved:
 - **Default Subtitle & Scene Sync (`whisper_sync.py`):** Always run on the final voiceover to get word-level JSON/SRT and silence gaps for tight investigative cuts and SFX hits.
 - **Default Real Cinema SFX & Archival Stock (`openverse_assets.py`):** Fetch CC0/CC-BY real Foley/cinema SFX (`"cinematic boom"`, `"camera shutter"`, `"paper rustle"`, `"police siren"`) and historical/documentary stock photos from Openverse first (shared cache + auto `CREDITS.md`).
 - **Default Motion Overlays (`hf_render.py --theme netflix`):** Render HTML/CSS/GSAP chapter cards (`title_card`), glassmorphic source/speaker tags (`lower_third --transparent`), and metric reveals (`callout_card`) with native Chromium Thai shaping.
+
+---
+
+## Optional Companion Visual Skills (Thailand Maps & Technical Explainers)
+
+When a documentary episode needs **accurate Thailand geographic storytelling** or **technical system breakdowns**, borrow engines/inserts from these installed HyperFrames skills:
+
+- **`thai-geo-story-reel` (`references/map-story-engine.md`):** Use for Thailand-focused Historical, True Crime, or Recent News episodes needing real Thailand province polygon pan/zoom, drop pins, Haversine straight-line distance arcs (`ระยะเส้นตรงโดยประมาณ · ห่างราว XX กม.`), and inset Thailand mini-maps (re-skin palette to Netflix obsidian when needed).
+- **`tech-neon-breakdown-reel`:** Use for Cyber Fraud, Scam, or Corporate/Financial Tech Scandal episodes to visualize money flows, network topologies, or technical system comparisons.

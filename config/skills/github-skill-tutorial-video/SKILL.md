@@ -172,3 +172,12 @@ Deliver `final_tutorial_9x16.mp4` along with a ready-to-post **TikTok/Reels/Shor
 - **Default Audio-First Word Sync (`whisper_sync.py`):** Always generate exact word-level timestamps & `.karaoke.json` from Gemini TTS so UI highlights, cursor moves, and captions lock to speech.
 - **Default UI & Transition SFX (`openverse_assets.py`):** Fetch real CC0/CC-BY `whoosh`, `mouse click`, `keyboard`, and `notification pop` SFX (`--max-sec 3`) from Openverse into the shared cache first.
 - **Default HTML/GSAP Title & Callout Cards (`hf_render.py --theme cyber_indigo`):** Render crisp hook/chapter cards (`title_card`), repo/command lower thirds (`lower_third --transparent`), and word-highlight captions (`karaoke_subs --transparent`) with native Chromium HarfBuzz Thai shaping.
+
+---
+
+## Optional Companion Visual Skills (Architecture & Mechanism Explainers)
+
+When explaining **how a repo's architecture, protocol, or AI pipeline works under the hood** (beyond screen recording alone):
+
+- **`tech-neon-breakdown-reel`:** Borrow its Dark-Neon Canvas2D data-flow diagrams, parallel bus animations, comparison bars, and bottom chapter pill navigation (`①..⑦`) for crystal-clear 9:16 tech architecture breakdowns.
+- **`3d-tech-explainer-reel`:** Use for hardware/AI/science repos that benefit from a Three.js 3D visual cutaway insert.

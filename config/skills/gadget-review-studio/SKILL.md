@@ -78,10 +78,14 @@ Ask the user only for:
 1. **รูปสินค้าจริง (3–8 รูป):** มุมตรง, มุมข้าง/ปุ่มกด/พอร์ต, รูปกล่อง/อุปกรณ์ในกล่อง, รูปสีที่มี (ถ้ามี)
 2. **รายละเอียดสินค้า:** ชื่อแบรนด์/รุ่น, จุดเด่นหลัก, สเปกสำคัญ, ราคา + การรับประกัน (ก๊อปจากเว็บหรือ Shopee มาวางได้เลย)
 
-### Step 2: Smart Review Plan (Environment, Theme, Length, Aspect & Voice Option)
-Inspect the product photos & details, consult `themes/environment_packs.json`, and present a concise **1-screen Plan** for approval:
-1. **Product Category & Dynamic Review Environments:** Auto-pick the matching Environment Pack (e.g., `tech_desk`, `kitchen_appliance`, `smart_home`, `outdoor_travel`, `health_beauty`) so the background matches the product naturally, with a **3-Zone Visual Variety** plan (Studio Rim Hero + Top-Down Unbox + Contextual Real-Life Setting) and multi-angle camera blocking (Macro Dolly-In, Slow Pull-Out, Orbit Arc, Top-Down, Hands-on Close-up).
-2. **Theme Preset & Rim Accent Color:** Default `freshz_clean` (or any custom theme imported via `rea-video`), with rim-light accent tuned to the product's brand/RGB color.
+### Step 2: Smart Review Plan (Interactive Style, Environment, Format & Voice Selection)
+Inspect the product photos & details, consult `themes/` (run `theme_importer.py --list` if needed) and `themes/environment_packs.json`, and present a concise **1-screen Interactive Plan** so the user can choose/confirm everything in one short reply:
+1. **Review Style / Theme Preset (Interactive Choice — recommend 1 + list all installed options):**
+   - `freshz_clean` — **FreshZ Clean Thai Tech Review** (Dark Rim Hero + Warm Wood Unbox + Bright Desk + White Pill Badges + Callout Pointers + Cream Outro)
+   - `fam_minimal_studio` — **FAM Space Minimalist Studio** (Matte White Desk + Pitch-Black Shadow Backdrop + Top-Down White Desk & Mini Succulent + Tiny Editorial Labels + Calm Cinematic Pacing)
+   - `ctr_highspeed_neon` — **Consumer Tech Review High-Speed Neon** (Fast 2s Cuts + Dual Neon/RGB Glow + Dynamic Neon Screen Backdrop + Macro Tilts + Punchy Price/CTA)
+   - *(Plus any custom themes added later via `rea-video`!)*
+2. **Product Category & Dynamic Review Environments:** Auto-pick the matching Environment Pack (`tech_desk`, `kitchen_appliance`, `smart_home`, `outdoor_travel`, `health_beauty`) aligned with the chosen Style, with multi-angle camera blocking (Macro Dolly-In, Slow Pull-Out, Orbit Arc, Top-Down, Hands-on Close-up, Low-Angle Tilt).
 3. **Format & Duration:**
    - **Aspect Ratio:** `16:9` (YouTube 1080p — default) or `9:16` (Shorts / TikTok / Reels).
    - **Length:** **Short Review (`60–90s`, 4–5 Flow clips)** or **Full Review (`2–4 min`, 6–10 Flow clips)**.
@@ -91,7 +95,7 @@ Inspect the product photos & details, consult `themes/environment_packs.json`, a
    - **Option B — Manual Google AI Studio Web:** Output clean script + Style Direction Prompt for manual generation.
    - **Option C — Own Voiceover (`.wav`/`.mp3`)** or free `edge-tts`.
 
-Ask the user to confirm in one short reply (e.g. *"โอเค เอา 16:9 แบบ 90 วิ เสียง Option A"*).
+Ask the user to confirm or tweak in one short reply (e.g. *"เอาธีม fam_minimal_studio + 16:9 + 90 วิ + เสียง Option A"*).
 
 ### Step 3: Shot-by-Shot Google Flow Prompt Pack + Voiceover Generation
 Once confirmed:
@@ -133,3 +137,13 @@ When the user shares a new reference review video URL/file and says *"เพิ�
 2. Extract: primary background color, rim/accent colors, card style, badge style, typography weight, pacing (average shot length), and chapter structure.
 3. Run `python scripts/theme_importer.py --name "<theme_name>" --from-json "<extracted_spec.json>"` to save a validated `themes/<theme_name>.json`.
 4. The new theme is immediately selectable in Step 2 of any future gadget review project!
+
+---
+
+## Optional Companion Visual Skills (Auto-Select When Helpful)
+
+When a gadget review benefits from visualizing **invisible internal tech, spec comparisons, or mechanical cutaways** (without spending extra Google Flow video credits), automatically borrow patterns or render dedicated insert clips using these installed HyperFrames skills:
+
+- **Spec / Chip / Protocol Comparison (`tech-neon-breakdown-reel`):** Use for hardware/tech comparisons (e.g., Bluetooth 5.4 vs LDAC, GaN 65W vs 100W, OLED vs IPS, NVMe vs SATA, Wi-Fi 6E vs 7) — dark-neon diagrams, latency/bandwidth comparison bars, chapter pill bars, and single-pass natural Thai Gemini TTS phrasing (`ห้าจี`, `เอ็น เอฟ ซี`).
+- **3D Internal Cutaway (`3d-tech-explainer-reel`):** Use when explaining invisible physics inside a gadget (microphones, ANC sound waves, lithium battery ions, optical sensors) via deterministic Three.js WebGL cutaway scenes.
+- **Mechanical / Everyday Device Cutaway (`cutaway-lab-reel`):** Use for home appliances and mechanical gadgets (rice cookers, air purifiers, coffee grinders, electric drills) with Emerald Drafting Board SVG/Canvas2D cutaways, macro zoom PiP, and telemetry graphs.
