@@ -1,0 +1,52 @@
+{
+  "name": "freshz_clean",
+  "display_name": "FreshZ Clean Thai Tech Review",
+  "source_reference": "https://www.youtube.com/watch?v=66E2t_yW0Go",
+  "description": "High-production Thai gadget review aesthetic: dark matte studio with vibrant crimson rim backlight, warm sunlight wooden top-down unboxing, bright minimalist desk lifestyle, crisp white pill badges, split-around-product hero titles, clean white callout pointers, and warm cream outro.",
+  "colors": {
+    "bg": "#111216",
+    "bg_alt": "#1A1C22",
+    "studio_surface": "#D8DADE",
+    "rim_accent": "#E50914",
+    "accent": "#E50914",
+    "accent_2": "#FACC15",
+    "card_bg": "rgba(255, 255, 255, 0.96)",
+    "card_border": "rgba(15, 23, 42, 0.14)",
+    "pill_bg": "#FFFFFF",
+    "pill_border": "#111827",
+    "ink": "#FFFFFF",
+    "ink_dark": "#111827",
+    "ink_muted": "#94A3B8",
+    "outro_bg": "#FAF4E6",
+    "outro_accent": "#F59E0B",
+    "grid_color": "rgba(255, 255, 255, 0.05)"
+  },
+  "typography": {
+    "font_display": "'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "hero_weight": 800,
+    "body_weight": 600
+  },
+  "pacing": {
+    "default_aspect": "16:9",
+    "fps": 30,
+    "avg_shot_sec": 3.5,
+    "intro_hook_sec": 8.0,
+    "transition_style": "clean_cut_and_subtle_whip"
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "bgm_style": "chill upbeat lo-fi tech electronic, soft groove, unobtrusive",
+    "bgm_duck_db": -22.0,
+    "leading_silence_sec": 0.5,
+    "sfx_palette": ["whoosh", "pop", "tech_click", "shutter", "riser"]
+  },
+  "chapters": [
+    { "id": "intro", "label": "INTRO", "thai": "ไฮไลต์เปิดตัว" },
+    { "id": "unbox", "label": "UNBOX", "thai": "แกะกล่อง" },
+    { "id": "design", "label": "DESIGN", "thai": "ดีไซน์และปุ่มกด" },
+    { "id": "usage", "label": "IN USE", "thai": "การใช้งานจริง" },
+    { "id": "compare", "label": "COMPARE", "thai": "เทียบสเปก/จุดเด่น" },
+    { "id": "verdict", "label": "VERDICT", "thai": "สรุปความคุ้มค่าและราคา" }
+  ]
+}

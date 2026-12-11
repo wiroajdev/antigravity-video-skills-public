@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: transparent;
+        font-family: var(--font-display, 'Kanit', sans-serif);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      /* Style 1: Clean White Pill Lower Third (FreshZ signature) */
+      .pill-wrap {
+        position: absolute;
+        bottom: 8%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        padding: 14px 36px;
+        border-radius: 999px;
+        background: #FFFFFF;
+        border: 3px solid #111827;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+      body.portrait .pill-wrap {
+        bottom: 22%;
+      }
+      .pill-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--accent, #E50914);
+        flex-shrink: 0;
+      }
+      .pill-text {
+        font-size: clamp(26px, 2.1vw, 38px);
+        font-weight: 800;
+        color: #111827;
+        white-space: nowrap;
+      }
+      /* Style 2: Bottom-left Price & Warranty Callout */
+      .warranty-wrap {
+        position: absolute;
+        bottom: 9%;
+        left: 6%;
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+      }
+      body.portrait .warranty-wrap {
+        bottom: 22%;
+        left: 50%;
+        transform: translateX(-50%);
+        align-items: center;
+        text-align: center;
+      }
+      .w-line1 {
+        font-size: clamp(38px, 3.2vw, 60px);
+        font-weight: 800;
+        color: #FFFFFF;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      }
+      .w-line1 .hl {
+        color: var(--accent-2, #FACC15);
+      }
+      .w-line2 {
+        font-size: clamp(34px, 2.8vw, 52px);
+        font-weight: 700;
+        color: #FFFFFF;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="pill-wrap" id="pillWrap">
+        <div class="pill-dot"></div>
+        <div class="pill-text" id="pillText">เสียงจากไมค์รุ่นทดสอบจริง</div>
+      </div>
+      <div class="warranty-wrap" id="warrantyWrap">
+        <div class="w-line1"><span id="wPrefix">ราคาคุ้มสุด </span><span class="hl" id="wHighlight">฿990</span></div>
+        <div class="w-line2" id="wSub">รับประกันศูนย์ไทย 2 ปี เสียเปลี่ยนใหม่!</div>
+      </div>
+    </div>
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme || {};
+      const p = PAYLOAD.props || {};
+      if (t.accent) document.documentElement.style.setProperty("--accent", t.accent);
+      if (t.accent_2) document.documentElement.style.setProperty("--accent-2", t.accent_2);
+      if (__HEIGHT__ > __WIDTH__) document.body.classList.add("portrait");
+
+      const mode = p.mode || "pill"; // "pill" or "price_warranty"
+      const pillWrap = document.getElementById("pillWrap");
+      const warrantyWrap = document.getElementById("warrantyWrap");
+      let targetEl = pillWrap;
+
+      if (mode === "price_warranty") {
+        pillWrap.style.display = "none";
+        warrantyWrap.style.display = "flex";
+        document.getElementById("wPrefix").textContent = p.prefix || "รับประกัน ";
+        document.getElementById("wHighlight").textContent = p.highlight || "2 ปี";
+        document.getElementById("wSub").textContent = p.sub || "เสียเปลี่ยนใหม่!";
+        targetEl = warrantyWrap;
+      } else {
+        document.getElementById("pillText").textContent = p.text || "ทดสอบการใช้งานจริง";
+      }
+
+      const dur = Number("__DURATION__") || 3.5;
+      const tl = gsap.timeline();
+      tl.from(targetEl, { y: 50, opacity: 0, scale: 0.94, duration: 0.42, ease: "back.out(1.6)" }, 0.08)
+        .to(targetEl, { y: 30, opacity: 0, duration: 0.35, ease: "power2.in" }, Math.max(dur - 0.4, 0.8));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          linear-gradient(var(--grid-color) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+          radial-gradient(circle at 50% 35%, var(--bg-alt) 0%, var(--bg) 75%);
+        background-size: 48px 48px, 48px 48px, 100% 100%;
+      }
+      .glow {
+        position: absolute;
+        width: 72%;
+        height: 36%;
+        border-radius: 50%;
+        background: var(--accent);
+        filter: blur(160px);
+        opacity: 0.22;
+        pointer-events: none;
+      }
+      .card {
+        position: relative;
+        width: 84%;
+        max-width: 1180px;
+        padding: 64px 56px;
+        border-radius: 36px;
+        background: var(--card-bg);
+        border: 2px solid var(--card-border);
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(18px);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 10px 28px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .title {
+        color: var(--ink);
+        font-size: 84px;
+        font-weight: 800;
+        line-height: 1.2;
+        word-break: keep-all;
+      }
+      .bar {
+        width: 180px;
+        height: 8px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+      .subtitle {
+        color: var(--ink-muted);
+        font-size: 40px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="glow" id="glow"></div>
+      <div class="card" id="card">
+        <div class="badge" id="badge">CHAPTER 01</div>
+        <h1 class="title" id="title">หัวข้อหลัก</h1>
+        <div class="bar" id="bar"></div>
+        <p class="subtitle" id="subtitle">คำอธิบายสั้น ๆ</p>
+      </div>
+    </div>
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme;
+      const p = PAYLOAD.props || {};
+      const r = document.documentElement.style;
+      r.setProperty("--bg", t.bg);
+      r.setProperty("--bg-alt", t.bg_alt);
+      r.setProperty("--card-bg", t.card_bg);
+      r.setProperty("--card-border", t.card_border);
+      r.setProperty("--ink", t.ink);
+      r.setProperty("--ink-muted", t.ink_muted);
+      r.setProperty("--accent", t.accent);
+      r.setProperty("--accent-2", t.accent_2);
+      r.setProperty("--font-display", t.font_display);
+      r.setProperty("--font-mono", t.font_mono);
+      r.setProperty("--grid-color", t.grid_color);
+
+      if (p.badge) document.getElementById("badge").textContent = p.badge;
+      else document.getElementById("badge").style.display = "none";
+      document.getElementById("title").textContent = p.title || "Title Card";
+      if (p.subtitle) document.getElementById("subtitle").textContent = p.subtitle;
+      else document.getElementById("subtitle").style.display = "none";
+
+      const dur = PAYLOAD.duration;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#glow", { scale: 0.6, opacity: 0 }, { scale: 1.05, opacity: 0.26, duration: 0.6, ease: "power2.out" }, 0)
+        .fromTo("#card", { y: 80, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.05)
+        .fromTo("#badge", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.2)
+        .fromTo("#title", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.28)
+        .fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.42)
+        .fromTo("#subtitle", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.5)
+        .to("#card", { y: -24, opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }, Math.max(0.8, dur - 0.4));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+# Never commit real API keys or local secrets
+*.env
+!*.env.example
+
+# Caches & Generated Files
+__pycache__/
+*.pyc
+node_modules/
+video_assets_cache/
+*.backup
+*.recovery
+.DS_Store
+Thumbs.db

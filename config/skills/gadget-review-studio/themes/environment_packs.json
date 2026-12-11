@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "description": "Context-aware review environments and multi-angle camera blocking library. Automatically matched to the product category so backgrounds and camera motion never feel repetitive.",
+  "environment_packs": {
+    "tech_desk": {
+      "label": "Tech, Audio & Gaming Desk",
+      "keywords": ["mic", "microphone", "keyboard", "mouse", "headphone", "earbud", "monitor", "laptop", "webcam", "speaker", "usb", "hub", "charger", "powerbank", "ไมค์", "คีย์บอร์ด", "เมาส์", "หูฟัง", "ลำโพง", "แกดเจ็ต"],
+      "default_rim_accent": "#E50914",
+      "zones": {
+        "hero_studio": "clean matte light-gray studio tabletop with deep dark charcoal background illuminated by a dramatic glowing colored LED rim backlight, crisp product reflections, shallow depth of field",
+        "unbox_topdown": "warm light-oak wooden desk shot from overhead top-down angle with soft natural morning sunlight streaks coming through window blinds",
+        "lifestyle_hands": "modern bright minimalist white and wood gaming/creator desk setup with dual monitors softly blurred in background, subtle RGB ambient glow behind desk, clean mechanical keyboard nearby"
+      }
+    },
+    "kitchen_appliance": {
+      "label": "Kitchen, Coffee & Home Appliance",
+      "keywords": ["coffee", "espresso", "blender", "air fryer", "kettle", "toaster", "cooker", "kitchen", "mug", "tumbler", "กาแฟ", "เครื่องชง", "หม้อทอด", "กาน้ำร้อน", "เครื่องปั่น", "แก้วเก็บความเย็น", "ครัว"],
+      "default_rim_accent": "#F59E0B",
+      "zones": {
+        "hero_studio": "sleek dark slate stone surface with warm amber-gold architectural backlight glow, subtle steam or metallic highlights, commercial product photography lighting",
+        "unbox_topdown": "bright butcher-block wood kitchen island from overhead top-down angle with warm natural morning window light and clean linen cloth",
+        "lifestyle_hands": "modern sunlit Scandinavian kitchen counter with white marble backsplash, ceramic cups and green herbs softly blurred in background, authentic everyday morning use"
+      }
+    },
+    "smart_home": {
+      "label": "Smart Home, Lighting & Interior Lifestyle",
+      "keywords": ["lamp", "light", "purifier", "fan", "vacuum", "humidifier", "camera", "sensor", "smart home", "diffuser", "โคมไฟ", "เครื่องฟอก", "พัดลม", "หุ่นยนต์ดูดฝุ่น", "เครื่องพ่น", "แต่งห้อง"],
+      "default_rim_accent": "#38BDF8",
+      "zones": {
+        "hero_studio": "minimalist architectural concrete plinth with soft cool-cyan or warm-white gallery rim lighting, clean shadows, modern industrial design showcase",
+        "unbox_topdown": "warm walnut coffee table from overhead top-down angle with soft diffused daylight and tidy minimalist packaging layout",
+        "lifestyle_hands": "cozy contemporary living room with warm wood shelving, neutral sofa, indoor plants, and soft golden-hour sunlight streaming through sheer curtains"
+      }
+    },
+    "outdoor_travel": {
+      "label": "Outdoor, Travel, Camera & EDC",
+      "keywords": ["action cam", "drone", "tripod", "backpack", "flashlight", "watch", "camping", "portable", "gimbal", "กล้อง", "โดรน", "กระเป๋า", "ไฟฉาย", "นาฬิกา", "แคมป์ปิ้ง", "พกพา"],
+      "default_rim_accent": "#10B981",
+      "zones": {
+        "hero_studio": "matte dark graphite surface with crisp emerald-teal or cool tungsten rim light, rugged commercial hero aesthetic, sharp micro-contrast",
+        "unbox_topdown": "textured rustic wooden cafe or workbench table from overhead top-down angle with bright natural daylight",
+        "lifestyle_hands": "sunlit outdoor urban cafe terrace or scenic wooden park bench with lush soft-bokeh background, authentic handheld travel usage"
+      }
+    },
+    "health_beauty": {
+      "label": "Health, Grooming & Personal Care",
+      "keywords": ["shaver", "hair dryer", "toothbrush", "massager", "skincare", "serum", "beauty", "health", "ไดร์เป่าผม", "แปรงสีฟันไฟฟ้า", "เครื่องนวด", "โกนหนวด", "ดูแลผิว", "สุขภาพ"],
+      "default_rim_accent": "#14B8A6",
+      "zones": {
+        "hero_studio": "soft alabaster ceramic surface with gentle teal or warm champagne rim glow, clean spa-like commercial studio lighting, ultra-smooth gradients",
+        "unbox_topdown": "clean cream linen and light travertine stone tabletop from overhead top-down angle with bright soft diffused daylight",
+        "lifestyle_hands": "bright minimalist bathroom vanity or sunlit dressing table with soft white towels, glass mirror bokeh, and natural warm daylight"
+      }
+    }
+  },
+  "camera_moves": [
+    {
+      "id": "macro_dolly_in",
+      "label": "Macro Slow Dolly-In (ซูมเข้าโชว์ดีเทล)",
+      "prompt_phrase": "ultra-smooth motorized slider slow dolly-in macro shot, shallow depth of field, gradual push toward product texture and buttons"
+    },
+    {
+      "id": "hero_pull_out",
+      "label": "Hero Slow Pull-Out Reveal (ซูมออกเปิดฉาก)",
+      "prompt_phrase": "cinematic slow camera pull-out reveal starting close on the product and widening to show the full silhouette and studio rim lighting"
+    },
+    {
+      "id": "orbit_arc",
+      "label": "Smooth 45-Degree Orbit Arc (แพนโค้งรอบตัวสินค้า)",
+      "prompt_phrase": "silky smooth 45-degree horizontal arc orbit camera movement around the stationary product, keeping product centered and sharp"
+    },
+    {
+      "id": "topdown_unbox",
+      "label": "Overhead Top-Down Hands Unbox (มุมท็อปดาวน์แกะกล่อง)",
+      "prompt_phrase": "locked-off 90-degree overhead top-down camera angle, natural human hands cleanly lifting and presenting the product on the desk"
+    },
+    {
+      "id": "ots_hands_on",
+      "label": "Over-the-Shoulder Hands-On Use (มุมใช้งานจริง)",
+      "prompt_phrase": "natural over-the-shoulder medium close-up with subtle handheld micro-motion, human hand reaching in to adjust dial or press button smoothly"
+    },
+    {
+      "id": "low_angle_tilt",
+      "label": "Low-Angle Hero Tilt-Up (มุมเงยเพิ่มความพรีเมียม)",
+      "prompt_phrase": "low-angle slow vertical tilt-up from base to top of the product, dramatic rim highlight catching edges, 60fps commercial smoothness"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Kanit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: radial-gradient(circle at 20% 20%, #172554 0%, #090D1A 55%, #05070E 100%);
+        font-family: var(--font-display, 'Kanit', sans-serif);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 5% 6%;
+        gap: 32px;
+      }
+      .header-title {
+        font-size: clamp(36px, 3vw, 56px);
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: 0.02em;
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      }
+      .cards-grid {
+        width: 100%;
+        flex: 1;
+        max-height: 78%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 44px;
+      }
+      body.portrait .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .card {
+        background: #FFFFFF;
+        border-radius: 28px;
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.52);
+        overflow: hidden;
+      }
+      .card-img-wrap {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+      }
+      .card-img {
+        max-width: 92%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .card-specs {
+        width: 100%;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: auto 0;
+      }
+      .card-specs li {
+        font-size: clamp(24px, 1.9vw, 34px);
+        font-weight: 600;
+        color: #1E293B;
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: #F1F5F9;
+        border-left: 6px solid var(--accent, #E50914);
+      }
+      .card-footer {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 2px solid #E2E8F0;
+      }
+      .card-title {
+        font-size: clamp(28px, 2.2vw, 40px);
+        font-weight: 800;
+        color: #0F172A;
+      }
+      .card-badge {
+        padding: 8px 22px;
+        border-radius: 999px;
+        background: var(--accent, #E50914);
+        color: #FFFFFF;
+        font-size: clamp(20px, 1.5vw, 28px);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="header-title" id="headerTitle" style="display:none;"></div>
+      <div class="cards-grid">
+        <div class="card" id="cardLeft">
+          <div class="card-img-wrap" id="leftImgWrap"><img class="card-img" id="leftImg" /></div>
+          <ul class="card-specs" id="leftSpecs" style="display:none;"></ul>
+          <div class="card-footer">
+            <div class="card-title" id="leftTitle">สีดำ (Obsidian Black)</div>
+            <div class="card-badge" id="leftBadge" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="card" id="cardRight">
+          <div class="card-img-wrap" id="rightImgWrap"><img class="card-img" id="rightImg" /></div>
+          <ul class="card-specs" id="rightSpecs" style="display:none;"></ul>
+          <div class="card-footer">
+            <div class="card-title" id="rightTitle">สีขาว (Arctic White)</div>
+            <div class="card-badge" id="rightBadge" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme || {};
+      const p = PAYLOAD.props || {};
+      if (t.accent) document.documentElement.style.setProperty("--accent", t.accent);
+      if (__HEIGHT__ > __WIDTH__) document.body.classList.add("portrait");
+
+      if (p.header) {
+        const h = document.getElementById("headerTitle");
+        h.textContent = p.header;
+        h.style.display = "block";
+      }
+
+      function populate(side, data) {
+        if (!data) return;
+        document.getElementById(side + "Title").textContent = data.title || "";
+        const badge = document.getElementById(side + "Badge");
+        if (data.badge) {
+          badge.textContent = data.badge;
+          badge.style.display = "inline-block";
+        }
+        const imgWrap = document.getElementById(side + "ImgWrap");
+        const specsUl = document.getElementById(side + "Specs");
+        if (data.image) {
+          document.getElementById(side + "Img").src = data.image;
+        } else if (Array.isArray(data.specs) && data.specs.length > 0) {
+          imgWrap.style.display = "none";
+          specsUl.style.display = "flex";
+          data.specs.forEach((s) => {
+            const li = document.createElement("li");
+            li.textContent = "• " + s;
+            specsUl.appendChild(li);
+          });
+        }
+      }
+
+      populate("left", p.left || { title: "รุ่นมาตรฐาน", specs: ["USB-C Plug & Play", "ไฟ RGB ปรับได้", "น้ำหนักเบาพกพาง่าย"] });
+      populate("right", p.right || { title: "รุ่น PRO MAX", badge: "แนะนำ", specs: ["ตัดเสียงรบกวน AI", "ปุ่มปรับ Gain ด้านหน้า", "รับประกันศูนย์ 2 ปี"] });
+
+      const dur = Number("__DURATION__") || 4.0;
+      const tl = gsap.timeline();
+      tl.from("#headerTitle", { y: -30, opacity: 0, duration: 0.4, ease: "power2.out" }, 0.05)
+        .from("#cardLeft", { x: -90, opacity: 0, scale: 0.94, duration: 0.5, ease: "power3.out" }, 0.12)
+        .from("#cardRight", { x: 90, opacity: 0, scale: 0.94, duration: 0.5, ease: "power3.out" }, 0.22)
+        .to(["#headerTitle", "#cardLeft", "#cardRight"], { opacity: 0, y: 24, duration: 0.35, ease: "power2.in" }, Math.max(dur - 0.4, 1.0));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "style_id": "marvel_doomsday_dark_epic",
+  "source_reference": "Avengers: Doomsday (30s Official Thai Vertical Spot)",
+  "video_spec": {
+    "aspect_ratio": "9:16",
+    "resolution": [1080, 1920],
+    "fps": 23.976,
+    "mean_shot_sec": 0.791,
+    "cuts_per_minute": 73.8
+  },
+  "vibe": {
+    "theme": "Dark Gothic Sci-Fi Blockbuster / Apocalyptic Epic",
+    "mood_keywords": ["ominous", "monumental", "high-stakes", "mythic", "dark-metallic", "explosive-climax"],
+    "lighting_keywords": [
+      "low-key chiaroscuro",
+      "volumetric emerald green backlight",
+      "atmospheric haze and god rays",
+      "horizontal anamorphic lens flare",
+      "deep crushed obsidian blacks",
+      "crisp metallic rim light"
+    ]
+  },
+  "color_palette": {
+    "base_obsidian": {
+      "void_black": "#000000",
+      "deep_black": "#020303",
+      "obsidian_forest": "#030F0A",
+      "shadow_slate": "#0A0F09"
+    },
+    "signature_emerald": {
+      "dark_emerald": "#0A3019",
+      "mid_jade": "#187D2E",
+      "muted_moss": "#466E42",
+      "highlight_sage": "#6A9466",
+      "arcane_glow": "#89CE6D",
+      "pale_mint_glint": "#D4DCB3"
+    },
+    "metallic_text": {
+      "gradient_top": "#E8F5EC",
+      "gradient_mid": "#95B0AD",
+      "gradient_bottom": "#596F67",
+      "cta_muted": "#9AB0A3"
+    },
+    "climax_elemental_spikes": {
+      "crimson_blast": ["#D9645B", "#ED9078", "#F7CB9F", "#FAF0CA"],
+      "incursion_fire": ["#362224", "#9A3C20", "#EB8F44", "#DEC3A9"],
+      "electric_cyan": ["#043955", "#2A839A", "#75AAB7", "#E3EEEF"],
+      "marvel_red_badge": "#EC1D24"
+    }
+  },
+  "typography": {
+    "thai_renderer_required": "%USERPROFILE_POSIX%/.gemini/config/shared/thai_text.py",
+    "dialogue_subtitle": {
+      "font_style": "Clean Thai Sans/Looped Cinema (Sarabun / Noto Sans Thai Medium)",
+      "fill": "#FFFFFF",
+      "stroke": "#000000",
+      "stroke_width_px": 3,
+      "background_box": false,
+      "line_height_pct": 4.5,
+      "max_lines": 2,
+      "y_position_pct": 68,
+      "alignment": "center",
+      "entrance": "hard_cut"
+    },
+    "intertitle_and_endcard": {
+      "font_style": "Wide Modern Loopless Geometric Thai (Kanit / Prompt Medium, wide tracking)",
+      "fill_style": "vertical_metallic_silver_mint_gradient",
+      "effects": ["horizontal_emerald_anamorphic_flare", "specular_glint", "floating_emerald_particles"],
+      "bg_color": "#000000",
+      "hierarchy_scale": {
+        "hero_date_or_hook": 1.0,
+        "sub_headline": 0.55,
+        "cta_line": 0.42,
+        "micro_footer": 0.18
+      }
+    },
+    "title_card_3d": {
+      "main_logo": "beveled_brushed_chrome_with_emerald_rim_glow",
+      "subtitle_logo": "slanted_italic_beveled_emerald_metallic",
+      "studio_badge": "small_centered_red_white_above_main"
+    }
+  },
+  "pacing_acts_pct": [
+    {"act": 1, "name": "Brand Hook & Foreboding Setup", "range_pct": [0, 28], "shot_len_sec": [1.2, 2.1], "transitions": ["dissolve_0.6s", "fade_black_0.7s"]},
+    {"act": 2, "name": "Intertitle Break & Escalation", "range_pct": [28, 45], "shot_len_sec": [0.4, 0.7], "transitions": ["hard_cut", "whip_wipe_0.08s", "fade_black_0.6s"]},
+    {"act": 3, "name": "Symmetrical Reveal & 3-Beat Declaration", "range_pct": [45, 78], "shot_len_sec": [0.5, 1.5], "transitions": ["hard_cut"]},
+    {"act": 4, "name": "Micro-Cut Climax & 3D Title Slam", "range_pct": [78, 100], "shot_len_sec": [0.25, 0.5], "title_hold_sec": 2.1, "endcard_hold_sec": 1.5}
+  ],
+  "audio_blueprint": {
+    "tempo_bpm": 178.2,
+    "half_time_bpm": 89.1,
+    "key": "F major / dark modal hybrid",
+    "target_lufs": -14.0,
+    "voiceover_style": "Deep baritone, dramatic pauses, 3-6 words per beat",
+    "essential_sfx": ["sub_bass_boom", "silence_drop", "riser_braaam", "whip_whoosh", "energy_ignition", "thunder_crack", "metallic_title_slam"]
+  }
+}

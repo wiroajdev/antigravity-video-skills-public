@@ -1,0 +1,20 @@
+---
+trigger: always_on
+description: Mandatory Windows Thai text rendering via HarfBuzz + FreeType (thai_text.py) and Thai media production standards across all projects and skills.
+---
+
+# Global Rule: Thai Text Rendering & Media Production (Windows)
+
+## 1. Mandatory Thai Text Shaping (`uharfbuzz` + `freetype-py`)
+- **NEVER use raw `PIL.ImageDraw.text()` (Pillow) to render Thai text on Windows.** Pillow on Windows lacks `libraqm` shaping and drops or overlaps stacked Thai vowels and tone marks (e.g., `ที่บ้าน` -> `ทีบ้าน`, `ชิ้น` -> `ชิน`, `เถื่อน` -> `เถือน`, `ดีเยี่ยม` -> `ดีเยียม`).
+- **ALWAYS use the shared HarfBuzz + FreeType renderer:**
+  - Canonical module path: `%USERPROFILE%\.gemini\config\shared\thai_text.py`
+  - Usage: add `%USERPROFILE%\.gemini\config\shared` to `sys.path`, then call `thai_text.draw_text(img_rgba, pos, text, font_path, size_px, fill, anchor)` and `thai_text.measure(font_path, size_px, text)`.
+- **When creating any new image/video Skill:** automatically copy `%USERPROFILE%\.gemini\config\shared\thai_text.py` into that Skill's `scripts/` folder and mandate its use in `SKILL.md`.
+- **No Raw Emoji in `Kanit` / Thai TTF Fonts:** Never pass raw emoji characters (`⭐`, `✓`, `🛒`, `🔥`) into Thai TTF fonts that lack emoji glyphs (they render as `□` boxes). Use clean typography (`•`, `[!]`) or draw vector icons/shapes instead.
+
+## 2. Thai TTS & Vertical Video Best Practices
+- **Thai Years (พ.ศ. vs ค.ศ.):** For Thailand-focused content in Thai, display years on screen as `พ.ศ. 2568` / `พ.ศ. 2569`, and in the **TTS voiceover script** write `พอศอ2568` / `พอศอ2569` (without periods) so TTS pronounces it smoothly without pausing. For international/foreign stories, keep Gregorian years (`2025`, `2026`).
+- **Gemini TTS Style Direction Prompts:** Keep style prompts strictly about tone, pacing, and emotion in plain English — NEVER put quoted script words or numbers inside the style prompt (to prevent TTS from echoing/repeating quoted words).
+- **Audio Leading Silence:** Always ensure at least `0.4s–1.2s` of leading silence before voiceover speech when muxing to AAC/`loudnorm` so the first syllable is never clipped.
+- **Symmetric Centering (`9:16`):** Keep vertical cards, chat boxes, and overlays symmetrically centered (`left_margin == right_margin`) with large mobile-readable font sizes.

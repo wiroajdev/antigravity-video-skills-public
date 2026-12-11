@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Kanit:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: transparent;
+        font-family: var(--font-display, 'Kanit', sans-serif);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .giant-word {
+        font-size: clamp(130px, 15vw, 280px);
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.42);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        line-height: 0.95;
+        text-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+        user-select: none;
+      }
+      .thai-pill {
+        margin-top: 18px;
+        padding: 12px 34px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 3px solid #111827;
+        color: #111827;
+        font-size: clamp(28px, 2.4vw, 44px);
+        font-weight: 800;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="giant-word" id="word">UNBOX</div>
+      <div class="thai-pill" id="thai">แกะกล่องเช็กอุปกรณ์</div>
+    </div>
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      document.getElementById("word").textContent = p.word || "UNBOX";
+      const thaiEl = document.getElementById("thai");
+      if (p.thai) {
+        thaiEl.textContent = p.thai;
+      } else {
+        thaiEl.style.display = "none";
+      }
+
+      const dur = Number("__DURATION__") || 2.5;
+      const tl = gsap.timeline();
+      tl.from("#word", { scale: 1.18, opacity: 0, letterSpacing: "0.24em", duration: 0.55, ease: "power3.out" }, 0.05)
+        .from("#thai", { y: 36, opacity: 0, scale: 0.92, duration: 0.42, ease: "back.out(1.7)" }, 0.25)
+        .to(["#word", "#thai"], { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, Math.max(dur - 0.4, 0.7));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+# Global Machine Rules (Antigravity)
+
+- **Thai Text Rendering (Windows — Mandatory):** NEVER use raw `PIL.ImageDraw.text()` for Thai text (causes missing/overlapping stacked tone marks like `ที่บ้าน -> ทีบ้าน`, `ชิ้น -> ชิน`, `เถื่อน -> เถือน`). ALWAYS import and use `thai_text.draw_text()` / `thai_text.measure()` (`uharfbuzz` + `freetype-py`) from `%USERPROFILE%\.gemini\config\shared\thai_text.py` for ALL Thai images, thumbnails, covers, storyboards, and videos, and copy `thai_text.py` into every new image/video Skill. Never put raw emojis (`⭐`, `✓`, `🛒`) into `Kanit`/Thai TTF fonts (use `•` or vector shapes to avoid `□` boxes).
+- **Thai TTS & Video Standards:** See `%USERPROFILE%\.gemini\config\rules\thai-text-rendering.md` for Thai `พอศอ2568` TTS fluency, clean Style Direction Prompts (no quoted words), leading audio pad, and symmetric `9:16` centering.

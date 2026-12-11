@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=Kanit:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: transparent;
+        font-family: var(--font-display, 'Kanit', sans-serif);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      .split-row {
+        position: absolute;
+        top: 46%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 7%;
+      }
+      .split-left, .split-right {
+        font-size: clamp(56px, 6.2vw, 118px);
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+        white-space: nowrap;
+      }
+      .sub-model {
+        position: absolute;
+        bottom: 14%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: clamp(44px, 4.4vw, 84px);
+        font-weight: 900;
+        color: var(--accent-2, #FACC15);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+        white-space: nowrap;
+      }
+      .tagline-pill {
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(17, 18, 22, 0.72);
+        border: 2px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(10px);
+        color: #FFFFFF;
+        padding: 10px 28px;
+        border-radius: 999px;
+        font-size: clamp(22px, 1.8vw, 34px);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .wave-bar-wrap {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 9%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 0 18px;
+        opacity: 0.85;
+      }
+      .wave-bar {
+        flex: 1;
+        height: 12%;
+        border-radius: 6px 6px 0 0;
+        background: linear-gradient(180deg, #60A5FA, var(--accent, #E50914));
+      }
+      /* Portrait 9:16 adjustment */
+      body.portrait .split-row {
+        top: 16%;
+        flex-direction: column;
+        gap: 6px;
+      }
+      body.portrait .sub-model {
+        bottom: 22%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="tagline-pill" id="tagline" style="display:none;"></div>
+      <div class="split-row">
+        <div class="split-left" id="brand">BRAND</div>
+        <div class="split-right" id="model">MODEL</div>
+      </div>
+      <div class="sub-model" id="submodel">PRO MAX</div>
+      <div class="wave-bar-wrap" id="waveWrap"></div>
+    </div>
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme || {};
+      const p = PAYLOAD.props || {};
+      const r = document.documentElement.style;
+      if (t.accent) r.setProperty("--accent", t.accent);
+      if (t.accent_2) r.setProperty("--accent-2", t.accent_2);
+      if (t.font_display) r.setProperty("--font-display", t.font_display);
+
+      if (__HEIGHT__ > __WIDTH__) {
+        document.body.classList.add("portrait");
+      }
+
+      document.getElementById("brand").textContent = p.brand || "FANTECH";
+      document.getElementById("model").textContent = p.model || "MCX03";
+      const subEl = document.getElementById("submodel");
+      if (p.submodel) {
+        subEl.textContent = p.submodel;
+      } else {
+        subEl.style.display = "none";
+      }
+      if (p.tagline) {
+        const tg = document.getElementById("tagline");
+        tg.textContent = p.tagline;
+        tg.style.display = "block";
+      }
+
+      const waveWrap = document.getElementById("waveWrap");
+      const showWave = p.show_waveform !== false;
+      const bars = [];
+      if (showWave) {
+        const count = __HEIGHT__ > __WIDTH__ ? 36 : 64;
+        for (let i = 0; i < count; i++) {
+          const b = document.createElement("div");
+          b.className = "wave-bar";
+          waveWrap.appendChild(b);
+          bars.push(b);
+        }
+      } else {
+        waveWrap.style.display = "none";
+      }
+
+      const dur = Number("__DURATION__") || 4.0;
+      const tl = gsap.timeline();
+      tl.from("#brand", { x: -120, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.1)
+        .from("#model", { x: 120, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.15)
+        .from("#submodel", { y: 60, opacity: 0, scale: 0.9, duration: 0.5, ease: "back.out(1.6)" }, 0.45)
+        .from("#tagline", { y: -40, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.25);
+
+      bars.forEach((b, i) => {
+        const peak = 25 + ((Math.sin(i * 0.7) * 0.5 + 0.5) * 65);
+        tl.to(b, {
+          height: peak + "%",
+          duration: 0.32 + (i % 5) * 0.06,
+          repeat: Math.floor(dur / 0.35),
+          yoyo: true,
+          ease: "sine.inOut",
+        }, (i % 8) * 0.04);
+      });
+
+      const outAt = Math.max(dur - 0.45, 0.8);
+      tl.to(["#brand", "#model", "#submodel", "#tagline", "#waveWrap"], {
+        opacity: 0,
+        duration: 0.4,
+        ease: "power2.in",
+      }, outAt);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+trigger: always_on
+description: Mandatory Video Pro Toolkit (Whisper, Openverse, HyperFrames) production standard across all existing, newly created, and newly installed video or motion-graphics skills.
+---
+
+# Global Rule: Video Pro Toolkit Standard (All Video & Motion Graphics Skills)
+
+To guarantee consistent, pro-grade video quality across all current and future skills:
+
+## 1. Default Engine for All Video & Motion Graphics Tasks
+- **ALWAYS use `video-pro-toolkit` (`%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`) as the default production engine** for any video, motion-graphics, or animated-overlay workflow:
+  1. **Word-Level Sync & Subtitles (`scripts/whisper_sync.py`):** Default tool for transcribing voiceovers / talking-head clips into `.words.json`, `.karaoke.json`, `.srt`, and silence gaps.
+  2. **Real SFX & Stock Media (`scripts/openverse_assets.py`):** Default primary source for CC0/PDM/BY sound effects and stock/archival images using the shared cache (`%USERPROFILE%\.gemini\config\shared\video_assets_cache\`) + automatic `CREDITS.md`. Use synthetic Python SFX only as a fallback when offline or when no suitable match exists.
+  3. **Motion Graphics & Animated Overlays (`scripts/hf_render.py` / HyperFrames):** Default primary renderer for animated title cards, chapter cards, lower thirds, callout/metric/price cards, and karaoke subtitle overlays (native Chromium HarfBuzz Thai shaping). Keep `thai_text.py` (Pillow + HarfBuzz) for static cover images (`cover_9x16.jpg`) and storyboard QC sheets.
+
+## 2. Automatic Wiring for Any New Video or Graphics Skill
+- **When creating a new video or motion-graphics Skill:**
+  - Automatically add a **`Default Production Engine (video-pro-toolkit — Primary)`** section in its `SKILL.md` referencing `%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`.
+  - Assign a dedicated `--theme` preset (or custom `--theme-json` palette/font tokens) so the new Skill preserves its own brand identity while sharing the same pro engine.
+  - Also follow `thai-text-rendering.md` by copying `thai_text.py` for static image fallbacks.
+- **When installing or running a third-party video/graphics Skill:**
+  - Automatically apply `video-pro-toolkit` for Thai subtitle sync, real SFX, and HTML/GSAP motion overlays unless the user explicitly asks to bypass it.

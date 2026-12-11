@@ -1,0 +1,117 @@
+{
+  "default_theme": "c2_cyber_indigo",
+  "default_font": "Kanit",
+  "default_voice_preset": "male_friendly_energetic",
+  "watermark": null,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "viewport_y": 610,
+    "viewport_w": 1080,
+    "viewport_h": 608
+  },
+  "audio": {
+    "leading_silence_sec": 0.5,
+    "scene_gap_sec": 0.18,
+    "trailing_pad_sec": 0.4,
+    "target_lufs": -14.0,
+    "sample_rate": 48000
+  },
+  "voice_presets": {
+    "male_friendly_energetic": {
+      "voice_name": "Puck",
+      "style_prompt": "Read aloud in a friendly, energetic, clear Thai male voice with crisp, upbeat, natural pacing like an approachable tech creator explaining a cool tool to a friend"
+    },
+    "male_calm_tech": {
+      "voice_name": "Charon",
+      "style_prompt": "Read aloud in a calm, confident, trustworthy Thai male voice with clear, steady pacing like a senior developer explaining a tool"
+    },
+    "female_bright_friendly": {
+      "voice_name": "Kore",
+      "style_prompt": "Read aloud in a bright, clear, friendly Thai female voice with crisp, engaging pacing like a modern AI tech creator"
+    }
+  },
+  "themes": {
+    "c2_cyber_indigo": {
+      "label": "C2. Vibrant Cyber Indigo",
+      "grad": [[23, 62, 148], [55, 48, 163], [15, 36, 98], [67, 56, 202]],
+      "glow_rgb": [34, 211, 238],
+      "glow2_rgb": [129, 140, 248],
+      "glow_alpha": 82,
+      "accent": [56, 189, 248],
+      "tag_bg": [255, 255, 255, 34],
+      "tag_outline": [125, 211, 252, 180],
+      "tag_fg": [224, 242, 254, 255],
+      "head_fg": [255, 255, 255, 255],
+      "head_sub_fg": [125, 211, 252, 255],
+      "sub_bg": [18, 24, 66, 240],
+      "sub_outline": [96, 165, 250, 220],
+      "bot_fg": [235, 245, 255, 255]
+    },
+    "c1_cobalt_navy": {
+      "label": "C1. Electric Cobalt Navy",
+      "grad": [[15, 35, 82], [30, 58, 138], [12, 26, 66], [37, 52, 128]],
+      "glow_rgb": [56, 189, 248],
+      "glow2_rgb": [99, 102, 241],
+      "glow_alpha": 70,
+      "accent": [34, 211, 238],
+      "tag_bg": [56, 189, 248, 38],
+      "tag_outline": [56, 189, 248, 195],
+      "tag_fg": [125, 211, 252, 255],
+      "head_fg": [255, 255, 255, 255],
+      "head_sub_fg": [103, 232, 249, 255],
+      "sub_bg": [15, 23, 52, 240],
+      "sub_outline": [56, 189, 248, 220],
+      "bot_fg": [235, 245, 255, 255]
+    },
+    "c3_aurora_blue": {
+      "label": "C3. Aurora Tech Blue",
+      "grad": [[14, 78, 118], [29, 64, 142], [12, 34, 78], [30, 58, 138]],
+      "glow_rgb": [45, 212, 191],
+      "glow2_rgb": [56, 189, 248],
+      "glow_alpha": 85,
+      "accent": [45, 212, 191],
+      "tag_bg": [45, 212, 191, 38],
+      "tag_outline": [94, 234, 212, 195],
+      "tag_fg": [153, 246, 228, 255],
+      "head_fg": [255, 255, 255, 255],
+      "head_sub_fg": [94, 234, 212, 255],
+      "sub_bg": [12, 28, 52, 240],
+      "sub_outline": [45, 212, 191, 220],
+      "bot_fg": [235, 245, 255, 255]
+    },
+    "a_blue_purple": {
+      "label": "A. Deep Tech Blue-Purple",
+      "grad": [[29, 78, 216], [126, 34, 206], [15, 23, 98], [109, 40, 217]],
+      "glow_rgb": [236, 72, 153],
+      "glow2_rgb": [168, 85, 247],
+      "glow_alpha": 40,
+      "accent": [236, 72, 153],
+      "tag_bg": [255, 255, 255, 36],
+      "tag_outline": [255, 255, 255, 90],
+      "tag_fg": [255, 255, 255, 255],
+      "head_fg": [255, 255, 255, 255],
+      "head_sub_fg": [233, 213, 255, 255],
+      "sub_bg": [30, 27, 75, 235],
+      "sub_outline": [192, 132, 252, 180],
+      "bot_fg": [241, 245, 249, 255]
+    },
+    "b_obsidian_emerald": {
+      "label": "B. Dark Obsidian & Emerald",
+      "grad": [[10, 14, 18], [14, 28, 24], [8, 10, 14], [16, 32, 26]],
+      "glow_rgb": [16, 185, 129],
+      "glow2_rgb": [16, 185, 129],
+      "glow_alpha": 50,
+      "accent": [16, 185, 129],
+      "tag_bg": [16, 185, 129, 40],
+      "tag_outline": [52, 211, 153, 180],
+      "tag_fg": [110, 231, 183, 255],
+      "head_fg": [255, 255, 255, 255],
+      "head_sub_fg": [250, 204, 21, 255],
+      "sub_bg": [6, 20, 16, 240],
+      "sub_outline": [16, 185, 129, 210],
+      "bot_fg": [226, 232, 240, 255]
+    }
+  }
+}

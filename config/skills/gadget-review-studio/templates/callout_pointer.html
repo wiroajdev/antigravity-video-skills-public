@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: transparent;
+        font-family: var(--font-display, 'Kanit', sans-serif);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      svg.pointer-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .label-box {
+        position: absolute;
+        padding: 12px 26px;
+        border-radius: 14px;
+        background: rgba(17, 18, 22, 0.78);
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        color: #FFFFFF;
+        font-size: clamp(28px, 2.3vw, 42px);
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      }
+      .label-sub {
+        font-size: 0.68em;
+        font-weight: 600;
+        color: var(--accent-2, #FACC15);
+        margin-top: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <svg class="pointer-svg" viewBox="0 0 __WIDTH__ __HEIGHT__">
+        <polyline
+          id="leader"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle id="dotOuter" r="14" fill="rgba(255,255,255,0.28)" />
+        <circle id="dotInner" r="7" fill="#FFFFFF" />
+      </svg>
+      <div class="label-box" id="labelBox">
+        <div id="labelTitle">ปุ่มตัดเสียงรบกวน</div>
+        <div class="label-sub" id="labelSub"></div>
+      </div>
+    </div>
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme || {};
+      const p = PAYLOAD.props || {};
+      if (t.accent_2) document.documentElement.style.setProperty("--accent-2", t.accent_2);
+
+      const W = __WIDTH__;
+      const H = __HEIGHT__;
+      // Anchor point on the gadget (0..100%)
+      const ax = ((p.x_pct ?? 54) / 100) * W;
+      const ay = ((p.y_pct ?? 42) / 100) * H;
+      const side = p.side || "left"; // "left" or "right"
+      const dx = side === "left" ? -Math.round(W * 0.14) : Math.round(W * 0.14);
+      const dy = (p.elbow_dy ?? -40);
+
+      const ex = ax + dx * 0.45;
+      const ey = ay + dy;
+      const lx = ax + dx;
+      const ly = ey;
+
+      const leader = document.getElementById("leader");
+      leader.setAttribute("points", `${ax},${ay} ${ex},${ey} ${lx},${ly}`);
+
+      const dotOuter = document.getElementById("dotOuter");
+      const dotInner = document.getElementById("dotInner");
+      dotOuter.setAttribute("cx", ax); dotOuter.setAttribute("cy", ay);
+      dotInner.setAttribute("cx", ax); dotInner.setAttribute("cy", ay);
+
+      document.getElementById("labelTitle").textContent = p.label || "ปุ่มตัดเสียงรบกวน";
+      const subEl = document.getElementById("labelSub");
+      if (p.sublabel) {
+        subEl.textContent = p.sublabel;
+      } else {
+        subEl.style.display = "none";
+      }
+
+      const box = document.getElementById("labelBox");
+      box.style.top = (ly - 36) + "px";
+      if (side === "left") {
+        box.style.right = (W - lx + 14) + "px";
+      } else {
+        box.style.left = (lx + 14) + "px";
+      }
+
+      const len = leader.getTotalLength ? leader.getTotalLength() : 400;
+      leader.style.strokeDasharray = len;
+      leader.style.strokeDashoffset = len;
+
+      const dur = Number("__DURATION__") || 3.2;
+      const tl = gsap.timeline();
+      tl.from(["#dotOuter", "#dotInner"], { scale: 0, transformOrigin: "center", duration: 0.3, ease: "back.out(2)" }, 0.05)
+        .to("#leader", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 0.15)
+        .from("#labelBox", { x: side === "left" ? 24 : -24, opacity: 0, duration: 0.38, ease: "power3.out" }, 0.35)
+        .to(["#dotOuter", "#dotInner", "#leader", "#labelBox"], { opacity: 0, duration: 0.3, ease: "power2.in" }, Math.max(dur - 0.35, 0.8));
+    </script>
+  </body>
+</html>
