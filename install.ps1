@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   One-Click Installer for Antigravity Video Skills (Public / Shareable Edition)
-  Installs 16 video/content skills, 4 global rules, and Thai HarfBuzz text renderer
+  Installs 15 video/content skills, 4 global rules, and Thai HarfBuzz text renderer
   into %USERPROFILE%\.gemini\config on any Windows machine.
 #>
 param(

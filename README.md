@@ -7,7 +7,7 @@
 
 ## 1. ชุดนี้ทำอะไรได้บ้าง?
 
-รวม **16 Skills** + **4 Global Rules** + **Thai HarfBuzz Renderer (`thai_text.py`)** สำหรับผลิตวิดีโอภาษาไทยระดับมืออาชีพบน **Google Antigravity**:
+รวม **15 Skills** + **4 Global Rules** + **Thai HarfBuzz Renderer (`thai_text.py`)** สำหรับผลิตวิดีโอภาษาไทยระดับมืออาชีพบน **Google Antigravity**:
 
 ### สกิลผลิตวิดีโอ & คอนเทนต์
 - **`shopee-affiliate-video`** — ทำคลิปโฆษณา Shopee Affiliate แนวตั้ง 9:16 (6 ธีม, ซับไทย, ป้ายราคา/รีวิว, CTA ตะกร้าส้ม)
@@ -19,7 +19,6 @@
 - **`hyperframes` / `hyperframes-cli` / `hyperframes-registry`** — สร้างกราฟิกโมชันและซับคาราโอเกะไทย (Chromium HarfBuzz สระไม่ลอย)
 - **`media-use`** — จัดการสื่อ, ตัดพื้นหลัง, เกรดสี, มิกซ์เสียง
 - **`rea-video` / `reverse-any-video` / `reverse-engineer-anything` / `style-sampling` / `video-to-skill`** — แกะสไตล์วิดีโอตัวอย่างและเปลี่ยนคลิปสอนเป็น Skill
-- **`html-doc-toc`** — สร้างเอกสาร HTML สไตล์ตำราเรียนพร้อมสารบัญและปุ่มสลับ Dark/Light Mode
 
 ### กฎมาตรฐาน (Global Rules) ที่ติดตั้งให้ด้วย
 1. **`thai-text-rendering.md`** — บังคับใช้ HarfBuzz (`thai_text.py`) แก้ปัญหาสระ/วรรณยุกต์ไทยลอยบน Windows และแนวทางสคริปต์ TTS ไทย
@@ -76,7 +75,6 @@ python -c "import faster_whisper, uharfbuzz, freetype; print('ALL OK!')"
 จากนั้นลองพิมพ์ใน Antigravity เช่น:
 - *"ทำคลิป Shopee Affiliate จากรูปสินค้านี้"*
 - *"สร้างคลิปรีวิวแกดเจ็ตสไตล์ FreshZ"*
-- *"ทำเอกสาร HTML พร้อมสารบัญเรื่อง..."*
 
 ---
 
