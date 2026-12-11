@@ -175,9 +175,10 @@ Deliver `final_tutorial_9x16.mp4` along with a ready-to-post **TikTok/Reels/Shor
 
 ---
 
-## Optional Companion Visual Skills (Architecture & Mechanism Explainers)
+## Optional Companion Visual Skills (Proactive Interactive Prompt — Mandatory)
 
-When explaining **how a repo's architecture, protocol, or AI pipeline works under the hood** (beyond screen recording alone):
+**Never expect the user to remember these skill names.** During **Interactive Planning**, **ALWAYS proactively ask the user** if they want to add a zero-credit explainer insert beyond screen recording:
 
-- **`tech-neon-breakdown-reel`:** Borrow its Dark-Neon Canvas2D data-flow diagrams, parallel bus animations, comparison bars, and bottom chapter pill navigation (`①..⑦`) for crystal-clear 9:16 tech architecture breakdowns.
-- **`3d-tech-explainer-reel`:** Use for hardware/AI/science repos that benefit from a Three.js 3D visual cutaway insert.
+- **`tech-neon-breakdown-reel`:** *"แทรกซีนไดอะแกรม Dark-Neon อธิบายสถาปัตยกรรม/Data-Flow ของโค้ดหรือระบบ"* — with animated bus flows and bottom chapter pills (`①..⑦`).
+- **`3d-tech-explainer-reel`:** *"แทรกซีน 3D Cutaway อธิบายหลักการทำงานเบื้องหลัง"* — for hardware/AI/science repos.
+- Always include **"ไม่ต้องแทรกซีนเสริม (ใช้เฉพาะอัดหน้าจอหลัก)"**.

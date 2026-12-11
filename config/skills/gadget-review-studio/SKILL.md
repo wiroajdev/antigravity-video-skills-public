@@ -140,10 +140,11 @@ When the user shares a new reference review video URL/file and says *"เพิ�
 
 ---
 
-## Optional Companion Visual Skills (Auto-Select When Helpful)
+## Optional Companion Visual Skills (Proactive Interactive Prompt — Mandatory)
 
-When a gadget review benefits from visualizing **invisible internal tech, spec comparisons, or mechanical cutaways** (without spending extra Google Flow video credits), automatically borrow patterns or render dedicated insert clips using these installed HyperFrames skills:
+**Never expect the user to remember these skill names.** During **Step 1/2 (Interactive Planning)**, after reading the product photos & specs, **ALWAYS proactively ask the user** (via `ask_question` multi-select or a clear Thai checklist) which zero-credit HyperFrames visual insert(s) they want to include — with concrete suggestions tailored to their actual product:
 
-- **Spec / Chip / Protocol Comparison (`tech-neon-breakdown-reel`):** Use for hardware/tech comparisons (e.g., Bluetooth 5.4 vs LDAC, GaN 65W vs 100W, OLED vs IPS, NVMe vs SATA, Wi-Fi 6E vs 7) — dark-neon diagrams, latency/bandwidth comparison bars, chapter pill bars, and single-pass natural Thai Gemini TTS phrasing (`ห้าจี`, `เอ็น เอฟ ซี`).
-- **3D Internal Cutaway (`3d-tech-explainer-reel`):** Use when explaining invisible physics inside a gadget (microphones, ANC sound waves, lithium battery ions, optical sensors) via deterministic Three.js WebGL cutaway scenes.
-- **Mechanical / Everyday Device Cutaway (`cutaway-lab-reel`):** Use for home appliances and mechanical gadgets (rice cookers, air purifiers, coffee grinders, electric drills) with Emerald Drafting Board SVG/Canvas2D cutaways, macro zoom PiP, and telemetry graphs.
+- **Spec / Chip / Protocol Comparison (`tech-neon-breakdown-reel`):** Suggest a concrete comparison from the product's specs (e.g., *"แทรกซีนกราฟ Dark-Neon เทียบสเปก [เช่น Bluetooth 5.4 vs 5.0 / GaN 65W vs หัวชาร์จธรรมดา / OLED vs IPS]"*) + single-pass natural Thai Gemini TTS phrasing (`ห้าจี`, `เอ็น เอฟ ซี`).
+- **3D Internal Cutaway (`3d-tech-explainer-reel`):** Suggest a Three.js 3D cutaway for invisible internal tech (e.g., *"แทรกซีน 3D Cutaway อธิบายการทำงานภายใน [เช่น ระบบตัดเสียง ANC / แบตเตอรี่ / เซ็นเซอร์]"*).
+- **Mechanical / Everyday Device Cutaway (`cutaway-lab-reel`):** Suggest an Emerald Drafting Board cutaway + macro zoom PiP for appliances/mechanical gadgets (e.g., *"แทรกภาพผ่ากลไกข้างใน [เช่น มอเตอร์ / ใบมีด / ไส้กรอง HEPA]"*).
+- Always include a **"ไม่ต้องแทรกซีนเสริม (ใช้เฉพาะรีวิวหลัก)"** option.

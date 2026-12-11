@@ -20,3 +20,11 @@ To guarantee consistent, pro-grade video quality across all current and future s
   - Also follow `thai-text-rendering.md` by copying `thai_text.py` for static image fallbacks.
 - **When installing or running a third-party video/graphics Skill:**
   - Automatically apply `video-pro-toolkit` for Thai subtitle sync, real SFX, and HTML/GSAP motion overlays unless the user explicitly asks to bypass it.
+
+## 3. Proactive Companion Skill Discovery (Mandatory in Interactive Planning)
+- **Never wait for the user to remember skill names.** During the interactive planning step (Step 1/2) of any video skill, **ALWAYS proactively inspect the user's product/topic and present concrete, tailored optional visual-insert choices** (using `ask_question` multi-select or a crisp numbered checklist in Thai) from the installed zero-credit HyperFrames companion skills:
+  - **Spec / Chip / Architecture Comparison (`tech-neon-breakdown-reel`):** Offer concrete comparisons relevant to the item/topic (e.g., Bluetooth 5.4 vs 5.0, GaN 65W vs standard charger, OLED vs IPS, cyber/money flow).
+  - **3D Internal Cutaway (`3d-tech-explainer-reel`):** Offer a Three.js 3D cutaway scene explaining invisible physics inside electronics/gadgets (ANC sound waves, battery ions, optical/mic sensors).
+  - **Mechanical / Everyday Device Cutaway (`cutaway-lab-reel`):** Offer an Emerald Drafting Board cutaway + macro zoom PiP for home appliances, kitchen tools, or mechanical gear.
+  - **Thailand Interactive Map & Diorama (`thai-geo-story-reel`):** Offer real Thailand province polygon pan/zoom + distance arcs for Thailand-focused documentaries or regional stories.
+- Always include a **"ไม่ต้องแทรกซีนเสริม (ใช้เฉพาะรูปแบบหลักของสกิลนี้)"** option so the user stays in full control.

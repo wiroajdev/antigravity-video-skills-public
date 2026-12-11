@@ -150,10 +150,11 @@ Once approved:
 
 ---
 
-## Optional Companion Visual Skills (Zero-Credit Feature Proof Inserts)
+## Optional Companion Visual Skills (Proactive Interactive Prompt — Mandatory)
 
-When selling **Tech/Gadget, Home & Lifestyle, or Health & Care** products where showing *how the product works inside* boosts trust and conversion (without spending extra Google Flow credits), optionally insert a 3–8s HyperFrames cutaway/explainer shot from:
+**Never expect the user to remember these skill names.** During **Interactive Planning (Step 1/2)**, when the product is in Tech/Gadget, Home & Lifestyle, or Health & Care, **ALWAYS proactively ask the user** whether they want to add a 3–8s zero-credit HyperFrames Feature-Proof insert tailored to the product:
 
-- **`cutaway-lab-reel`:** Clean SVG/Canvas2D mechanical cutaway & macro zoom PiP for home appliances, kitchen tools, or mechanical products.
-- **`3d-tech-explainer-reel`:** Three.js 3D cutaway with glowing physics/airflow/battery particles for electronics and smart gadgets.
-- **`tech-neon-breakdown-reel`:** Neon spec-comparison bars and chip/feature breakdown cards for comparing product tiers or models.
+- **`cutaway-lab-reel`:** *"แทรกซีนผ่ากลไกสินค้า (SVG/Canvas2D + ซูมมาโคร)"* — for home appliances, kitchen tools, or mechanical products.
+- **`3d-tech-explainer-reel`:** *"แทรกซีน 3D Cutaway อธิบายเทคโนโลยีภายใน"* — for electronics, audio, chargers, or smart gadgets.
+- **`tech-neon-breakdown-reel`:** *"แทรกซีนกราฟ Dark-Neon เทียบสเปก/รุ่น"* — for comparing product tiers or key specs.
+- Always include **"ไม่ต้องแทรกซีนเสริม (ใช้เฉพาะคลิปขายของหลัก)"**.

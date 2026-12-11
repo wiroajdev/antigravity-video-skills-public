@@ -174,9 +174,10 @@ Once approved:
 
 ---
 
-## Optional Companion Visual Skills (Thailand Maps & Technical Explainers)
+## Optional Companion Visual Skills (Proactive Interactive Prompt — Mandatory)
 
-When a documentary episode needs **accurate Thailand geographic storytelling** or **technical system breakdowns**, borrow engines/inserts from these installed HyperFrames skills:
+**Never expect the user to remember these skill names.** During **Interactive Story Planning**, **ALWAYS proactively ask the user** which specialized visual insert(s) match the episode's topic:
 
-- **`thai-geo-story-reel` (`references/map-story-engine.md`):** Use for Thailand-focused Historical, True Crime, or Recent News episodes needing real Thailand province polygon pan/zoom, drop pins, Haversine straight-line distance arcs (`ระยะเส้นตรงโดยประมาณ · ห่างราว XX กม.`), and inset Thailand mini-maps (re-skin palette to Netflix obsidian when needed).
-- **`tech-neon-breakdown-reel`:** Use for Cyber Fraud, Scam, or Corporate/Financial Tech Scandal episodes to visualize money flows, network topologies, or technical system comparisons.
+- **`thai-geo-story-reel` (`references/map-story-engine.md`):** *"แทรกฉากแผนที่ประเทศไทยพิกัดจริง (ซูมจังหวัด + ปักหมุด + เส้นวัดระยะทาง)"* — ideal for Thailand Historical, True Crime, or Recent News episodes (re-skinned to Netflix obsidian when needed).
+- **`tech-neon-breakdown-reel`:** *"แทรกไดอะแกรม Dark-Neon อธิบายเส้นทางเงิน / ระบบไซเบอร์ / โครงสร้างคดี"* — ideal for Cyber Fraud, Scams, or Corporate/Financial Scandals.
+- Always include **"ไม่ต้องแทรกซีนเสริม (ใช้เฉพาะรูปแบบสารคดีหลัก)"**.
