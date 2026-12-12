@@ -1,0 +1,83 @@
+{
+  "display_name": "Ember Orange Ebook Promo (Shopee AI guide)",
+  "description_th": "โปสเตอร์ขายอีบุ๊ก/คอร์ส โทนน้ำตาลไหม้-ส้มเรืองแสง ไล่เฉดดำด้านล่าง พาดหัวขาว+ส้ม ปก mockup เอียง เช็คลิสต์ติ๊กส้ม แถบราคาใหญ่ล่างสุด",
+  "description": "Dark ember-brown to black vertical gradient sales poster: orange pill tag, white+orange 2-line headline, tilted product-cover mockup left, orange check-circle benefit list right, small spec line, full-width black price bar with huge orange price.",
+  "source": "rea-video analysis of user reference image (AI Shopee ebook promo, 592x747)",
+  "reference_image": "data/references/ember_orange_ebook_promo.jpg",
+  "aspect_ratios": [
+    "4:5",
+    "1:1",
+    "9:16"
+  ],
+  "colors": {
+    "bg": "#0C0200",
+    "bg_alt": "#802D0F",
+    "card_bg": "#252436",
+    "card_border": "#FF8940",
+    "accent": "#FF7A2F",
+    "accent_2": "#F88944",
+    "ink": "#FFFFFF",
+    "ink_dark": "#1D0610",
+    "ink_muted": "#E8C9B5",
+    "grid_color": "rgba(255,122,47,0.06)",
+    "pro_green": "#1F9D55",
+    "con_red": "#E5432A",
+    "pill_bg": "#4F2205",
+    "pill_ink": "#FFB36B",
+    "pill_border": "#FF8940",
+    "badge_bg": "#FFFFFF",
+    "badge_ink": "#1D0610",
+    "price_bar_bg": "#0C0200",
+    "price_ink": "#F88944",
+    "gradient_stops": [
+      "#802D0F 0%",
+      "#4A1A0A 45%",
+      "#1D0610 80%",
+      "#0C0200 100%"
+    ]
+  },
+  "typography": {
+    "font_display": "'Prompt', 'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_body": "'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "effect_preset": "ecommerce_ribbon_sticker",
+    "weights": {
+      "pill": 600,
+      "headline": 700,
+      "lead": 400,
+      "bullets": 600,
+      "spec": 600,
+      "price": 800
+    },
+    "size_ratio_to_width": {
+      "pill": 0.034,
+      "headline": 0.075,
+      "lead": 0.04,
+      "bullets": 0.036,
+      "spec": 0.03,
+      "price": 0.14
+    },
+    "notes": "Rounded geometric Thai sans (Prompt-like). Headline line1 white, line2 orange #FF7A2F, left aligned, tight leading. Lead text white regular. Bullets white semibold. Price numeral huge orange with baht sign; supporting text small white beside it."
+  },
+  "layout": {
+    "top_left": "rounded pill tag: dark-brown fill, orange border/text, full radius",
+    "top_right": "white rotated-slightly (~3deg) rounded card badge: bold price pack + small subtext",
+    "headline": "2 lines left aligned below tag, ~7.5% width font; white then orange",
+    "lead": "2-line white paragraph under headline",
+    "mockup": "left column ~42% width, product cover tilted ~3deg with soft drop shadow",
+    "benefits": "right column ~50% width, 3 items, orange filled check-circle icon + white 2-line text",
+    "spec_line": "small white semibold line right-aligned above price bar",
+    "price_bar": "full-width bottom ~13%, near-black, thin orange top border line, huge orange price left + 2-line white explanation right"
+  },
+  "signature_templates": [
+    "pill_badge_overlay",
+    "split_hero_title",
+    "callout_card",
+    "outro_cream_card"
+  ],
+  "image_prompt_hints": "dark ember brown to black vertical gradient background with subtle warm glow at top, no photo clutter, flat vector-clean sales poster, orange accents",
+  "usage_th": "ใช้กับโปสเตอร์ขายอีบุ๊ก คอร์ส สินค้าดิจิทัล Shopee/TikTok Shop/Facebook ad — เรนเดอร์ไทยด้วย thai_text.draw_text เท่านั้น",
+  "name": "ember_orange_ebook_promo",
+  "media_type": "both",
+  "category": "ecommerce"
+}
