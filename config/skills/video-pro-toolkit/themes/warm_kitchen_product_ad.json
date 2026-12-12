@@ -1,0 +1,73 @@
+{
+  "display_name": "Warm Kitchen Product Ad (Joyoung style)",
+  "description_th": "โฆษณาสินค้าเครื่องใช้ในครัว โทนครีม-ทอง-ส้มอบอุ่น แสงแดดยามเช้า พื้นหลังเบลอ (bokeh) สินค้าเด่นขวา ข้อความซ้ายบน ปุ่ม CTA ส้ม",
+  "description": "Warm, airy lifestyle product ad: sunlit kitchen with creamy bokeh, hero product right, text block top-left (brand logo, orange sub-brand, bold headline, thin sub-headline), circular glass benefit callout, orange pill CTA bottom-right.",
+  "source": "rea-video analysis of user reference image (Joyoung PureCook rice cooker ad, 595x591)",
+  "reference_image": "data/references/warm_kitchen_product_ad.jpg",
+  "aspect_ratios": [
+    "1:1",
+    "4:5",
+    "9:16"
+  ],
+  "colors": {
+    "bg": "#FDF4E5",
+    "bg_alt": "#F3E2C7",
+    "card_bg": "#FFFFFF",
+    "card_border": "#F3C9A0",
+    "accent": "#F24700",
+    "accent_2": "#F26B1D",
+    "ink": "#FFFFFF",
+    "ink_dark": "#2B1D17",
+    "ink_muted": "#7A675A",
+    "grid_color": "rgba(242,71,0,0.06)",
+    "pro_green": "#1F9D55",
+    "con_red": "#E5432A",
+    "headline_orange": "#C8411F",
+    "cta_bg": "#F24700",
+    "cta_ink": "#FFFFFF",
+    "product_champagne": "#D9C2B0",
+    "counter_tan": "#BFA294",
+    "glow_gold": "rgba(255,200,120,0.55)"
+  },
+  "typography": {
+    "font_display": "'Prompt', 'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_body": "'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "effect_preset": "ecommerce_ribbon_sticker",
+    "weights": {
+      "sub_brand": 500,
+      "headline": 700,
+      "subheadline": 400,
+      "callout_number": 700,
+      "cta": 600
+    },
+    "size_ratio_to_width": {
+      "sub_brand": 0.034,
+      "headline": 0.062,
+      "subheadline": 0.044,
+      "callout_number": 0.034,
+      "cta": 0.032
+    },
+    "notes": "Rounded geometric Thai sans. Hierarchy: small orange sub-brand (PureCook) -> big bold dark/orange headline -> lighter dark-brown sub-headline. No stroke; legible on pale bokeh. Numeric benefit (52%) bold, small caption above it."
+  },
+  "layout": {
+    "logo": "brand logo top-left, orange, ~20% width",
+    "text_block": "top-left, left aligned, margin ~4% width, tight leading",
+    "hero_product": "right half, 3/4 angle, slightly below center, large (~55% width)",
+    "foreground_props": "food bowl bottom-left (rice, steam), blurred vegetables/protein mid-left",
+    "benefit_callout": "circular glass bubble (gold rim, soft glow) with arrows icons + small caption + bold number, floating mid-left",
+    "cta": "orange pill button bottom-right, white bold text + arrow icon, radius full",
+    "background": "sunlit kitchen window, cream/peach bokeh, golden-hour light rays, marble counter"
+  },
+  "signature_templates": [
+    "callout_card",
+    "pill_badge_overlay",
+    "callout_pointer",
+    "split_hero_title"
+  ],
+  "image_prompt_hints": "warm sunlit modern kitchen, creamy peach-gold bokeh background, golden hour light rays, marble countertop, steaming bowl of rice and healthy side dish in foreground, premium champagne-gold appliance hero at 3/4 angle, soft airy high-key look, leave top-left 35% clean for text",
+  "usage_th": "ใช้กับโฆษณาสินค้าเครื่องใช้ไฟฟ้าในครัว/สุขภาพ/ไลฟ์สไตล์ (Shopee, Facebook ad, ปก) — เรนเดอร์ไทยด้วย thai_text.draw_text เท่านั้น",
+  "name": "warm_kitchen_product_ad",
+  "media_type": "both",
+  "category": "ecommerce"
+}
