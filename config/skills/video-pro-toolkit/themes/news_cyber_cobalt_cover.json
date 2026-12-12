@@ -1,0 +1,74 @@
+{
+  "display_name": "News Cyber-Cobalt Cover (Analytica style)",
+  "description_th": "ปกข่าวเทคโนโลยี/ไซเบอร์: ภาพถ่ายหนัก contrast โทนมืดน้ำเงินคราม มี gradient ดำ→กรมท่าด้านล่าง ป้ายหมวดสีม่วงเข้ม พาดหัว 3 บรรทัด ขาว→ขาวบนน้ำเงิน→ฟ้าไซอัน",
+  "description": "News/analysis cover: dark high-contrast night photo with cobalt-navy bottom gradient, violet category tag, 3-line stacked Thai headline escalating white -> white -> cyan.",
+  "source": "rea-video analysis of user reference image (Analytica / Anthropic Times Square news cover, 586x613)",
+  "reference_image": "data/references/news_cyber_cobalt_cover.jpg",
+  "aspect_ratios": [
+    "4:5",
+    "1:1",
+    "9:16"
+  ],
+  "colors": {
+    "bg": "#010104",
+    "bg_alt": "#0D2044",
+    "card_bg": "#0F193B",
+    "card_border": "#16B9EC",
+    "accent": "#B101FD",
+    "accent_2": "#16B9EC",
+    "ink": "#FEFEFE",
+    "ink_dark": "#010104",
+    "ink_muted": "#94A3B8",
+    "grid_color": "rgba(22,185,236,0.08)",
+    "pro_green": "#1F9D55",
+    "con_red": "#E5432A",
+    "tag_bg": "#B101FD",
+    "tag_ink": "#FFFFFF",
+    "headline_1": "#FFFFFF",
+    "headline_2": "#FFFFFF",
+    "headline_3_cyan": "#2AD0FF",
+    "gradient_stops": [
+      "rgba(1,1,4,0)",
+      "#010104 35%",
+      "#0D2044 75%",
+      "#0F2146 100%"
+    ]
+  },
+  "typography": {
+    "font_display": "'Anuphan', 'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_body": "'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "effect_preset": "clean_tech",
+    "weights": {
+      "tag": 600,
+      "headline_1": 700,
+      "headline_2": 600,
+      "headline_3": 600
+    },
+    "size_ratio_to_width": {
+      "tag": 0.034,
+      "headline_1": 0.075,
+      "headline_2": 0.062,
+      "headline_3": 0.052
+    },
+    "notes": "Bold sans-serif Thai (Anuphan/Prompt-like). Tight leading ~1.15. Headline escalates in hierarchy: line1 largest pure white, line2 slightly smaller white, line3 cyan #2AD0FF as the 'consequence/risk' kicker. No stroke, no shadow; legibility comes from the dark gradient behind text."
+  },
+  "layout": {
+    "image_zone": "top ~70% full-bleed photo, desaturated-cool, crushed blacks, slight blue tint",
+    "text_zone": "bottom ~30%, left aligned, margin ~4% of width",
+    "category_tag": "rounded-rect pill (radius ~3px), violet #B101FD fill, white semi-bold text, padding 12x4px, top-left of text block, sits ~3% above headline",
+    "headline": "3 stacked lines, left aligned: 1) shocking hook w/ digits + '!' (white, biggest) 2) the finding (white) 3) the impact/risk (cyan)",
+    "overlay": "linear-gradient to bottom: transparent -> near-black (#010104) at ~35% of text zone -> cobalt navy #0D2044/#0F2146 at 100%",
+    "photo_treatment": "night city/LED-billboard, cool cyan-blue cast with small warm red/pink accent lights (hearts, neon); subject brand wordmark visible; high contrast, mild vignette"
+  },
+  "signature_templates": [
+    "split_hero_title",
+    "pill_badge_overlay",
+    "lower_third"
+  ],
+  "image_prompt_hints": "dark moody night photo of glowing LED billboards in Times Square, cool cobalt-blue cast, deep blacks, small magenta/red highlights, cinematic, high contrast, no text overlay; leave bottom 30% dark for headline",
+  "usage_th": "ใช้กับปกข่าว/วิเคราะห์เทคโนโลยี ความปลอดภัยไซเบอร์ AI ธุรกิจ (thumbnail, cover, reel title) — ห้ามเรนเดอร์ไทยด้วย PIL ดิบ ใช้ thai_text.draw_text เท่านั้น",
+  "name": "news_cyber_cobalt_cover",
+  "media_type": "both",
+  "category": "news_cover"
+}
