@@ -39,4 +39,16 @@ To guarantee consistent, pro-grade video quality across all current and future s
   1. Run `C:\DailyTalkWith_GemAntigravity\Anti Gravity Video Skill Personal\sync_from_machine.ps1`, then `git add -A`, `git commit`, and `git push` to `antigravity-video-skills-personal`.
   2. Mirror all public video skills (excluding `html-doc-toc`, caches, `.env`, and any private keys/configs) + `rules/` into `C:\DailyTalkWith_GemAntigravity\Anti Gravity Video Skills Public\config\`, then `git add -A`, `git commit`, and `git push` to `antigravity-video-skills-public`.
 
+## 6. Zero-Touch Live Style & Theme Catalog (Video & Image — Mandatory Opt-In Discovery)
+- **Zero-Touch DNA Preservation:** NEVER overwrite or dilute an existing skill's native DNA (scripts, prompts, pacing, or default palette). Each skill MUST keep its own native style as **Option #1 (Default)** during Interactive Planning.
+- **Live Discovery Before Interactive Step 1/2:** Before presenting style/theme choices in ANY video or image skill, run:
+  `python C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\style_registry.py list --media <video|image|all> --format menu`
+  - Present the skill's **Native Default DNA first**, plus **Top 2–3 matching themes** from the live catalog (so newly added video/image styles are ALWAYS recognized without Choice Overload), and link `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\data\themes_preview.png` so the user can view all installed themes visually.
+  - Also surface relevant reusable HyperFrames templates (`pros_cons_card`, `compare_table_4col`, `tier_hud_overlay`, etc.) and `presets_preview.png` (8 Text Style Presets × 34 Thai Google Fonts).
+- **Dynamic Resolution:** `hf_render.py --theme <id>` keeps its built-in presets untouched and automatically falls back to `style_registry.resolve_theme(<id>)` for any newly registered theme.
+- **Standard Intake for Any Future Video or Image Style:**
+  1. Extract colors, fonts, layout/cards/HUD, animation/pacing, and audio loudness (`rea-video` / pixel inspection).
+  2. Save/register via `style_registry.py register --file <spec.json> --name <slug> --media <video|image|both> --category <cat>` (auto-updates `data/themes_preview.png`).
+  3. Sync & push both Personal and Public GitHub repos per Section 5.
+
 

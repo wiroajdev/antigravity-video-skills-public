@@ -25,6 +25,7 @@ A centralized, opt-in toolkit designed to elevate every video skill in this work
   - `hf_render.py` — Module 3: Themeable HyperFrames HTML/GSAP renderer (`--props-file`, `--transparent` WebM/MOV alpha)
   - `sfx_mixer.py` — Module 4: One-command real SFX layer mixer (`bed.wav` + `cues.json` + Openverse SFX -> `bed_pro.wav`)
   - `vpt_runtime.py` — Module 5: Shared Python runtime (`FastClipCache` 4.5x faster sequential reader + `SubtitleTrack` `.karaoke.json` loader)
+  - `style_registry.py` — Module 6: Zero-Touch Read-Only Style & Theme Catalog (`list`, `resolve`, `preview`, `register`) scanning all video & image themes/templates/fonts live without altering existing skills' DNA
   - `thai_text.py` — Mandatory HarfBuzz + FreeType Thai renderer for any Pillow/PIL fallback
 - **Templates:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\templates\`
   - `title_card.html`, `lower_third.html`, `callout_card.html`, `karaoke_subs.html`, `pros_cons_card.html`, `compare_table_4col.html`, `tier_hud_overlay.html`

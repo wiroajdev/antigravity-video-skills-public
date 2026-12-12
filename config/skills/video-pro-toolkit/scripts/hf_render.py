@@ -161,8 +161,7 @@ def main() -> int:
     parser.add_argument(
         "--theme",
         default="cyber_indigo",
-        choices=list(THEME_PRESETS.keys()),
-        help="Built-in theme preset matching your video skill",
+        help="Built-in theme preset or any dynamic theme ID discovered by style_registry.py",
     )
     parser.add_argument(
         "--theme-json",
@@ -240,8 +239,18 @@ def main() -> int:
     if duration is None:
         duration = 4.0
 
-    # Merge theme
-    theme = dict(THEME_PRESETS[args.theme])
+    # Merge theme (built-in presets untouched; fallback to live style_registry.py for external/new themes)
+    if args.theme in THEME_PRESETS:
+        theme = dict(THEME_PRESETS[args.theme])
+    else:
+        if str(SCRIPT_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPT_DIR))
+        import style_registry
+        resolved = style_registry.resolve_theme(args.theme)
+        if not resolved:
+            print(f"[ERROR] Unknown theme '{args.theme}'. Run style_registry.py list to see available themes.", file=sys.stderr)
+            return 1
+        theme = resolved
     if args.theme_file:
         theme.update(json.loads(Path(args.theme_file).read_text(encoding="utf-8-sig")))
     elif args.theme_json:
