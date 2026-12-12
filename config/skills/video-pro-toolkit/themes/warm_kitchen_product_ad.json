@@ -30,7 +30,7 @@
     "glow_gold": "rgba(255,200,120,0.55)"
   },
   "typography": {
-    "font_display": "'Prompt', 'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_display": "'Prompt', 'Noto Sans Thai', sans-serif",
     "font_body": "'Prompt', 'Noto Sans Thai', sans-serif",
     "font_mono": "'IBM Plex Mono', monospace",
     "effect_preset": "ecommerce_ribbon_sticker",
@@ -48,7 +48,18 @@
       "callout_number": 0.034,
       "cta": 0.032
     },
-    "notes": "Rounded geometric Thai sans. Hierarchy: small orange sub-brand (PureCook) -> big bold dark/orange headline -> lighter dark-brown sub-headline. No stroke; legible on pale bokeh. Numeric benefit (52%) bold, small caption above it."
+    "notes": "Rounded geometric Thai sans. Hierarchy: small orange sub-brand (PureCook) -> big bold dark/orange headline -> lighter dark-brown sub-headline. No stroke; legible on pale bokeh. Numeric benefit (52%) bold, small caption above it.",
+    "font_match": {
+      "method": "rendered side-by-side vs thai_google_fonts.json catalog (Chromium/Google Fonts)",
+      "best": "Prompt",
+      "alternates": [
+        "Anuphan",
+        "Kanit"
+      ],
+      "detail": "Prompt Bold (headline) + Prompt/Anuphan Regular (sub-headline)",
+      "confidence": "medium (visual match from JPG; verify if exact font known)",
+      "sheet": "data/references/font_match_sheet_3styles.png"
+    }
   },
   "layout": {
     "logo": "brand logo top-left, orange, ~20% width",

@@ -35,7 +35,7 @@
     ]
   },
   "typography": {
-    "font_display": "'Anuphan', 'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_display": "'Anuphan', 'Noto Sans Thai', sans-serif",
     "font_body": "'Prompt', 'Noto Sans Thai', sans-serif",
     "font_mono": "'IBM Plex Mono', monospace",
     "effect_preset": "clean_tech",
@@ -51,7 +51,18 @@
       "headline_2": 0.062,
       "headline_3": 0.052
     },
-    "notes": "Bold sans-serif Thai (Anuphan/Prompt-like). Tight leading ~1.15. Headline escalates in hierarchy: line1 largest pure white, line2 slightly smaller white, line3 cyan #2AD0FF as the 'consequence/risk' kicker. No stroke, no shadow; legibility comes from the dark gradient behind text."
+    "notes": "Bold sans-serif Thai (Anuphan/Prompt-like). Tight leading ~1.15. Headline escalates in hierarchy: line1 largest pure white, line2 slightly smaller white, line3 cyan #2AD0FF as the 'consequence/risk' kicker. No stroke, no shadow; legibility comes from the dark gradient behind text.",
+    "font_match": {
+      "method": "rendered side-by-side vs thai_google_fonts.json catalog (Chromium/Google Fonts)",
+      "best": "Anuphan",
+      "alternates": [
+        "Prompt",
+        "Noto Sans Thai"
+      ],
+      "detail": "Anuphan Bold/SemiBold (headline), Medium (tag)",
+      "confidence": "medium (visual match from JPG; verify if exact font known)",
+      "sheet": "data/references/font_match_sheet_3styles.png"
+    }
   },
   "layout": {
     "image_zone": "top ~70% full-bleed photo, desaturated-cool, crushed blacks, slight blue tint",

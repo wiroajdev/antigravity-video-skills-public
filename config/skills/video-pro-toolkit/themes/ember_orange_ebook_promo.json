@@ -37,7 +37,7 @@
     ]
   },
   "typography": {
-    "font_display": "'Prompt', 'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_display": "'Prompt', 'Noto Sans Thai', sans-serif",
     "font_body": "'Prompt', 'Noto Sans Thai', sans-serif",
     "font_mono": "'IBM Plex Mono', monospace",
     "effect_preset": "ecommerce_ribbon_sticker",
@@ -57,7 +57,18 @@
       "spec": 0.03,
       "price": 0.14
     },
-    "notes": "Rounded geometric Thai sans (Prompt-like). Headline line1 white, line2 orange #FF7A2F, left aligned, tight leading. Lead text white regular. Bullets white semibold. Price numeral huge orange with baht sign; supporting text small white beside it."
+    "notes": "Rounded geometric Thai sans (Prompt-like). Headline line1 white, line2 orange #FF7A2F, left aligned, tight leading. Lead text white regular. Bullets white semibold. Price numeral huge orange with baht sign; supporting text small white beside it.",
+    "font_match": {
+      "method": "rendered side-by-side vs thai_google_fonts.json catalog (Chromium/Google Fonts)",
+      "best": "Prompt",
+      "alternates": [
+        "Kanit",
+        "Anuphan"
+      ],
+      "detail": "Prompt Bold/ExtraBold (headline, price), SemiBold (bullets)",
+      "confidence": "medium (visual match from JPG; verify if exact font known)",
+      "sheet": "data/references/font_match_sheet_3styles.png"
+    }
   },
   "layout": {
     "top_left": "rounded pill tag: dark-brown fill, orange border/text, full radius",
