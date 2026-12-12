@@ -443,6 +443,8 @@ def main() -> int:
             return 1
         slug = re.sub(r"[^a-z0-9_]+", "_", args.name.strip().lower()).strip("_")
         data = json.loads(src.read_text(encoding="utf-8-sig"))
+        if not (isinstance(data.get("typography"), dict) and data["typography"].get("font_match")):
+            print("[WARNING] typography.font_match missing! Run scripts/font_match.py against ALL fonts (thai_google_fonts.json + skills/*/assets/fonts) before registering (rule 6.1b).", file=sys.stderr)
         data["name"] = slug
         data["media_type"] = args.media
         data["category"] = args.category

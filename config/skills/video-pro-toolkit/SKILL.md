@@ -146,3 +146,6 @@ subs = SubtitleTrack.from_karaoke_json("sync/vo.karaoke.json")
 frame = clips.get_frame_pil("v01_emerald.mp4", t)
 caption = subs.text_at(t)
 ```
+
+## Font Match Before Registering Styles (Mandatory)
+Before style_registry.py register, run scripts/font_match.py to compare the reference image's text with ALL current fonts (catalog JSON + skills' assets/fonts) and record 	ypography.font_match. See rules/video-pro-toolkit-standard.md 6 step 1b.
