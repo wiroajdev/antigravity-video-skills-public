@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@500;600;700&family=Kanit:wght@500;700;800&family=Prompt:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #1B1E26;
+        --bg-alt: #181920;
+        --card-bg: #222630;
+        --accent: #F36815;
+        --accent-2: #CA5918;
+        --ink: #F5F3EF;
+        --ink-dark: #1B1E26;
+        --ink-muted: #9AA3B2;
+        --pro-green: #1F9D55;
+        --con-red: #E5432A;
+        --font-display: 'Barlow Condensed', 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-body: 'Inter', 'Prompt', 'Noto Sans Thai', sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: radial-gradient(circle at 30% 45%, #272B36 0%, var(--bg) 55%, var(--bg-alt) 100%);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+      body.transparent, body.transparent #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7% 4.5% 9%;
+        gap: 3.5%;
+      }
+      body.portrait #root {
+        flex-direction: column;
+        padding: 12% 5.5% 14%;
+        gap: 32px;
+      }
+      .media-panel {
+        flex: 1.12;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 4px solid var(--accent);
+        background: radial-gradient(circle at 50% 50%, #6A3210 0%, #161414 75%);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      }
+      body.portrait .media-panel {
+        flex: 0 0 auto;
+        width: 100%;
+        max-height: 36%;
+      }
+      .media-panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .media-panel img.contain {
+        object-fit: contain;
+        padding: 24px;
+      }
+      .media-placeholder {
+        font-family: var(--font-display);
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: rgba(245, 243, 239, 0.25);
+        text-transform: uppercase;
+      }
+      .card {
+        flex: 0.92;
+        width: 100%;
+        background: var(--card-bg);
+        border-radius: 26px;
+        border-top: 6px solid var(--accent);
+        padding: 34px 36px 36px;
+        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      body.portrait .card {
+        flex: 0 0 auto;
+        padding: 30px 30px 34px;
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 6px;
+      }
+      .tier-chip {
+        background: var(--accent);
+        color: var(--ink-dark);
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 800;
+        padding: 4px 16px;
+        border-radius: 7px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        line-height: 1.1;
+      }
+      .card-title {
+        font-family: var(--font-display);
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--ink);
+        line-height: 1.05;
+      }
+      .rows {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        border: 2px solid transparent;
+        background: rgba(255, 255, 255, 0.02);
+        transition: background 0.25s ease, border-color 0.25s ease;
+      }
+      .row.active {
+        background: rgba(243, 104, 21, 0.20);
+        border-color: var(--accent);
+      }
+      .row.con {
+        background: rgba(229, 67, 42, 0.11);
+        border-color: rgba(229, 67, 42, 0.65);
+        align-items: flex-start;
+      }
+      .row.con.active {
+        background: rgba(229, 67, 42, 0.22);
+        border-color: var(--con-red);
+      }
+      .icon-circle {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1;
+      }
+      .icon-circle.pro { background: var(--pro-green); }
+      .icon-circle.con { background: var(--con-red); margin-top: 2px; }
+      .row-body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .watch-tag {
+        display: inline-block;
+        width: fit-content;
+        background: var(--con-red);
+        color: #FFFFFF;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 2px 10px;
+        border-radius: 6px;
+        letter-spacing: 0.02em;
+      }
+      .row-text {
+        font-size: clamp(24px, 1.85vw, 34px);
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+      body.portrait .row-text { font-size: 32px; }
+      .pause-pill {
+        position: absolute;
+        bottom: 4.5%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: rgba(20, 22, 28, 0.92);
+        border: 2px solid var(--accent);
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        text-transform: uppercase;
+      }
+      .pause-dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--ink-dark);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="media-panel" id="mediaPanel">
+        <img id="mediaImg" style="display:none;" />
+        <div class="media-placeholder" id="mediaPlaceholder">PRODUCT PREVIEW</div>
+      </div>
+
+      <div class="card" id="pcCard">
+        <div class="card-header">
+          <span class="tier-chip" id="tierChip">SWEET SPOT</span>
+          <div class="card-title" id="cardTitle">PROS &amp; CONS</div>
+        </div>
+        <div class="rows" id="rowsWrap"></div>
+      </div>
+
+      <div class="pause-pill" id="pausePill">
+        <span class="pause-dot">||</span>
+        <span id="pauseText">PAUSE HERE TO COMPARE</span>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme || {};
+      const p = PAYLOAD.props || {};
+      const rootStyle = document.documentElement.style;
+      if (t.bg && t.bg !== "transparent") rootStyle.setProperty("--bg", t.bg);
+      if (t.bg_alt && t.bg_alt !== "transparent") rootStyle.setProperty("--bg-alt", t.bg_alt);
+      if (t.card_bg) rootStyle.setProperty("--card-bg", t.card_bg);
+      if (t.accent) rootStyle.setProperty("--accent", t.accent);
+      if (t.accent_2) rootStyle.setProperty("--accent-2", t.accent_2);
+      if (t.ink) rootStyle.setProperty("--ink", t.ink);
+      if (t.ink_dark) rootStyle.setProperty("--ink-dark", t.ink_dark);
+      if (t.pro_green) rootStyle.setProperty("--pro-green", t.pro_green);
+      if (t.con_red) rootStyle.setProperty("--con-red", t.con_red);
+      if (t.font_display) rootStyle.setProperty("--font-display", t.font_display);
+      if (t.font_body) rootStyle.setProperty("--font-body", t.font_body);
+
+      if (PAYLOAD.transparent) document.body.classList.add("transparent");
+      if (__HEIGHT__ > __WIDTH__) document.body.classList.add("portrait");
+
+      if (p.hide_media) {
+        document.getElementById("mediaPanel").style.display = "none";
+      } else if (p.image) {
+        const img = document.getElementById("mediaImg");
+        img.src = p.image;
+        img.style.display = "block";
+        if (p.image_fit === "contain") img.classList.add("contain");
+        document.getElementById("mediaPlaceholder").style.display = "none";
+      } else if (p.product_name) {
+        document.getElementById("mediaPlaceholder").textContent = p.product_name;
+      }
+
+      document.getElementById("tierChip").textContent = p.tier || "SWEET SPOT";
+      document.getElementById("cardTitle").textContent = p.title || "PROS & CONS";
+
+      const pros = Array.isArray(p.pros) && p.pros.length
+        ? p.pros
+        : ["เสียงคมชัด ไม่ต้องลงไดรเวอร์", "มีปุ่มปรับ Gain ด้านหน้าตัวเครื่อง", "ระบบกันสะเทือนในตัว"];
+      const cons = Array.isArray(p.cons) && p.cons.length
+        ? p.cons
+        : ["รองรับเฉพาะ USB-C ไม่มีช่อง XLR"];
+      const conLabel = p.con_label || "Watch out";
+
+      const rowsWrap = document.getElementById("rowsWrap");
+      const rowEls = [];
+
+      pros.forEach((text) => {
+        const div = document.createElement("div");
+        div.className = "row pro";
+        div.innerHTML = `<div class="icon-circle pro">+</div><div class="row-body"><div class="row-text"></div></div>`;
+        div.querySelector(".row-text").textContent = text;
+        rowsWrap.appendChild(div);
+        rowEls.push(div);
+      });
+
+      cons.forEach((text) => {
+        const div = document.createElement("div");
+        div.className = "row con";
+        div.innerHTML = `<div class="icon-circle con">-</div><div class="row-body"><span class="watch-tag"></span><div class="row-text"></div></div>`;
+        div.querySelector(".watch-tag").textContent = conLabel;
+        div.querySelector(".row-text").textContent = text;
+        rowsWrap.appendChild(div);
+        rowEls.push(div);
+      });
+
+      if (p.pause_text !== false) {
+        const pill = document.getElementById("pausePill");
+        pill.style.display = "flex";
+        if (typeof p.pause_text === "string" && p.pause_text.trim()) {
+          document.getElementById("pauseText").textContent = p.pause_text;
+        }
+      }
+
+      const dur = Number("__DURATION__") || 8.0;
+      const tl = gsap.timeline();
+      tl.from("#mediaPanel", { x: -48, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.05)
+        .from("#pcCard", { x: 48, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.12)
+        .from(rowEls, { x: 30, opacity: 0, duration: 0.35, stagger: 0.12, ease: "power3.out" }, 0.28);
+
+      // Highlight sweep across rows synced to duration
+      const sweepStart = 0.85;
+      const sweepEnd = Math.max(sweepStart + 1.0, dur - 0.6);
+      const step = (sweepEnd - sweepStart) / Math.max(1, rowEls.length);
+      rowEls.forEach((el, idx) => {
+        const tAt = sweepStart + idx * step;
+        tl.call(() => {
+          rowEls.forEach((r) => r.classList.remove("active"));
+          el.classList.add("active");
+        }, null, tAt);
+      });
+
+      if (p.pause_text !== false) {
+        tl.from("#pausePill", { y: 24, opacity: 0, duration: 0.35, ease: "power3.out" }, Math.max(0.8, dur - 2.2));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@500;600;700&family=Kanit:wght@500;700;800&family=Prompt:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #1B1E26;
+        --bg-alt: #181920;
+        --card-bg: #252A34;
+        --accent: #F36815;
+        --ink: #F5F3EF;
+        --ink-dark: #1B1E26;
+        --ink-muted: #9AA3B2;
+        --font-display: 'Barlow Condensed', 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-body: 'Inter', 'Prompt', 'Noto Sans Thai', sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, #262A35 0%, var(--bg) 58%, var(--bg-alt) 100%);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 4% 4.5% 7.5%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .title {
+        font-family: var(--font-display);
+        font-size: clamp(46px, 3.6vw, 68px);
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .title .accent { color: var(--accent); }
+      .cta-chip {
+        background: #CA5918;
+        color: var(--ink-dark);
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 800;
+        padding: 10px 22px;
+        border-radius: 7px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .table-area {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 18px;
+        min-height: 0;
+      }
+      body.portrait .table-area {
+        grid-template-columns: 1fr;
+      }
+      .row-labels {
+        display: flex;
+        flex-direction: column;
+        padding-top: 230px;
+        padding-bottom: 12px;
+      }
+      body.portrait .row-labels { display: none; }
+      .row-label {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 14px;
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        text-align: right;
+      }
+      .cols-wrap {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        height: 100%;
+      }
+      body.portrait .cols-wrap {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .col-card {
+        background: var(--card-bg);
+        border-radius: 22px;
+        border: 4px solid transparent;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 20px 16px 12px;
+        transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      }
+      .col-card.active {
+        border-color: var(--accent);
+        background: linear-gradient(180deg, rgba(243, 104, 21, 0.22) 0%, rgba(58, 36, 26, 0.92) 100%);
+        box-shadow: 0 0 36px rgba(243, 104, 21, 0.22);
+      }
+      .col-top {
+        height: 210px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-bottom: 16px;
+      }
+      body.portrait .col-top { height: 150px; }
+      .col-img {
+        max-height: 112px;
+        max-width: 82%;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+      }
+      .col-tier {
+        background: var(--accent);
+        color: var(--ink-dark);
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        padding: 3px 14px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .col-name {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--ink);
+        text-transform: uppercase;
+        text-align: center;
+        line-height: 1.1;
+      }
+      .col-cells {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .cell {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 8px 6px;
+        font-size: clamp(20px, 1.35vw, 25px);
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .cell-sublabel {
+        display: none;
+        font-family: var(--font-display);
+        font-size: 16px;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+      body.portrait .cell-sublabel { display: block; }
+      .pause-pill {
+        position: absolute;
+        bottom: 2.2%;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 22px;
+        border-radius: 999px;
+        background: rgba(20, 22, 28, 0.92);
+        border: 2px solid var(--accent);
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .pause-dot {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--ink-dark);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="header" id="headerBar">
+        <div class="title">
+          <span id="titleMain">WHICH ONE SHOULD YOU </span><span class="accent" id="titleAccent">CLICK?</span>
+        </div>
+        <div class="cta-chip" id="ctaChip">ALL LINKS IN THE DESCRIPTION ↓</div>
+      </div>
+
+      <div class="table-area">
+        <div class="row-labels" id="rowLabels"></div>
+        <div class="cols-wrap" id="colsWrap"></div>
+      </div>
+
+      <div class="pause-pill" id="pausePill">
+        <span class="pause-dot">||</span>
+        <span id="pauseText">PAUSE HERE TO COMPARE</span>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme || {};
+      const p = PAYLOAD.props || {};
+      const rs = document.documentElement.style;
+      if (t.bg && t.bg !== "transparent") rs.setProperty("--bg", t.bg);
+      if (t.bg_alt && t.bg_alt !== "transparent") rs.setProperty("--bg-alt", t.bg_alt);
+      if (t.card_bg) rs.setProperty("--card-bg", t.card_bg);
+      if (t.accent) rs.setProperty("--accent", t.accent);
+      if (t.ink) rs.setProperty("--ink", t.ink);
+      if (t.ink_dark) rs.setProperty("--ink-dark", t.ink_dark);
+      if (t.font_display) rs.setProperty("--font-display", t.font_display);
+      if (t.font_body) rs.setProperty("--font-body", t.font_body);
+
+      if (__HEIGHT__ > __WIDTH__) document.body.classList.add("portrait");
+
+      if (p.title) document.getElementById("titleMain").textContent = p.title + " ";
+      if (p.title_accent) document.getElementById("titleAccent").textContent = p.title_accent;
+      if (p.cta_text === false) {
+        document.getElementById("ctaChip").style.display = "none";
+      } else if (typeof p.cta_text === "string") {
+        document.getElementById("ctaChip").textContent = p.cta_text;
+      }
+      if (p.pause_text === false) {
+        document.getElementById("pausePill").style.display = "none";
+      } else if (typeof p.pause_text === "string") {
+        document.getElementById("pauseText").textContent = p.pause_text;
+      }
+
+      const rowLabels = Array.isArray(p.rows) && p.rows.length
+        ? p.rows
+        : ["CONNECTION", "MONITORING", "WORKS WITH", "EXTRAS", "BEST FOR"];
+
+      const items = Array.isArray(p.items) && p.items.length
+        ? p.items
+        : [
+            { tier: "BUDGET", name: "PICK 1", values: ["USB-C / XLR", "Yes, level", "PC / Mac", "On/Off switch", "เริ่มต้นคุ้มสุด"] },
+            { tier: "SWEET SPOT", name: "PICK 2", values: ["USB-C", "Zero latency", "PC / Laptop", "Mute & Gain", "ครบเครื่องสุด"] },
+            { tier: "UPGRADE", name: "PICK 3", values: ["USB-C", "3.5mm", "USB-C PC", "DSP / Auto Gain", "สตรีมเมอร์"] },
+            { tier: "PREMIUM", name: "PICK 4", values: ["USB-C", "Zero latency", "PC / Phone", "Pop Filter", "งานโปรจริงจัง"] },
+          ];
+
+      const labelsWrap = document.getElementById("rowLabels");
+      rowLabels.forEach((lbl) => {
+        const div = document.createElement("div");
+        div.className = "row-label";
+        div.textContent = lbl;
+        labelsWrap.appendChild(div);
+      });
+
+      const colsWrap = document.getElementById("colsWrap");
+      if (__WIDTH__ >= __HEIGHT__) {
+        colsWrap.style.gridTemplateColumns = `repeat(${items.length}, 1fr)`;
+      }
+
+      const colEls = [];
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "col-card";
+        if (typeof p.active_index === "number" && p.active_index === idx) {
+          card.classList.add("active");
+        }
+        const imgHtml = item.image ? `<img class="col-img" src="${item.image}" />` : "";
+        card.innerHTML = `
+          <div class="col-top">
+            ${imgHtml}
+            <div class="col-tier"></div>
+            <div class="col-name"></div>
+          </div>
+          <div class="col-cells"></div>
+        `;
+        card.querySelector(".col-tier").textContent = item.tier || `PICK ${idx + 1}`;
+        card.querySelector(".col-name").textContent = item.name || "";
+
+        const cellsWrap = card.querySelector(".col-cells");
+        rowLabels.forEach((lbl, rIdx) => {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          const val = (item.values && item.values[rIdx]) || "-";
+          cell.innerHTML = `<span class="cell-sublabel"></span><span class="cell-val"></span>`;
+          cell.querySelector(".cell-sublabel").textContent = lbl;
+          cell.querySelector(".cell-val").textContent = val;
+          cellsWrap.appendChild(cell);
+        });
+        colsWrap.appendChild(card);
+        colEls.push(card);
+      });
+
+      const dur = Number("__DURATION__") || 10.0;
+      const tl = gsap.timeline();
+      tl.from("#headerBar", { y: -28, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.05)
+        .from(colEls, { y: 40, opacity: 0, duration: 0.45, stagger: 0.1, ease: "power3.out" }, 0.16)
+        .from("#rowLabels .row-label", { x: -24, opacity: 0, duration: 0.35, stagger: 0.06, ease: "power2.out" }, 0.25);
+
+      // Optional animated sweep across columns (default true if active_index not fixed)
+      if (p.sweep_columns !== false && typeof p.active_index !== "number") {
+        const startT = 0.9;
+        const endT = Math.max(startT + 1.0, dur - 0.8);
+        const step = (endT - startT) / Math.max(1, colEls.length);
+        colEls.forEach((el, idx) => {
+          tl.call(() => {
+            colEls.forEach((c) => c.classList.remove("active"));
+            el.classList.add("active");
+          }, null, startT + idx * step);
+        });
+      }
+
+      if (p.pause_text !== false) {
+        tl.from("#pausePill", { y: 20, opacity: 0, duration: 0.35, ease: "power3.out" }, Math.max(0.9, dur - 2.4));
+      }
+    </script>
+  </body>
+</html>

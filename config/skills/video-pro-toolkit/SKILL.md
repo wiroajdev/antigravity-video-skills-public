@@ -27,7 +27,7 @@ A centralized, opt-in toolkit designed to elevate every video skill in this work
   - `vpt_runtime.py` — Module 5: Shared Python runtime (`FastClipCache` 4.5x faster sequential reader + `SubtitleTrack` `.karaoke.json` loader)
   - `thai_text.py` — Mandatory HarfBuzz + FreeType Thai renderer for any Pillow/PIL fallback
 - **Templates:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\templates\`
-  - `title_card.html`, `lower_third.html`, `callout_card.html`, `karaoke_subs.html`
+  - `title_card.html`, `lower_third.html`, `callout_card.html`, `karaoke_subs.html`, `pros_cons_card.html`, `compare_table_4col.html`, `tier_hud_overlay.html`
 - **Shared Asset Cache:** `C:\Users\wiroa\.gemini\config\shared\video_assets_cache\` (reused across all skills)
 
 > **Windows PowerShell Note:** Invoke HyperFrames via `hyperframes.cmd` (or `hf_render.py`, which handles `.cmd` automatically) because PowerShell ExecutionPolicy blocks `.ps1` shims.
@@ -84,6 +84,7 @@ Render pro-grade HTML/CSS/GSAP motion graphics (with spring physics, glassmorphi
 | `shopee` | `shopee-affiliate-video` | Vibrant Shopee orange `#EE4D2D` + gold pop |
 | `cyber_indigo` | `github-skill-tutorial-video` | Cyber indigo `#6366F1` + cyan `#22D3EE` |
 | `creator_cream` | Talking-head / creator style | Warm grid paper `#F5F2E9`, coral `#F05A28` & ink |
+| `peak_picks` | `gadget-review-studio` / Top-N Roundups (all video skills) | Charcoal-navy `#1B1E26`, signal-orange `#F36815`, condensed caps HUD + Pros/Cons + 4-col compare |
 
 **Examples:**
 

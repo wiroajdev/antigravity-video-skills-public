@@ -12,6 +12,7 @@ Built-in theme presets match our existing video skills:
   - shopee        (shopee-affiliate-video: vibrant orange/gold, punchy pop)
   - cyber_indigo  (github-skill-tutorial-video: dark indigo, cyan/violet glow)
   - creator_cream (TarHarit / modern creator: warm grid paper, coral-orange & ink)
+  - peak_picks    (Peak Product Picks Top-N roundup: charcoal-navy #1B1E26, signal-orange #F36815, condensed caps)
 
 Usage:
   python hf_render.py --template title_card --theme netflix --aspect 9:16 --duration 3.5 \
@@ -105,6 +106,24 @@ THEME_PRESETS: Dict[str, Dict[str, str]] = {
         "font_display": "'Kanit', 'Noto Sans Thai', sans-serif",
         "font_mono": "'IBM Plex Mono', monospace",
         "grid_color": "rgba(15, 23, 42, 0.06)",
+    },
+    "peak_picks": {
+        "name": "peak_picks",
+        "bg": "#1B1E26",
+        "bg_alt": "#181920",
+        "card_bg": "#222630",
+        "card_border": "#F36815",
+        "ink": "#F5F3EF",
+        "ink_dark": "#1B1E26",
+        "ink_muted": "#9AA3B2",
+        "accent": "#F36815",
+        "accent_2": "#CA5918",
+        "pro_green": "#1F9D55",
+        "con_red": "#E5432A",
+        "font_display": "'Barlow Condensed', 'Kanit', 'Noto Sans Thai', sans-serif",
+        "font_body": "'Inter', 'Prompt', 'Noto Sans Thai', sans-serif",
+        "font_mono": "'IBM Plex Mono', monospace",
+        "grid_color": "rgba(255, 255, 255, 0.04)",
     },
 }
 

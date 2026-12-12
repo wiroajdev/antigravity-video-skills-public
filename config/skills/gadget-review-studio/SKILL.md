@@ -47,7 +47,10 @@ gadget-review-studio/
 │   ├── callout_pointer.html       # Clean white leader-line pointing to real button/part
 │   ├── spec_compare_cards.html    # Side-by-side white rounded cards (colors/specs/vs)
 │   ├── pill_badge_overlay.html    # Clean white pill lower-third + price/warranty badge
-│   └── outro_cream_card.html      # Warm cream end screen with socials & next-video slots
+│   ├── outro_cream_card.html      # Warm cream end screen with socials & next-video slots
+│   ├── pros_cons_card.html        # Peak Picks split product + Pros & Cons with orange highlight sweep
+│   ├── compare_table_4col.html    # Peak Picks 4-column comparison table + Pause Here pill
+│   └── tier_hud_overlay.html      # Peak Picks persistent transparent HUD (CTA, lower-third, tier tabs)
 ├── scripts/
 │   ├── review_tts.py              # Auto Gemini TTS API (Primary->Secondary) + edge-tts
 │   ├── review_assembler.py        # Multi-angle B-roll + photo Ken Burns + HF overlays + QC + 1080p render
@@ -85,6 +88,7 @@ Inspect the product photos & details, consult `themes/` (run `theme_importer.py 
    - `bright_minimal_prompt` — **Bright Minimal Apple-Style Studio (`Prompt` Font)** (Luminous Ice-White Studio + Pastel Sky-Cyan Aura + Frosted White Glass Spec Cards + `Prompt` Font + Bottom Thai Subtitles, no 9:16 end-screen clutter)
    - `fam_minimal_studio` — **FAM Space Minimalist Studio** (Matte White Desk + Pitch-Black Shadow Backdrop + Top-Down White Desk & Mini Succulent + Tiny Editorial Labels + Calm Cinematic Pacing)
    - `ctr_highspeed_neon` — **Consumer Tech Review High-Speed Neon** (Fast 2s Cuts + Dual Neon/RGB Glow + Dynamic Neon Screen Backdrop + Macro Tilts + Punchy Price/CTA)
+   - `peak_picks_orange_roundup` — **Peak Picks Orange-Charcoal Ranking (Top-N Roundup)** (Charcoal-Navy `#1B1E26` + Signal-Orange `#F36815` + Persistent Tier HUD + Pros & Cons Highlight Sweep + 4-Column Compare Table — also available across all video skills via `video-pro-toolkit --theme peak_picks`)
    - *(Plus any custom themes added later via `rea-video`!)*
 2. **Product Category & Dynamic Review Environments:** Auto-pick the matching Environment Pack (`tech_desk`, `kitchen_appliance`, `smart_home`, `outdoor_travel`, `health_beauty`) aligned with the chosen Style, with multi-angle camera blocking (Macro Dolly-In, Slow Pull-Out, Orbit Arc, Top-Down, Hands-on Close-up, Low-Angle Tilt).
 3. **Format & Duration:**

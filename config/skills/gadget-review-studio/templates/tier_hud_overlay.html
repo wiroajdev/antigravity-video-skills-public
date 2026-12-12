@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@500;600;700&family=Kanit:wght@500;700;800&family=Prompt:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: transparent;
+        --accent: #F36815;
+        --accent-2: #CA5918;
+        --ink: #F5F3EF;
+        --ink-dark: #1B1E26;
+        --ink-muted: #C2C8D4;
+        --tab-off-bg: #232731;
+        --tab-off-text: #8A93A3;
+        --hud-bar-bg: rgba(20, 22, 28, 0.84);
+        --font-display: 'Barlow Condensed', 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-body: 'Inter', 'Prompt', 'Noto Sans Thai', sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-body);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      .cta-top-right {
+        position: absolute;
+        top: 32px;
+        right: 36px;
+        background: var(--accent-2);
+        color: var(--ink-dark);
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 800;
+        padding: 10px 22px;
+        border-radius: 7px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+      body.portrait .cta-top-right {
+        top: 72px;
+        right: 32px;
+        font-size: 28px;
+        padding: 8px 18px;
+      }
+      .lower-third {
+        position: absolute;
+        bottom: 34px;
+        left: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--hud-bar-bg);
+        padding: 8px 18px 8px 8px;
+        border-radius: 10px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+      body.portrait .lower-third {
+        bottom: 240px;
+        left: 32px;
+        right: 32px;
+        flex-wrap: wrap;
+      }
+      .lt-tier {
+        background: var(--accent);
+        color: var(--ink-dark);
+        font-family: var(--font-display);
+        font-size: 34px;
+        font-weight: 800;
+        padding: 4px 14px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .lt-name {
+        font-family: var(--font-display);
+        font-size: 38px;
+        font-weight: 800;
+        color: var(--ink);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .lt-sub {
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        margin-left: 4px;
+      }
+      .right-stack {
+        position: absolute;
+        bottom: 34px;
+        right: 36px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+      body.portrait .right-stack {
+        bottom: 140px;
+        right: 32px;
+      }
+      .tier-big {
+        background: var(--accent);
+        color: var(--ink-dark);
+        font-family: var(--font-display);
+        font-size: 46px;
+        font-weight: 800;
+        padding: 6px 20px;
+        border-radius: 7px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      }
+      .pick-counter {
+        background: #252A34;
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        padding: 4px 14px;
+        border-radius: 5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .tier-tabs {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .tab {
+        background: var(--tab-off-bg);
+        color: var(--tab-off-text);
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 800;
+        padding: 6px 16px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .tab.active {
+        background: var(--accent);
+        color: var(--ink-dark);
+      }
+      body.portrait .tab { font-size: 24px; padding: 5px 12px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="cta-top-right" id="ctaTop">ALL LINKS IN THE DESCRIPTION ↓</div>
+
+      <div class="lower-third" id="lowerThird">
+        <span class="lt-tier" id="ltTier">SWEET SPOT</span>
+        <span class="lt-name" id="ltName">PRODUCT NAME</span>
+        <span class="lt-sub" id="ltSub">Link in the description</span>
+      </div>
+
+      <div class="right-stack" id="rightStack">
+        <div class="tier-big" id="tierBig">SWEET SPOT</div>
+        <div class="pick-counter" id="pickCounter">PICK 2 OF 4</div>
+        <div class="tier-tabs" id="tierTabs"></div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const t = PAYLOAD.theme || {};
+      const p = PAYLOAD.props || {};
+      const rs = document.documentElement.style;
+      if (!PAYLOAD.transparent && t.bg) rs.setProperty("--bg", t.bg);
+      if (t.accent) rs.setProperty("--accent", t.accent);
+      if (t.accent_2) rs.setProperty("--accent-2", t.accent_2);
+      if (t.ink) rs.setProperty("--ink", t.ink);
+      if (t.ink_dark) rs.setProperty("--ink-dark", t.ink_dark);
+      if (t.font_display) rs.setProperty("--font-display", t.font_display);
+      if (t.font_body) rs.setProperty("--font-body", t.font_body);
+
+      if (__HEIGHT__ > __WIDTH__) document.body.classList.add("portrait");
+
+      const tiers = Array.isArray(p.tiers) && p.tiers.length
+        ? p.tiers
+        : ["BUDGET", "SWEET SPOT", "UPGRADE", "PREMIUM"];
+      const activeIdx = Math.max(0, Math.min(tiers.length - 1, Number(p.active_index ?? 1)));
+      const activeTier = p.tier || tiers[activeIdx];
+
+      if (p.cta_text === false) {
+        document.getElementById("ctaTop").style.display = "none";
+      } else if (typeof p.cta_text === "string") {
+        document.getElementById("ctaTop").textContent = p.cta_text;
+      }
+
+      document.getElementById("ltTier").textContent = activeTier;
+      document.getElementById("ltName").textContent = p.product_name || "SAMSON Q2U";
+      if (p.sub_text === false) {
+        document.getElementById("ltSub").style.display = "none";
+      } else if (typeof p.sub_text === "string") {
+        document.getElementById("ltSub").textContent = p.sub_text;
+      }
+
+      document.getElementById("tierBig").textContent = activeTier;
+      document.getElementById("pickCounter").textContent =
+        p.pick_counter || `PICK ${activeIdx + 1} OF ${tiers.length}`;
+
+      const tabsWrap = document.getElementById("tierTabs");
+      tiers.forEach((label, idx) => {
+        const div = document.createElement("div");
+        div.className = "tab" + (idx === activeIdx ? " active" : "");
+        div.textContent = label;
+        tabsWrap.appendChild(div);
+      });
+
+      if (p.animate_in !== false) {
+        const tl = gsap.timeline();
+        tl.from("#ctaTop", { y: -24, opacity: 0, duration: 0.35, ease: "power3.out" }, 0.05)
+          .from("#lowerThird", { x: -36, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.1)
+          .from(["#tierBig", "#pickCounter"], { x: 36, opacity: 0, duration: 0.38, stagger: 0.08, ease: "power3.out" }, 0.12)
+          .from("#tierTabs .tab", { y: 18, opacity: 0, duration: 0.3, stagger: 0.06, ease: "power2.out" }, 0.22);
+      }
+    </script>
+  </body>
+</html>

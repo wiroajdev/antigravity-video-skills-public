@@ -1,0 +1,184 @@
+{
+  "name": "peak_picks_orange_roundup",
+  "display_name": "Peak Picks Orange-Charcoal Ranking (Top-N Roundup)",
+  "source_reference": "youtube.com/watch?v=YnMTacebRjo (Peak Product Picks US - Best Microphones 2027)",
+  "description": "Top-N buyer's-guide roundup: charcoal-navy canvas with a single signal-orange accent, Barlow Condensed ALL-CAPS headings, per-pick tier chip (BUDGET/SWEET SPOT/UPGRADE/PREMIUM), persistent HUD (CTA chip, lower-third, pick counter, tier tabs), orange-glow product hero, Pros & Cons card with highlight sweep, callout leader line, final 4-column compare table. Real hands-on B-roll alternates with graphic cards.",
+  "colors": {
+    "bg": "#1B1E26",
+    "bg_alt": "#181920",
+    "studio_surface": "#252A34",
+    "rim_accent": "#F36815",
+    "accent": "#F36815",
+    "accent_2": "#CA5918",
+    "card_bg": "#222630",
+    "card_border": "#F36815",
+    "pill_bg": "#252A34",
+    "pill_border": "#F36815",
+    "ink": "#F5F3EF",
+    "ink_dark": "#1B1E26",
+    "ink_muted": "#9AA3B2",
+    "outro_bg": "#1B1E26",
+    "outro_accent": "#F36815",
+    "grid_color": "rgba(255, 255, 255, 0.05)",
+    "bg_vignette_center": "#30333E",
+    "accent_glow_hero": "#7A3A12",
+    "card_bg_highlight": "rgba(243,104,21,0.22)",
+    "pro_green": "#1F9D55",
+    "con_red": "#E5432A",
+    "con_bg": "rgba(229,67,42,0.12)",
+    "tab_off_bg": "#232731",
+    "tab_off_text": "#8A93A3",
+    "hud_bar_bg": "rgba(20,22,28,0.78)"
+  },
+  "typography": {
+    "font_display": "'Barlow Condensed', 'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', monospace",
+    "hero_weight": 800,
+    "body_weight": 600,
+    "font_body": "'Inter', 'Prompt', 'Noto Sans Thai', sans-serif",
+    "google_font": "Barlow Condensed",
+    "thai_equivalent": "Kanit 700-800 (headings, uppercase N/A) + Prompt 500 (body)",
+    "case": "UPPERCASE for headings/chips/names; sentence-case for body & bullets",
+    "effect_preset": "creator_condensed"
+  },
+  "pacing": {
+    "default_aspect": "16:9",
+    "fps": 30,
+    "avg_shot_sec": 4.5,
+    "intro_hook_sec": 21,
+    "transition_style": "hard_cut_b_roll + blur_dissolve_chapter",
+    "structure": "Intro hook 0:00-0:21 -> 3 pre-buy questions 0:21-0:45 -> 4 picks ordered cheap->premium (~70s each) -> Compare table + CTA 5:30-6:12",
+    "per_pick_rhythm": [
+      "chapter card ~4s",
+      "hands-on macro B-roll 8-12s w/ HUD",
+      "hero cutout + callout 8-10s",
+      "Pros&Cons card 20-25s (4 bullets)",
+      "talking head/screen-record 15-25s",
+      "pause-to-compare pill"
+    ],
+    "cuts_per_min": 9,
+    "runtime_sec": 372
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "bgm_style": "soft upbeat corporate-lo-fi under voice, steady, unobtrusive",
+    "bgm_duck_db": -22.0,
+    "leading_silence_sec": 0.5,
+    "sfx_palette": [
+      "soft_whoosh_on_card_in",
+      "pop_on_chip",
+      "tick_on_row_highlight"
+    ],
+    "measured_integrated_lufs": -14.0,
+    "measured_peak_dbfs": -3.5,
+    "lra_lu": 2.3,
+    "lra_low_lufs": -15.7,
+    "lra_high_lufs": -13.4,
+    "sample_rate_hz": 48000
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "INTRO",
+      "thai": "เปิดเรื่อง"
+    },
+    {
+      "id": "budget",
+      "label": "BUDGET",
+      "thai": "ตัวประหยัด"
+    },
+    {
+      "id": "sweet_spot",
+      "label": "SWEET SPOT",
+      "thai": "คุ้มที่สุด"
+    },
+    {
+      "id": "upgrade",
+      "label": "UPGRADE",
+      "thai": "อัปเกรด"
+    },
+    {
+      "id": "premium",
+      "label": "PREMIUM",
+      "thai": "ระดับพรีเมียม"
+    },
+    {
+      "id": "compare",
+      "label": "WHICH ONE SHOULD YOU CLICK?",
+      "thai": "ตารางเทียบเลือกตัวไหน"
+    }
+  ],
+  "hud": {
+    "logo_top_left": {
+      "x": 34,
+      "y": 26,
+      "size": 92,
+      "opacity": 0.85
+    },
+    "cta_chip_top_right": {
+      "text": "ALL LINKS IN THE DESCRIPTION ↓",
+      "x_right": 36,
+      "y": 32,
+      "h": 60,
+      "fs": 32,
+      "bg": "#CA5918",
+      "fg": "#1B1E26",
+      "radius": 6
+    },
+    "tier_chip_bottom_right": {
+      "y": 872,
+      "h": 62,
+      "fs": 48,
+      "bg": "#F36815",
+      "fg": "#1B1E26",
+      "radius": 6
+    },
+    "pick_counter": {
+      "text": "PICK {n} OF {N}",
+      "fs": 24,
+      "bg": "#252A34",
+      "fg": "#F5F3EF"
+    },
+    "tier_tabs_bottom_right": {
+      "y": 990,
+      "h": 50,
+      "fs": 32,
+      "active_bg": "#F36815",
+      "active_fg": "#1B1E26",
+      "off_bg": "#232731",
+      "off_fg": "#8A93A3",
+      "gap": 10
+    },
+    "lower_third_bottom_left": {
+      "x": 40,
+      "y": 986,
+      "layout": "[orange tier chip] [PRODUCT NAME white 40px bold] [Link in the description 22px muted sans]",
+      "bg": "rgba(20,22,28,0.78)"
+    },
+    "safe_margin_px": 36
+  },
+  "cards": {
+    "intro_title": "orange 'TOP 4' chip (radius 10, 110px text) over 200px white title with last token orange; row of dark chips listing all product names",
+    "chapter_title": "left: giant orange tier word 72px + white product name + one-line tagline 36px; right: rounded 16:9 preview with orange hairline border + glow; two small white pills (key specs). Radial orange glow bottom-left",
+    "pros_cons": "left 16:9 product still w/ 4px orange border; right rounded card (#222630, radius 28, 6px orange top edge) title '[TIER chip] PROS & CONS'; rows: green circle + icon, 44px Inter 500; one row at a time gets orange-tinted highlight pill sweep; last row = red 'Watch out' tag + red outline",
+    "callout": "orange dot (r=14, soft halo) on product part + orange 5px leader line with one elbow -> orange rounded label 60px condensed caps, dark text",
+    "hero_product": "cut-out product centered, dark vignette bg radial #7A3A12 -> #0F1014, soft floor shadow",
+    "compare_table": "title 'WHICH ONE SHOULD YOU CLICK?' (last word orange); 4 columns rounded cards (#252A34), product cutout + tier chip + name; row labels left-aligned orange condensed caps right-aligned to column; active column has orange 6px outline + warm tint; 'PAUSE HERE TO COMPARE' pill bottom-center",
+    "outro": "podium logo + 'LINKS IN THE DESCRIPTION' 64px white + 'PEAK PRODUCT PICKS' orange 24px caps"
+  },
+  "animation": {
+    "easing": "power3.out / expo.out for entrances, power2.inOut for hero moves",
+    "card_in": "slide+fade 0.35-0.45s from 40px right, 0.12s stagger per row",
+    "title_in": "scale 0.92->1 + blur 8->0 + fade, 0.5s",
+    "highlight_sweep": "row highlight advances to next every ~3-4s synced to narration (one bullet at a time)",
+    "line_draw": "callout leader line stroke draws 0.4s then label pops 0.2s",
+    "tier_tab_swap": "orange fill slides to active tab 0.3s at each chapter start",
+    "chapter_transition": "blur-dissolve to chapter card (~0.5s), tier word letterspacing tightens",
+    "broll_motion": "slow push-in / handheld macro; hero cutout slow scale 1.0->1.06 over shot",
+    "hud_persistence": "HUD never animates out between shots; only text swaps"
+  },
+  "subtitles": {
+    "burned_in": false,
+    "note": "No karaoke subs; information carried by cards/HUD. Narration is human/clean voice. For short-form add bottom Kanit 700 white w/ orange keyword highlight."
+  }
+}
