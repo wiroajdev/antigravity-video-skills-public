@@ -404,6 +404,9 @@ def main() -> int:
     p_prev = sub.add_parser("preview", help="Generate visual swatch PNG of all installed themes")
     p_prev.add_argument("--out", default=str(PREVIEW_OUT_DEFAULT))
 
+    p_cat = sub.add_parser("catalog", help="Generate interactive HTML visual style & skill catalog")
+    p_cat.add_argument("--out", default=r"C:\HTML Docs\Antigravity_Style_Catalog.html")
+
     p_reg = sub.add_parser("register", help="Register a new video/image theme JSON into central themes/ folder")
     p_reg.add_argument("--file", required=True, help="Source theme JSON file")
     p_reg.add_argument("--name", required=True, help="Theme slug (e.g. apple_thumb_clean)")
@@ -436,6 +439,12 @@ def main() -> int:
         print(f"[style_registry] Generated preview -> {out}")
         return 0
 
+    if args.cmd == "catalog":
+        import build_catalog_html as _bch
+        out = _bch.build_catalog_html(Path(args.out))
+        print(f"[style_registry] Generated HTML catalog -> {out}")
+        return 0
+
     if args.cmd == "register":
         src = Path(args.file)
         if not src.exists():
@@ -455,6 +464,12 @@ def main() -> int:
         if not args.no_preview:
             out = generate_preview(PREVIEW_OUT_DEFAULT)
             print(f"[style_registry] Updated preview -> {out}")
+            try:
+                import build_catalog_html as _bch
+                cat_out = _bch.build_catalog_html()
+                print(f"[style_registry] Updated HTML catalog -> {cat_out}")
+            except Exception as _exc:
+                print(f"[style_registry] Warning: HTML catalog auto-update skipped ({_exc})", file=sys.stderr)
         return 0
 
     return 0
