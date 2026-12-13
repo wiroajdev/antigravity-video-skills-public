@@ -626,8 +626,8 @@ nav b{{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter
 nav a{{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none;border-radius:0 8px 8px 0;transition:.15s}}
 nav a.l3{{padding-left:20px;font-size:12.5px}}
 nav a:hover,nav a.on{{border-color:var(--gold);color:var(--ink);background:var(--gold-l)}}
-#toc-btn{{position:fixed;left:18px;top:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;z-index:920;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.15s}}
-#toc-btn:hover{{border-color:var(--gold);color:var(--gold)}}
+#toc-btn{{position:fixed;left:18px;top:16px;border:1.5px solid var(--gold);background:var(--card);color:var(--gold);border-radius:99px;padding:7px 15px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;z-index:920;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:.15s}}
+#toc-btn:hover{{background:var(--gold);color:#111}}
 @media(max-width:1020px){{.wrap{{grid-template-columns:1fr}}nav{{display:none}}body.toc-mobile-open nav{{display:block;position:fixed;left:0;top:0;bottom:0;width:270px;max-height:100vh;background:var(--card);border-right:1px solid var(--line);padding:64px 16px 120px;z-index:910;box-shadow:8px 0 32px rgba(0,0,0,.55)}}}}
 article{{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.2vw,40px);min-width:0}}
 h1{{font-size:clamp(26px,3.6vw,36px);line-height:1.25;margin:0 0 10px;font-weight:700}}
