@@ -455,7 +455,6 @@ def _render_theme_cards(themes: List[Dict[str, Any]]) -> str:
             <div class="theme-meta-row">
               <code class="theme-id-code">{_esc(t['id'])}</code>
               <span class="cat-pill">{_esc(cat_th)}</span>
-              <span class="src-pill">{_esc(t.get('source_skill',''))}</span>
             </div>
             <div class="theme-name">{_esc(t['display_name'])}</div>
             <p class="theme-desc">{_esc(t.get('description_th') or '')}</p>
@@ -566,7 +565,6 @@ def _render_template_cards(templates: List[Dict[str, Any]]) -> str:
         <div class="tpl-card" data-tpl-id="{_esc(tid)}">
           <div class="tpl-top">
             <code>{_esc(tid)}</code>
-            <span class="src-pill">{_esc(tpl.get('skill', ''))}</span>
           </div>
           <div class="tpl-name">{_esc(info['th'])}</div>
           <div class="tpl-use">เหมาะกับ: {_esc(info['use'])}</div>
