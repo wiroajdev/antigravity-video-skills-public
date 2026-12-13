@@ -618,7 +618,7 @@ def build_catalog_html(out_path: Path = DEFAULT_OUT) -> Path:
 *{{box-sizing:border-box}}
 html{{scroll-behavior:smooth}}
 body{{margin:0;background:var(--bg);color:var(--ink);font-family:'Anuphan','Noto Sans Thai',system-ui,sans-serif;line-height:1.7;font-size:15.5px;padding-bottom:110px}}
-.wrap{{max-width:1380px;margin:0 auto;padding:24px 18px 60px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px;transition:grid-template-columns .2s ease}}
+.wrap{{max-width:1380px;margin:0 auto;padding:24px 56px 60px 18px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px;transition:grid-template-columns .2s ease}}
 body.toc-hidden .wrap{{grid-template-columns:minmax(0,1fr);gap:0;padding-left:56px}}
 body.toc-hidden nav{{display:none}}
 nav{{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;font-size:13.5px;line-height:1.45}}
@@ -793,8 +793,13 @@ th{{background:var(--gold-l);font-weight:600}}
 .combo-copy:hover{{filter:brightness(1.08)}}
 .combo-clear{{background:var(--card2);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit;font-size:12.5px;cursor:pointer}}
 
-/* Floating Theme Button & Lightbox & Toast */
-#tt{{position:fixed;right:18px;top:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;cursor:pointer;z-index:910;box-shadow:0 4px 14px rgba(0,0,0,.25)}}
+/* Floating Theme Icon Button & Lightbox & Toast */
+#tt{{position:fixed;right:12px;top:18px;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--gold);border-radius:10px;cursor:pointer;z-index:920;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:.15s}}
+#tt:hover{{border-color:var(--gold);background:var(--gold);color:#111}}
+#tt svg{{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+#tt .ico-moon{{display:none}}
+:root[data-theme=light] #tt .ico-sun{{display:none}}
+:root[data-theme=light] #tt .ico-moon{{display:block}}
 #lightbox{{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:1000;padding:24px;cursor:zoom-out}}
 #lightbox.show{{display:flex}}
 #lightbox img{{max-width:92vw;max-height:82vh;border-radius:12px;border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.7)}}
@@ -809,7 +814,10 @@ th{{background:var(--gold-l);font-weight:600}}
 <button id="toc-open-btn" type="button" title="แสดงสารบัญ" aria-label="แสดงสารบัญ" onclick="toggleToc(true)">
   <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><path d="m14 9 3 3-3 3"/></svg>
 </button>
-<button id="tt" type="button">โหมดสี</button>
+<button id="tt" type="button" title="สลับโหมดสว่าง / โหมดมืด" aria-label="สลับโหมดสว่าง / โหมดมืด">
+  <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
 <div id="toast">คัดลอกแล้ว!</div>
 <div id="lightbox" onclick="this.classList.remove('show')">
   <img id="lb-img" src="" alt="">
@@ -1001,11 +1009,18 @@ const io = new IntersectionObserver(es => es.forEach(e => {{
 }}), {{ rootMargin: '-15% 0px -75% 0px' }});
 document.querySelectorAll('article h2, article h3').forEach(h => io.observe(h));
 
-// Dark / Light toggle
-document.getElementById('tt').onclick = () => {{
-  const r = document.documentElement;
-  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
-  r.dataset.theme = dark ? 'light' : 'dark';
+// Dark / Light icon toggle (with localStorage persistence)
+const ttBtn = document.getElementById('tt');
+function applyTheme(mode) {{
+  document.documentElement.dataset.theme = mode;
+  ttBtn.title = mode === 'dark' ? 'สลับเป็นโหมดสว่าง (Light Mode)' : 'สลับเป็นโหมดมืด (Dark Mode)';
+}}
+const savedTheme = localStorage.getItem('doc-theme');
+applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (document.documentElement.dataset.theme || 'dark'));
+ttBtn.onclick = () => {{
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem('doc-theme', next);
 }};
 
 // Collapsible TOC Sidebar (Zero-Overlap Icon Toggle + Mobile Drawer)
