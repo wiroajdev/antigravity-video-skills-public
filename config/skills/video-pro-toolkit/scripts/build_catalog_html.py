@@ -109,14 +109,14 @@ CORE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "id": "github-skill-tutorial-video",
-        "name_th": "คลิปสอนใช้เครื่องมือ / GitHub / AI Skill",
+        "name_th": "รีวิวโปรแกรม / สอนใช้เครื่องมือ & AI Skill",
         "group": "core",
         "aspect": "9:16 (Screen Studio)",
         "duration": "45s – 90s",
         "default_theme": "cyber_indigo",
         "accent": "#6366F1",
-        "best_for": "สอนใช้ GitHub Repo, สอนใช้ Skill/CLI/AI Tools แบบเห็นหน้าจอจริง",
-        "inputs": "ลิงก์ GitHub Repo หรือชื่อ Skill ในเครื่อง (อัดจอ Playwright HD + เคอร์เซอร์ซูม + เสียงพากย์)",
+        "best_for": "รีวิวโปรแกรม/ซอฟต์แวร์, Web App, AI Tools, GitHub Repo & CLI แบบเห็นหน้าจอจริง",
+        "inputs": "ลิงก์เว็บ/GitHub/ชื่อ Skill (อัดจอ Playwright อัตโนมัติ หรือแนบคลิป/ภาพหน้าจอสำหรับโปรแกรม Desktop)",
         "sub_presets": [],
     },
     {
@@ -907,7 +907,7 @@ th{{background:var(--gold-l);font-weight:600}}
           <td><code>sports_impact_glow</code></td>
         </tr>
         <tr>
-          <td><strong>สอนใช้เครื่องมือ AI / GitHub / โค้ด</strong></td>
+          <td><strong>รีวิวโปรแกรม / สอนใช้เครื่องมือ AI / GitHub / Web App</strong></td>
           <td><code>github-skill-tutorial-video</code></td>
           <td><code>cyber_indigo</code>, <code>creator_cream</code></td>
           <td><code>clean_tech</code> / <code>business_tricolor_hook</code></td>
