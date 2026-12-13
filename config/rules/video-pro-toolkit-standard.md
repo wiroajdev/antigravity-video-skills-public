@@ -58,5 +58,16 @@ To guarantee consistent, pro-grade video quality across all current and future s
   - **Closing narration script (TTS-safe Thai):** `"ทันโลกเอไอ ทันทุกประเด็นสำคัญ กดติดตามช่องไว้เลยครับ"`
 - Present it clearly in both the final narration beat and the closing outro card / subtitle overlay to maximize follower growth.
 
+## 8. A/B/C Visual Pacing & 3-Clock Precision Timing (All Video Skills)
+- **Universal Pacing Engine (`scripts/pacing_planner.py` + `templates/broll_overlay_beat.html` + `references/motion_pacing_and_timing.md`):** Apply deliberate **A / B / C rhythm** across both Talking-Head and Non-Talking-Head videos (AI Veo/Flow footage, product reviews, documentaries, explainers):
+  - **Mode A (Base Footage):** Clean hero footage / speaker with zero graphic clutter; open on A, close on A, and never exceed **8 seconds** continuously without breaking momentum.
+  - **Mode B (Transparent Overlay):** Edge-positioned HyperFrames overlay (`broll_overlay_beat.html`, 1 idea per beat, clears cleanly on beat exit) for numbers, prices, keywords, and callouts without blocking the focal subject.
+  - **Mode C (Full-Frame Cover):** Opaque 3–8 second explainer/comparison/diagram scene; always return to A or B between consecutive Mode C scenes to avoid a flat slideshow feel.
+- **3-Clock Precision Timing:** Pair `whisper_sync.py` word timestamps with:
+  1. **Lead (`−6 frames` / `~0.20s` @ 30fps):** Card frames, rails, and chart axes enter early to prepare the viewer's eye.
+  2. **Exact Sync (`wordStart`):** Key numbers, prices, and stats land and settle readable on the exact spoken word.
+  3. **Withheld Reveal:** Punchlines, answers, and twists stay hidden/blurred until the revealing word is spoken.
+
+
 
 

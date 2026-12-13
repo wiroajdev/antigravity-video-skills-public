@@ -26,9 +26,11 @@ A centralized, opt-in toolkit designed to elevate every video skill in this work
   - `sfx_mixer.py` — Module 4: One-command real SFX layer mixer (`bed.wav` + `cues.json` + Openverse SFX -> `bed_pro.wav`)
   - `vpt_runtime.py` — Module 5: Shared Python runtime (`FastClipCache` 4.5x faster sequential reader + `SubtitleTrack` `.karaoke.json` loader)
   - `style_registry.py` — Module 6: Zero-Touch Read-Only Style & Theme Catalog (`list`, `resolve`, `preview`, `register`) scanning all video & image themes/templates/fonts live without altering existing skills' DNA
+  - `pacing_planner.py` — Module 7: A/B/C Visual Pacing & 3-Clock Precision Timing Engine (`plan`, `validate`) for Mode A (Base Footage) / Mode B (Transparent Overlay) / Mode C (Full-Frame Cover) with 6-frame lead, exact word-sync, and withheld reveals
   - `thai_text.py` — Mandatory HarfBuzz + FreeType Thai renderer for any Pillow/PIL fallback
 - **Templates:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\templates\`
-  - `title_card.html`, `lower_third.html`, `callout_card.html`, `karaoke_subs.html`, `pros_cons_card.html`, `compare_table_4col.html`, `tier_hud_overlay.html`
+  - `title_card.html`, `lower_third.html`, `callout_card.html`, `broll_overlay_beat.html`, `karaoke_subs.html`, `pros_cons_card.html`, `compare_table_4col.html`, `tier_hud_overlay.html`
+- **References:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\references\motion_pacing_and_timing.md`
 - **Shared Asset Cache:** `C:\Users\wiroa\.gemini\config\shared\video_assets_cache\` (reused across all skills)
 
 > **Windows PowerShell Note:** Invoke HyperFrames via `hyperframes.cmd` (or `hf_render.py`, which handles `.cmd` automatically) because PowerShell ExecutionPolicy blocks `.ps1` shims.
@@ -146,6 +148,29 @@ subs = SubtitleTrack.from_karaoke_json("sync/vo.karaoke.json")
 frame = clips.get_frame_pil("v01_emerald.mp4", t)
 caption = subs.text_at(t)
 ```
+
+---
+
+## Module 7 — `pacing_planner.py` (A/B/C Visual Pacing & 3-Clock Precision Timing)
+Turn any Whisper `.words.json` or `.karaoke.json` into a structured **A / B / C pacing plan** (works for both Talking-Head and Non-Talking-Head / AI Footage / Product / Documentary videos) with **6-frame structural lead (`lead`)**, **exact word-sync (`sync`)**, and **punchline gating (`withheld_reveal`)**:
+
+```powershell
+# 1) Generate A/B/C pacing plan + readable Markdown breakdown
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\pacing_planner.py" plan `
+  --words ".\sync\voiceover.words.json" --fps 30 --lead-frames 6 `
+  --out ".\pacing_plan.json" --md-out ".\pacing_plan.md"
+
+# 2) Validate any custom/edited pacing plan against rhythm rules (Mode A <= 8s, Mode C 3-8s, no back-to-back C)
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\pacing_planner.py" validate `
+  --plan ".\pacing_plan.json"
+
+# 3) Render a Mode B transparent edge overlay beat with 6-frame lead + word-sync reveal
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\hf_render.py" `
+  --template broll_overlay_beat --theme cyber_indigo --aspect 9:16 --duration 3.2 --transparent `
+  --props-file ".\beat_02_props.json" --output ".\renders\beat_02_overlay.webm"
+```
+
+Full visual-direction rules: `references/motion_pacing_and_timing.md`.
 
 ## Font Match Before Registering Styles (Mandatory)
 Before style_registry.py register, run scripts/font_match.py to compare the reference image's text with ALL current fonts (catalog JSON + skills' assets/fonts) and record 	ypography.font_match. See rules/video-pro-toolkit-standard.md 6 step 1b.
