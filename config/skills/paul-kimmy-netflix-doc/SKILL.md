@@ -87,7 +87,9 @@ If the user selected a **category number (1–5)**:
 ### Step 3: Smart Format Recommendation & 3 Cold Open Hooks (One-Line Approval)
 
 Once the topic is locked, analyze the story's depth and present a concise **Smart Production Plan** so the user can approve or tweak in one short reply:
-1. **Recommended Aspect Ratio:** `16:9` (YouTube Landscape `1920x1080`, default for full documentaries) or `9:16` (Shorts/Reels `1080x1920`).
+1. **Recommended Aspect Ratio & Visual Style:**
+   - `16:9` (YouTube Landscape `1920x1080`, default for full documentaries with `netflix` theme).
+   - `9:16` (Shorts/Reels/TikTok `1080x1920`) — **Proactive Recommendation for Tech/Business News & Case Studies:** offer **`tech_biz_tricolor_reel`** (Full-Bleed 9:16 + Top-left location/topic pill + Gold Kicker + Tri-Color `Prompt` headline `#FACC15` / `#FFFFFF` / `#EF4444` + crisp mobile-first summary) alongside the classic dark `netflix` theme.
 2. **Recommended Duration:** Suggest the ideal duration based on factual depth (`60s` Teaser/Short, `3 min`, `5 min`, `10 min`, `20 min`, or custom).
 3. **Script/VO Language & On-Screen Visual Text Language:** Confirm `Thai (ไทย)`, `English`, or `Bilingual (TH + EN)` for on-screen text.
 4. **Quality-First Hybrid Shot Plan Preview:** Briefly state how many Google Flow Veo hero shots are recommended for this duration (e.g., 2–3 shots for 60s–3m, 4–8 shots for 5–20m) — no credit cap, quality first.
@@ -166,7 +168,7 @@ Once approved:
 
 ## Default Production Engine (`video-pro-toolkit` — Primary)
 
-**ALWAYS use `video-pro-toolkit` (`%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the Netflix Obsidian identity (`--theme netflix`). Reserve `thai_text.py` for static covers/storyboards and keep legacy Python SFX only as an offline fallback:
+**ALWAYS use `video-pro-toolkit` (`C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the Netflix Obsidian identity (`--theme netflix`). Reserve `thai_text.py` for static covers/storyboards and keep legacy Python SFX only as an offline fallback:
 
 - **Default Subtitle & Scene Sync (`whisper_sync.py`):** Always run on the final voiceover to get word-level JSON/SRT and silence gaps for tight investigative cuts and SFX hits.
 - **Default Real Cinema SFX & Archival Stock (`openverse_assets.py`):** Fetch CC0/CC-BY real Foley/cinema SFX (`"cinematic boom"`, `"camera shutter"`, `"paper rustle"`, `"police siren"`) and historical/documentary stock photos from Openverse first (shared cache + auto `CREDITS.md`).

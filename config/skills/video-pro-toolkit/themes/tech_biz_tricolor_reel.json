@@ -1,0 +1,79 @@
+{
+  "display_name": "Tech & Business Tri-Color Editorial (9:16 Full-Bleed)",
+  "description_th": "สไตล์เล่าข่าวเทคโนโลยี/เคสธุรกิจ 9:16 เต็มจอไร้กรอบ: ป้ายพิกัดแคปซูลมุมบนซ้าย + Kicker สีทอง + พาดหัว 3 สี (ทอง/ขาว/แดง) + คำอธิบายล่างสุดอ่านชัดบนมือถือ (ต้นแบบ One-Person Company)",
+  "description": "Full-bleed 9:16 editorial news & business case reel: top-left dark glass pill badge, gold monospace kicker, 3-line tri-color headline (gold/white/red) over bottom dark gradient scrim, crisp Thai body summary.",
+  "source": "One-Person Company (OPC) TikTok/Reels 9:16 locked layout (final_layout_b_preview_v3.png)",
+  "reference_image": "data/references/tech_biz_tricolor_reel.png",
+  "aspect_ratios": [
+    "9:16",
+    "4:5"
+  ],
+  "colors": {
+    "bg": "#0B0D13",
+    "bg_alt": "#161922",
+    "card_bg": "#181B24",
+    "card_border": "#FACC15",
+    "accent": "#FACC15",
+    "accent_2": "#EF4444",
+    "ink": "#FFFFFF",
+    "ink_dark": "#0B0D13",
+    "ink_muted": "#CBD5E1",
+    "grid_color": "rgba(250,204,21,0.06)",
+    "pro_green": "#1F9D55",
+    "con_red": "#EF4444",
+    "pill_bg": "rgba(18,21,28,0.86)",
+    "pill_ink": "#F8FAFC",
+    "pill_dot": "#FACC15",
+    "headline_1": "#FACC15",
+    "headline_2": "#FFFFFF",
+    "headline_3": "#EF4444",
+    "highlight_ink": "#FDE047",
+    "gradient_stops": [
+      "rgba(11,13,19,0.0) 0%",
+      "rgba(11,13,19,0.45) 48%",
+      "rgba(11,13,19,0.88) 76%",
+      "#0B0D13 100%"
+    ]
+  },
+  "typography": {
+    "font_display": "'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_body": "'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'JetBrains Mono', 'IBM Plex Mono', monospace",
+    "effect_preset": "business_tricolor_hook",
+    "weights": {
+      "pill": 700,
+      "kicker": 700,
+      "headline": 800,
+      "body": 600
+    },
+    "notes": "Locked 1080x1920 mobile-first scale: top pill 28px, gold kicker 31px (tracking 3.6px), 3-color Prompt 800 headline 92px (gold #FACC15 / white #FFFFFF / red #EF4444), bottom summary 40px IBM Plex Sans Thai 600 with #FDE047 keyword highlight.",
+    "font_match": {
+      "method": "exact rendered typography from render_final_b.py + verified against thai_google_fonts.json via font_match.py",
+      "best": "Prompt",
+      "alternates": [
+        "Kanit",
+        "IBM Plex Sans Thai"
+      ],
+      "detail": "Prompt ExtraBold (800) for 3-color headline; IBM Plex Sans Thai SemiBold (600) for summary; JetBrains Mono Bold for top pill & kicker",
+      "confidence": "high (exact source font used in locked render)",
+      "sheet": "data/references/font_match_sheet_tech_biz_tricolor.png"
+    }
+  },
+  "layout": {
+    "video_zone": "100% full-bleed 9:16 vertical footage (no letterbox bars, no TV ticker)",
+    "top_left": "dark glass pill badge with gold dot + uppercase location/topic tag",
+    "bottom_scrim": "smooth dark vertical gradient from transparent to #0B0D13 for high-contrast text legibility",
+    "headline": "kicker in gold + 3-line tri-color headline (gold hook, white stat/fact, red twist/impact)",
+    "body_summary": "thin divider line + 2-line crisp summary with yellow #FDE047 keyword highlight"
+  },
+  "signature_templates": [
+    "pill_badge_overlay",
+    "callout_card",
+    "karaoke_subs"
+  ],
+  "image_prompt_hints": "full-bleed 9:16 vertical cinematic tech & business documentary footage, crisp natural daylight or modern office/studio lighting, clean subject framing in upper 55% leaving lower 45% clean for dark gradient & 3-color Thai typography",
+  "usage_th": "ใช้กับคลิปข่าวเทคโนโลยี เคสธุรกิจ AI เรื่องเล่า 9:16 Full-Bleed (TikTok/Reels/Shorts) และแนะนำอัตโนมัติใน Interactive Planning",
+  "name": "tech_biz_tricolor_reel",
+  "media_type": "both",
+  "category": "news_cover"
+}

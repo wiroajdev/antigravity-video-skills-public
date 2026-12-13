@@ -889,6 +889,12 @@ th{{background:var(--gold-l);font-weight:600}}
           <td><code>ecommerce_ribbon_sticker</code></td>
         </tr>
         <tr>
+          <td><strong>ข่าวเทค / เคสธุรกิจ 9:16 (สไตล์ One-Person Company)</strong></td>
+          <td><code>paul-kimmy-netflix-doc</code></td>
+          <td><code>tech_biz_tricolor_reel</code> (Full-Bleed 9:16 แนะนำใน Interactive)</td>
+          <td><code>business_tricolor_hook</code></td>
+        </tr>
+        <tr>
           <td><strong>สารคดี / ข่าวเจาะลึก / คดีปริศนา / สแกม</strong></td>
           <td><code>paul-kimmy-netflix-doc</code></td>
           <td><code>netflix</code>, <code>news_cyber_cobalt_cover</code></td>
