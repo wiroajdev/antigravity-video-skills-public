@@ -700,8 +700,8 @@ th{{background:var(--gold-l);font-weight:600}}
 .mock-card{{padding:8px 10px;border-radius:8px;font-size:12px}}
 .mock-card-title{{font-weight:700;font-size:12.5px}}
 .mock-card-sub{{font-size:11px;font-family:'IBM Plex Mono',monospace;margin-top:2px}}
-.theme-ref-wrap{{position:relative;cursor:zoom-in;background:#000;overflow:hidden;min-height:152px;max-height:190px;display:flex;align-items:center;justify-content:center}}
-.theme-ref-wrap img{{width:100%;height:100%;object-fit:cover;display:block;transition:.2s}}
+.theme-ref-wrap{{position:relative;cursor:zoom-in;background:#090b10;overflow:hidden;min-height:152px;max-height:190px;display:flex;align-items:center;justify-content:center}}
+.theme-ref-wrap img{{width:100%;height:100%;object-fit:contain;display:block;transition:.2s}}
 .theme-ref-wrap:hover img{{transform:scale(1.04)}}
 .ref-tag{{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.78);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:6px}}
 .theme-body{{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}}
