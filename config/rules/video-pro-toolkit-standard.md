@@ -52,4 +52,11 @@ To guarantee consistent, pro-grade video quality across all current and future s
   2. Save/register via `style_registry.py register --file <spec.json> --name <slug> --media <video|image|both> --category <cat>` (auto-updates `data/themes_preview.png`).
   3. Sync & push both Personal and Public GitHub repos per Section 5.
 
+## 7. Mandatory Channel Outro CTA (All Videos)
+- **ALWAYS include the channel's signature closing CTA in EVERY video (unless the user explicitly asks to omit it):**
+  - **On-screen closing text:** `"ทันโลก AI ทันทุกประเด็นสำคัญ กดติดตามช่องไว้เลยครับ"`
+  - **Closing narration script (TTS-safe Thai):** `"ทันโลกเอไอ ทันทุกประเด็นสำคัญ กดติดตามช่องไว้เลยครับ"`
+- Present it clearly in both the final narration beat and the closing outro card / subtitle overlay to maximize follower growth.
+
+
 
