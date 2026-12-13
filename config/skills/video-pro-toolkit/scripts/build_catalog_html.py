@@ -337,7 +337,7 @@ def _render_skill_cards(skills: List[Dict[str, Any]]) -> str:
             sub_html = f'<div class="sub-presets-wrap"><div class="sub-label">โทนสีย่อยในสกิล ({len(s["sub_presets"])}):</div><div class="sub-presets">{"".join(pills)}</div></div>'
 
         cards.append(f"""
-        <div class="skill-card" data-skill-id="{_esc(s['id'])}" style="--card-acc:{_esc(s['accent'])}">
+        <div class="skill-card" data-skill-id="{_esc(s['id'])}" data-skill-group="{_esc(s['group'])}" style="--card-acc:{_esc(s['accent'])}">
           <div class="skill-head">
             <span class="badge {badge_cls}">{badge_txt}</span>
             <span class="meta-chip">{_esc(s['aspect'])} • {_esc(s['duration'])}</span>
@@ -348,7 +348,7 @@ def _render_skill_cards(skills: List[Dict[str, Any]]) -> str:
           <p class="skill-inputs"><strong>สิ่งที่ต้องเตรียม:</strong> {_esc(s['inputs'])}</p>
           {sub_html}
           <div class="card-actions">
-            <button type="button" class="pick-btn" onclick="pickSkill('{_esc(s['id'])}', '{_esc(s['default_theme'])}')">+ เลือกสกิลนี้ใส่ Combo</button>
+            <button type="button" class="pick-btn" onclick="pickSkill('{_esc(s['id'])}', '{_esc(s['default_theme'])}', '{_esc(s['group'])}', this)">{'+ เลือกสกิลหลัก' if s['group']=='core' else '+ แทรกซีนเสริมนี้'}</button>
             <button type="button" class="copy-mini-btn" onclick="copyText('{_esc(s['id'])}', this)">Copy ID</button>
           </div>
         </div>
@@ -998,6 +998,7 @@ th{{background:var(--gold-l);font-weight:600}}
 <script>
 const state = {{
   skill: null,
+  companions: new Set(),
   theme: null,
   preset: null,
   font: null,
@@ -1131,11 +1132,26 @@ function applyFontFilters() {{
 }}
 
 // Combo Builder
-function pickSkill(id, defTheme) {{
-  state.skill = id;
-  if (!state.theme && defTheme) state.theme = defTheme;
+function pickSkill(id, defTheme, group, btn) {{
+  if (group === 'companion') {{
+    if (state.companions.has(id)) {{
+      state.companions.delete(id);
+      if (btn) btn.classList.remove('active');
+      showToast('นำซีนเสริมออก: ' + id);
+    }} else {{
+      state.companions.add(id);
+      if (btn) btn.classList.add('active');
+      if (!state.skill && !state.theme && defTheme) state.theme = defTheme;
+      showToast('เพิ่มซีนเสริม: ' + id);
+    }}
+  }} else {{
+    state.skill = id;
+    document.querySelectorAll('[data-skill-group="core"] .pick-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (!state.theme && defTheme) state.theme = defTheme;
+    showToast('เลือกสกิลหลัก: ' + id);
+  }}
   renderCombo();
-  showToast('เลือก Skill: ' + id);
 }}
 function pickTheme(id) {{
   state.theme = id;
@@ -1167,21 +1183,31 @@ function removeComboItem(key, val) {{
   if (key === 'templates') {{
     state.templates.delete(val);
     document.querySelectorAll(`[data-tpl-id="${{val}}"] .pick-btn`).forEach(b => b.classList.remove('active'));
+  }} else if (key === 'companions') {{
+    state.companions.delete(val);
+    document.querySelectorAll(`[data-skill-id="${{val}}"] .pick-btn`).forEach(b => b.classList.remove('active'));
   }} else {{
+    if (key === 'skill') {{
+      document.querySelectorAll('[data-skill-group="core"] .pick-btn').forEach(b => b.classList.remove('active'));
+    }}
     state[key] = null;
   }}
   renderCombo();
 }}
 function clearCombo() {{
   state.skill = state.theme = state.preset = state.font = null;
+  state.companions.clear();
   state.templates.clear();
-  document.querySelectorAll('.tpl-card .pick-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.skill-card .pick-btn, .tpl-card .pick-btn').forEach(b => b.classList.remove('active'));
   renderCombo();
 }}
 function renderCombo() {{
   const box = document.getElementById('combo-chips');
   const chips = [];
-  if (state.skill) chips.push(`<span class="combo-chip"><b>Skill:</b> ${{state.skill}} <button onclick="removeComboItem('skill')">×</button></span>`);
+  if (state.skill) chips.push(`<span class="combo-chip"><b>Skill หลัก:</b> ${{state.skill}} <button onclick="removeComboItem('skill')">×</button></span>`);
+  state.companions.forEach(c => {{
+    chips.push(`<span class="combo-chip"><b>ซีนเสริม:</b> ${{c}} <button onclick="removeComboItem('companions','${{c}}')">×</button></span>`);
+  }});
   if (state.theme) chips.push(`<span class="combo-chip"><b>Theme:</b> ${{state.theme}} <button onclick="removeComboItem('theme')">×</button></span>`);
   if (state.preset) chips.push(`<span class="combo-chip"><b>Text:</b> ${{state.preset}} <button onclick="removeComboItem('preset')">×</button></span>`);
   if (state.font) chips.push(`<span class="combo-chip"><b>Font:</b> ${{state.font}} <button onclick="removeComboItem('font')">×</button></span>`);
@@ -1196,7 +1222,11 @@ function renderCombo() {{
 }}
 function copyComboPrompt() {{
   const parts = [];
-  if (state.skill) parts.push(`ใช้สกิล ${{state.skill}}`);
+  if (state.skill) parts.push(`ใช้สกิลหลัก ${{state.skill}}`);
+  if (state.companions.size) {{
+    const compList = [...state.companions].join(', ');
+    parts.push(state.skill ? `แทรกซีนเสริมจาก ${{compList}}` : `ใช้สกิล ${{compList}}`);
+  }}
   if (state.theme) parts.push(`ธีมสี ${{state.theme}}`);
   if (state.preset) parts.push(`สไตล์ตัวอักษร ${{state.preset}}`);
   if (state.font) parts.push(`ฟอนต์ไทย ${{state.font}}`);
