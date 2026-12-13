@@ -618,17 +618,23 @@ def build_catalog_html(out_path: Path = DEFAULT_OUT) -> Path:
 *{{box-sizing:border-box}}
 html{{scroll-behavior:smooth}}
 body{{margin:0;background:var(--bg);color:var(--ink);font-family:'Anuphan','Noto Sans Thai',system-ui,sans-serif;line-height:1.7;font-size:15.5px;padding-bottom:110px}}
-.wrap{{max-width:1380px;margin:0 auto;padding:56px 18px 60px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px;transition:grid-template-columns .2s ease}}
-body.toc-hidden .wrap{{grid-template-columns:minmax(0,1fr);gap:0}}
+.wrap{{max-width:1380px;margin:0 auto;padding:24px 18px 60px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px;transition:grid-template-columns .2s ease}}
+body.toc-hidden .wrap{{grid-template-columns:minmax(0,1fr);gap:0;padding-left:56px}}
 body.toc-hidden nav{{display:none}}
-nav{{position:sticky;top:58px;align-self:start;max-height:calc(100vh - 76px);overflow:auto;font-size:13.5px;line-height:1.45}}
-nav b{{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:8px}}
+nav{{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;font-size:13.5px;line-height:1.45}}
+.nav-head{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-right:4px}}
+nav b{{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin:0}}
+.toc-icon-btn{{width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card2);color:var(--muted);border-radius:8px;cursor:pointer;transition:.15s;flex-shrink:0}}
+.toc-icon-btn:hover{{border-color:var(--gold);color:var(--gold);background:var(--gold-l)}}
+.toc-icon-btn svg{{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+#toc-open-btn{{position:fixed;left:10px;top:18px;width:36px;height:36px;padding:0;display:none;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--gold);border-radius:10px;cursor:pointer;z-index:920;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:.15s}}
+#toc-open-btn:hover{{border-color:var(--gold);background:var(--gold);color:#111}}
+#toc-open-btn svg{{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+body.toc-hidden #toc-open-btn{{display:inline-flex}}
 nav a{{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none;border-radius:0 8px 8px 0;transition:.15s}}
 nav a.l3{{padding-left:20px;font-size:12.5px}}
 nav a:hover,nav a.on{{border-color:var(--gold);color:var(--ink);background:var(--gold-l)}}
-#toc-btn{{position:fixed;left:18px;top:16px;border:1.5px solid var(--gold);background:var(--card);color:var(--gold);border-radius:99px;padding:7px 15px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;z-index:920;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:.15s}}
-#toc-btn:hover{{background:var(--gold);color:#111}}
-@media(max-width:1020px){{.wrap{{grid-template-columns:1fr}}nav{{display:none}}body.toc-mobile-open nav{{display:block;position:fixed;left:0;top:0;bottom:0;width:270px;max-height:100vh;background:var(--card);border-right:1px solid var(--line);padding:64px 16px 120px;z-index:910;box-shadow:8px 0 32px rgba(0,0,0,.55)}}}}
+@media(max-width:1020px){{.wrap,body.toc-hidden .wrap{{grid-template-columns:1fr;padding-left:54px}}nav{{display:none}}#toc-open-btn{{display:inline-flex}}body.toc-mobile-open #toc-open-btn{{display:none}}body.toc-mobile-open nav{{display:block;position:fixed;left:0;top:0;bottom:0;width:270px;max-height:100vh;background:var(--card);border-right:1px solid var(--line);padding:18px 14px 120px;z-index:930;box-shadow:8px 0 32px rgba(0,0,0,.55)}}}}
 article{{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.2vw,40px);min-width:0}}
 h1{{font-size:clamp(26px,3.6vw,36px);line-height:1.25;margin:0 0 10px;font-weight:700}}
 h2{{font-size:clamp(20px,2.5vw,25px);margin:2.1em 0 .6em;padding-top:1.1em;border-top:1px solid var(--line);font-weight:700;scroll-margin-top:18px}}
@@ -796,11 +802,13 @@ th{{background:var(--gold-l);font-weight:600}}
 #toast{{position:fixed;top:64px;right:18px;background:var(--gold);color:#111;font-weight:700;font-size:13px;padding:8px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.2s;z-index:950}}
 #toast.show{{opacity:1;transform:translateY(0)}}
 .hidden{{display:none !important}}
-@media print{{nav,#tt,#toc-btn,.combo-bar{{display:none}}.wrap{{display:block;padding-top:12px}}article{{border:0;padding:0}}}}
+@media print{{nav,#tt,#toc-open-btn,.toc-icon-btn,.combo-bar{{display:none}}.wrap{{display:block;padding:12px}}article{{border:0;padding:0}}}}
 </style>
 </head>
 <body>
-<button id="toc-btn" type="button" aria-expanded="true">« ซ่อนสารบัญ</button>
+<button id="toc-open-btn" type="button" title="แสดงสารบัญ" aria-label="แสดงสารบัญ" onclick="toggleToc(true)">
+  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><path d="m14 9 3 3-3 3"/></svg>
+</button>
 <button id="tt" type="button">โหมดสี</button>
 <div id="toast">คัดลอกแล้ว!</div>
 <div id="lightbox" onclick="this.classList.remove('show')">
@@ -810,7 +818,12 @@ th{{background:var(--gold-l);font-weight:600}}
 
 <div class="wrap">
 <nav>
-  <b>CONTENTS • สารบัญ</b>
+  <div class="nav-head">
+    <b>CONTENTS • สารบัญ</b>
+    <button type="button" class="toc-icon-btn" title="ซ่อนสารบัญ" aria-label="ซ่อนสารบัญ" onclick="toggleToc(false)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><path d="m16 15-3-3 3-3"/></svg>
+    </button>
+  </div>
   <a class="l2" href="#s1">1. คู่มือเลือกสไตล์ด่วน</a>
   <a class="l2" href="#s2">2. Video &amp; Reel Skills</a>
   <a class="l3" href="#s2a">5 Pipeline หลัก</a>
@@ -995,34 +1008,22 @@ document.getElementById('tt').onclick = () => {{
   r.dataset.theme = dark ? 'light' : 'dark';
 }};
 
-// Collapsible TOC Sidebar (Hide / Unhide + Mobile Drawer)
-const tocBtn = document.getElementById('toc-btn');
+// Collapsible TOC Sidebar (Zero-Overlap Icon Toggle + Mobile Drawer)
 const mqToc = matchMedia('(max-width:1020px)');
-function syncTocBtn() {{
-  const open = mqToc.matches ? document.body.classList.contains('toc-mobile-open') : !document.body.classList.contains('toc-hidden');
-  tocBtn.textContent = open ? '« ซ่อนสารบัญ' : '☰ แสดงสารบัญ';
-  tocBtn.setAttribute('aria-expanded', String(open));
-}}
 if (!mqToc.matches && localStorage.getItem('toc-hidden') === '1') {{
   document.body.classList.add('toc-hidden');
 }}
-syncTocBtn();
-tocBtn.onclick = () => {{
+function toggleToc(show) {{
   if (mqToc.matches) {{
-    document.body.classList.toggle('toc-mobile-open');
+    document.body.classList.toggle('toc-mobile-open', !!show);
   }} else {{
-    const hidden = document.body.classList.toggle('toc-hidden');
-    localStorage.setItem('toc-hidden', hidden ? '1' : '0');
+    document.body.classList.toggle('toc-hidden', !show);
+    localStorage.setItem('toc-hidden', show ? '0' : '1');
   }}
-  syncTocBtn();
-}};
+}}
 links.forEach(a => a.addEventListener('click', () => {{
-  if (mqToc.matches) {{
-    document.body.classList.remove('toc-mobile-open');
-    syncTocBtn();
-  }}
+  if (mqToc.matches) document.body.classList.remove('toc-mobile-open');
 }}));
-mqToc.addEventListener('change', syncTocBtn);
 
 // Toast
 let toastTimer = null;
