@@ -27,6 +27,8 @@ A centralized, opt-in toolkit designed to elevate every video skill in this work
   - `vpt_runtime.py` — Module 5: Shared Python runtime (`FastClipCache` 4.5x faster sequential reader + `SubtitleTrack` `.karaoke.json` loader)
   - `style_registry.py` — Module 6: Zero-Touch Read-Only Style & Theme Catalog (`list`, `resolve`, `preview`, `register`) scanning all video & image themes/templates/fonts live without altering existing skills' DNA
   - `pacing_planner.py` — Module 7: A/B/C Visual Pacing & 3-Clock Precision Timing Engine (`plan`, `validate`) for Mode A (Base Footage) / Mode B (Transparent Overlay) / Mode C (Full-Frame Cover) with 6-frame lead, exact word-sync, and withheld reveals
+  - `voice_enhance.py` — Module 8: Studio Vocal Cleanup (`noisereduce`) + Spotify `pedalboard` C++ FX Presets (`clean`, `podcast`, `cinema`, `warm`, `radio`, `phone`) + silence trim + `-14 LUFS` loudness normalization
+  - `audio_studio.py` — Module 9: One-Command Audio Studio (Gemini TTS / Edge-TTS / User Recording -> Auto Silence Trim + 0.45s leading pad -> `vo_manifest.json` -> Whisper sync -> Voice Enhance/FX -> BGM Auto-Ducking + SFX -> `-14 LUFS` `master_audio.wav`)
   - `thai_text.py` — Mandatory HarfBuzz + FreeType Thai renderer for any Pillow/PIL fallback
 - **Templates:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\templates\`
   - `title_card.html`, `lower_third.html`, `callout_card.html`, `broll_overlay_beat.html`, `karaoke_subs.html`, `pros_cons_card.html`, `compare_table_4col.html`, `tier_hud_overlay.html`
@@ -171,6 +173,40 @@ python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\hf_render
 ```
 
 Full visual-direction rules: `references/motion_pacing_and_timing.md`.
+
+---
+
+## Module 8 — `voice_enhance.py` (Studio Vocal Cleanup & Pedalboard FX)
+Clean up user-recorded voiceovers (fan/AC noise reduction via `noisereduce`), apply CPU-fast Spotify `pedalboard` studio FX chains, trim dead silence, and normalize to `-14 LUFS`:
+
+- **Presets:** `clean` (TTS default), `podcast` (user mic / talking-head / gadget review), `cinema` (deep narrator + subtle room), `warm` (storytelling), `radio` (walkie-talkie / dispatch), `phone` (telephone / wiretap), `none` (bypass FX).
+
+```powershell
+# Clean a user's mic recording for talking-head / gadget review
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\voice_enhance.py" `
+  ".\my_mic.m4a" -o ".\voice_clean.wav" --preset podcast --denoise --trim-silence --lufs -14
+
+# Apply radio/phone FX to a documentary clip
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\voice_enhance.py" `
+  ".\dispatch.wav" -o ".\dispatch_radio.wav" --preset radio
+```
+
+---
+
+## Module 9 — `audio_studio.py` (One-Command Audio Studio)
+End-to-end audio production in a single command: synthesizes or ingests voiceover, auto-trims silence per line (preserving `0.45s` leading pad), applies studio vocal FX (including per-line overrides like `"fx": "radio"`), exports millisecond-accurate `vo_manifest.json`, runs `whisper_sync.py` (`.words.json`, `.karaoke.json`, `.srt`), mixes auto-ducked BGM + real/procedural SFX, and masters to `-14 LUFS` `master_audio.wav`.
+
+```powershell
+# 1) Script/Manifest -> Gemini TTS -> Auto-Trim -> vo_manifest.json -> Whisper -> Master WAV
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\audio_studio.py" `
+  --manifest-in ".\lines.json" --out-dir ".\audio_out" `
+  --engine gemini --voice Kore --lang th --preset clean --whisper --bgm ".\bgm.mp3"
+
+# 2) User's own voice recording -> Denoise + Podcast FX + BGM Auto-Ducking + Whisper -> Master WAV
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\audio_studio.py" `
+  --voice-file ".\my_voice.m4a" --out-dir ".\audio_out" `
+  --preset podcast --denoise --whisper --bgm ".\bgm.mp3"
+```
 
 ## Font Match Before Registering Styles (Mandatory)
 Before style_registry.py register, run scripts/font_match.py to compare the reference image's text with ALL current fonts (catalog JSON + skills' assets/fonts) and record 	ypography.font_match. See rules/video-pro-toolkit-standard.md 6 step 1b.

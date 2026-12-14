@@ -68,6 +68,10 @@ To guarantee consistent, pro-grade video quality across all current and future s
   2. **Exact Sync (`wordStart`):** Key numbers, prices, and stats land and settle readable on the exact spoken word.
   3. **Withheld Reveal:** Punchlines, answers, and twists stay hidden/blurred until the revealing word is spoken.
 
+## 9. Studio Voice Cleanup, FX & One-Command Audio Studio (Opt-In Upgrade)
+- **Vocal Cleanup & FX (`scripts/voice_enhance.py`):** Use for user-recorded voiceovers/talking-head clips (`--preset podcast --denoise --lufs -14`) or creative sound design (`--preset radio|phone|cinema|warm`) powered by `noisereduce` + Spotify `pedalboard` on CPU.
+- **One-Command Audio Studio (`scripts/audio_studio.py`):** Use whenever a workflow wants a single-command pass from script/manifest or user recording to trimmed lines, millisecond `vo_manifest.json`, Whisper `.words.json`/`.karaoke.json`/`.srt`, auto-ducked BGM + SFX, and `-14 LUFS` `master_audio.wav` (defaults to Gemini TTS; never silently downgrades to `edge-tts`).
+
 
 
 
