@@ -13,6 +13,11 @@ Applies whenever using Google Flow via `gflow` MCP tools (or CLI) across all wor
   3. Present the selected healthy profile (with its remaining credits) and ask the user to confirm before submitting any credit-spending job.
   4. If all profiles are out of credits or unusable, stop immediately and report the full status.
 
+### 2.1 Mandatory Auto vs. Manual Prompt Choice
+- Before submitting any credit-spending video job via `gflow`, **ALWAYS ask the user first** whether they want:
+  1. **Auto via `gflow` MCP** (explicitly naming the selected profile and estimated credits), OR
+  2. **Ready-to-copy Prompts** so the user can generate manually on `flow.google.com` using other accounts they manage.
+
 ## 3. Image Generation & Zero-Credit Calls (Auto-Failover — Mode A)
 - Start with the current `default` profile (or the last known healthy profile in the session).
 - If a profile returns **`WafRejectionError`** (exit `10`), **`RateLimitError`** (exit `4`/`40`), **`InsufficientCreditsError`** (exit `37`), or **`AuthExpiredError`** (exit `3`/`8`):
@@ -23,3 +28,8 @@ Applies whenever using Google Flow via `gflow` MCP tools (or CLI) across all wor
 
 ## 4. Anti-Double-Billing Guard
 - Whenever any error envelope reports `charged: "maybe"` or `charged: "yes"`, **NEVER auto-resend or silently fail over** to re-generate the same billed job. Inspect the project / `gflow data list` first and report to the user.
+
+## 5. IP-Level Sequential Pacing & Migrated Host Safety
+- Run `gflow_generate_video` **sequentially (1 job at a time across the machine, even across different profiles)** — firing 2+ concurrent submits from the same IP triggers `PUBLIC_ERROR_UNUSUAL_ACTIVITY` (HTTP 403 WAF).
+- After the first clip succeeds on a profile, pass its returned `flow_project_id` as `project` for subsequent clips on that profile.
+- Omit `duration` when calling `veo_3_1_lite` on migrated Flow hosts that do not expose a duration selector.
