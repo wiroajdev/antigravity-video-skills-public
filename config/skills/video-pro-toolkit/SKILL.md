@@ -29,6 +29,7 @@ A centralized, opt-in toolkit designed to elevate every video skill in this work
   - `pacing_planner.py` — Module 7: A/B/C Visual Pacing & 3-Clock Precision Timing Engine (`plan`, `validate`) for Mode A (Base Footage) / Mode B (Transparent Overlay) / Mode C (Full-Frame Cover) with 6-frame lead, exact word-sync, and withheld reveals
   - `voice_enhance.py` — Module 8: Studio Vocal Cleanup (`noisereduce`) + Spotify `pedalboard` C++ FX Presets (`clean`, `podcast`, `cinema`, `warm`, `radio`, `phone`) + silence trim + `-14 LUFS` loudness normalization
   - `audio_studio.py` — Module 9: One-Command Audio Studio (Gemini TTS / Edge-TTS / User Recording -> Auto Silence Trim + 0.45s leading pad -> `vo_manifest.json` -> Whisper sync -> Voice Enhance/FX -> BGM Auto-Ducking + SFX -> `-14 LUFS` `master_audio.wav`)
+  - `parallax_25d.py` — Module 10: Zero-Quota 2.5D Parallax Renderer (true 3D OpenCV homography, 6 camera presets, 3D particles, works with `gflow_decompose_image_layers` 0-credit RGBA layers or local `rembg`/GrabCut 2-layer split)
   - `thai_text.py` — Mandatory HarfBuzz + FreeType Thai renderer for any Pillow/PIL fallback
 - **Templates:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\templates\`
   - `title_card.html`, `lower_third.html`, `callout_card.html`, `broll_overlay_beat.html`, `karaoke_subs.html`, `pros_cons_card.html`, `compare_table_4col.html`, `tier_hud_overlay.html`
@@ -207,6 +208,33 @@ python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\audio_stu
   --voice-file ".\my_voice.m4a" --out-dir ".\audio_out" `
   --preset podcast --denoise --whisper --bgm ".\bgm.mp3"
 ```
+
+## Module 10 — `parallax_25d.py` (Zero-Quota 2.5D Parallax Scene Engine)
+Turn any flat photo (news photo, historical photo, product shot, or illustration) into a crisp **30fps / 60fps true-3D-perspective 2.5D parallax MP4** with zero AI morphing and **zero `image-generator` quota**:
+
+- **Recommended Layer Source (Premium, 0 Veo credits, 1 request):** Call MCP `gflow_decompose_image_layers` on the flat image -> pass the output folder to `--layers-dir`.
+- **Fast Local Fallback (0 quota, offline):** Pass `--single-image` (uses `rembg` if installed, else OpenCV GrabCut + Telea inpaint for 2-layer product/portrait split).
+- **Camera Presets (`--camera`):** `figure8_loop` (default seamless loop), `push_in`, `pull_out`, `pan_drift`, `dolly_zoom` (Hitchcock Vertigo), `aerial_roll`.
+- **Depth Intensity (`--intensity`):** `low` (grounded portrait/news), `medium` (default Netflix-doc), `high` (dramatic 3D).
+- **Atmospheric 3D FX (`--fx`):** `none`, `embers`, `fairy_motes`, `stars`, `rain`.
+
+```powershell
+# 1) Render from gflow_decompose_image_layers output folder (auto Z-depth, 0 Veo credits)
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\parallax_25d.py" `
+  --layers-dir ".\decomposed_layers" --output ".\broll_25d.mp4" --qa-sheet ".\qa_25d.png" `
+  --camera figure8_loop --intensity medium --fx embers --fps 30 --duration 5.0
+
+# 2) Quick local 0-quota 2-layer split from a single product/portrait photo
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\parallax_25d.py" `
+  --single-image ".\product.jpg" --output ".\product_25d.mp4" `
+  --camera push_in --intensity low --aspect 9:16 --fps 30 --duration 4.0
+
+# 3) Full custom scene_config.json (per-layer Z, bob/rot/Bezier flight)
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\parallax_25d.py" `
+  --config ".\scene_config.json" --output ".\custom_25d.mp4"
+```
+
+---
 
 ## Font Match Before Registering Styles (Mandatory)
 Before style_registry.py register, run scripts/font_match.py to compare the reference image's text with ALL current fonts (catalog JSON + skills' assets/fonts) and record 	ypography.font_match. See rules/video-pro-toolkit-standard.md 6 step 1b.
