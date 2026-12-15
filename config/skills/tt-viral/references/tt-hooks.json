@@ -1,0 +1,168 @@
+{
+  "version": "1.0",
+  "note": "Short-form 3-second hook formulas for TikTok (Thai + English). Apply to on-screen text and spoken opening lines, not just captions.",
+  "hooks": [
+    {
+      "id": "direct_callout",
+      "name": "Direct Call-Out (ทักกลุ่มเป้าหมายตรงๆ)",
+      "shape": "Call out a hyper-specific audience, age, profession, or pain point in the first 2 seconds.",
+      "example_th": "ใครที่อายุเกิน 30 แล้วกำลังเจอปัญหานี้ ฟังทางนี้...",
+      "example_en": "If you're a freelancer still doing this, stop scrolling.",
+      "match": [
+        "(ใครที่|คนอายุ|สาย|ชาว|มนุษย์เงินเดือน|ฟรีแลนซ์).*(ฟัง|รู้|ดู|ต้อง)",
+        "\\b(if you('re| are)|calling all|pov:? you)\\b"
+      ]
+    },
+    {
+      "id": "stop_doing_mistake",
+      "name": "Stop Doing / Mistake Warning (ห้ามทำ/เตือนจุดพลาด)",
+      "shape": "Interrupt a common habit immediately with a warning about hidden cost or damage.",
+      "example_th": "เลิกทำแบบนี้เดี๋ยวนี้ ถ้าไม่อยากเสียเงินฟรี",
+      "example_en": "Stop doing this right now if you want better results.",
+      "match": [
+        "(เลิก|หยุด|อย่าเพิ่ง|ห้าม|เตือน|ระวัง).*(ทำ|ซื้อ|ใช้|พลาด|เสีย)",
+        "\\b(stop doing|don'?t buy|never do|biggest mistake|ruining your)\\b"
+      ]
+    },
+    {
+      "id": "contrarian_myth",
+      "name": "Contrarian / Myth-Busting (หักความเชื่อเดิม)",
+      "shape": "Challenge a widely accepted belief in the niche with a bold counter-claim.",
+      "example_th": "เรื่องเข้าใจผิดที่คนส่วนใหญ่ยังเชื่อเกี่ยวกับ...",
+      "example_en": "Everything you were told about X is wrong.",
+      "match": [
+        "(เข้าใจผิด|ความจริงคือ|จริงๆ แล้ว|ไม่จริง|โดนหลอก|ไม่ได้ผล)",
+        "\\b(unpopular opinion|lie you were told|is a scam|myth|wrong about)\\b"
+      ]
+    },
+    {
+      "id": "secret_tool_hack",
+      "name": "Secret Tool / Illegal-Feeling Hack (แจกของดี/ทริคลับ)",
+      "shape": "Promise a little-known tool, shortcut, or website that saves massive time or money.",
+      "example_th": "เว็บฟรีที่เหมือนโกง ทำไมเพิ่งมารู้จักตอนนี้",
+      "example_en": "This free website feels illegal to know.",
+      "match": [
+        "(เว็บลับ|แอปลับ|ทริคลับ|สูตรลับ|ฟีเจอร์ลับ|เหมือนโกง|เพิ่งรู้|คนไม่ค่อยรู้)",
+        "\\b(feels illegal|secret (website|app|tool|hack)|gatekeep|nobody talks about)\\b"
+      ]
+    },
+    {
+      "id": "result_first",
+      "name": "Result-First / Before-After (โชว์ผลลัพธ์ก่อนย้อนเล่า)",
+      "shape": "Show the dramatic end result or transformation in frame 1, then explain how in fast steps.",
+      "example_th": "จาก 0 เป็น 100,000 ใน 30 วัน ทำยังไงมาดู",
+      "example_en": "How I turned $100 into $10,000 in 30 days—here's the exact breakdown.",
+      "match": [
+        "(จาก\\s*\\d+|ก่อน\\s*[-/vs]\\s*หลัง|เปลี่ยนจาก|พลิกชีวิต|ได้ผลลัพธ์)",
+        "\\b(before and after|how i went from|turned \\$?\\d+ into|transformation)\\b"
+      ]
+    },
+    {
+      "id": "numbered_listicle",
+      "name": "Tight Numbered List (ลิสต์กระชับ 3–5 ข้อ)",
+      "shape": "Give a clear small number of actionable items so viewers know the video is fast and save-worthy.",
+      "example_th": "3 สิ่งที่ควรทำก่อนนอนถ้าอยากตื่นมาสดชื่น",
+      "example_en": "3 things I wish I knew before starting.",
+      "match": [
+        "(^|\\s)[2-7]\\s*(อย่าง|ข้อ|สิ่ง|วิธี|แอป|เว็บ|เทคนิค|สัญญาณ|เหตุผล)",
+        "\\b[2-7]\\s+(things|ways|signs|tips|tools|habits|reasons|apps)\\b"
+      ]
+    },
+    {
+      "id": "regret_wish_i_knew",
+      "name": "Regret / Wish I Knew Earlier (รู้งี้ทำตั้งนานแล้ว)",
+      "shape": "Leverage personal hindsight to create instant trust and save-intent.",
+      "example_th": "รู้งี้ทำแบบนี้ตั้งนานแล้ว ไม่น่าเสียเวลาเลย",
+      "example_en": "I wish someone told me this 5 years ago.",
+      "match": [
+        "(รู้งี้|เสียดายที่เพิ่งรู้|ถ้าย้อนเวลาได้|อยากบอกตัวเองเมื่อ)",
+        "\\b(wish i knew|wish someone told me|if i had to start over)\\b"
+      ]
+    },
+    {
+      "id": "open_loop_story",
+      "name": "High-Stakes Story / Open Loop (เปิดปมเรื่องเล่าให้ค้างคา)",
+      "shape": "Drop directly into the middle of an emotional or dramatic moment without any intro.",
+      "example_th": "เกือบเสียเงินแสนเพราะความเชื่อใจคำเดียว...",
+      "example_en": "I almost lost everything until this happened...",
+      "match": [
+        "(เกือบ|เรื่องมีอยู่ว่า|วันนั้น|เล่าประสบการณ์|ช็อกมาก|ไม่คิดว่าจะเจอ)",
+        "\\b(storytime|i almost|you won'?t believe|the day i|crazy story)\\b"
+      ]
+    },
+    {
+      "id": "test_experiment",
+      "name": "Experiment / Real-World Test (ทดลองให้ดูจริง)",
+      "shape": "Put skin in the game by testing a viral trend, product, or challenge so viewers don't have to.",
+      "example_th": "ลองใช้จริง 7 วัน มาดูกันว่าคุ้มไหมหรือจกตา",
+      "example_en": "I tried the viral X for 7 days so you don't have to.",
+      "match": [
+        "(ลองใช้จริง|ทดลอง|พิสูจน์|รีวิวพลีชีพ|จกตาไหม|คุ้มไหม|ลองทำตาม)",
+        "\\b(i tried|testing the viral|so you don'?t have to|honest review|worth the hype)\\b"
+      ]
+    },
+    {
+      "id": "comparison_vs",
+      "name": "This vs. That Comparison (เทียบชัดๆ ซื้ออันไหนดี)",
+      "shape": "Put two recognizable options side-by-side to trigger instant debate in comments.",
+      "example_th": "เทียบชัดๆ ตัวถูกหลักร้อย vs ตัวแพงหลักพัน ต่างกันตรงไหน?",
+      "example_en": "$10 vs $200 version—can you tell the difference?",
+      "match": [
+        "(เทียบชัด|เปรียบเทียบ|\\bvs\\.?\\b|ต่างกันยังไง|เลือกอันไหนดี|หลักร้อย.*หลักพัน)",
+        "\\b(vs\\.?|cheap vs expensive|which one is better|side by side)\\b"
+      ]
+    },
+    {
+      "id": "curiosity_question",
+      "name": "Why / Curiosity Gap Question (คำถามกระตุกต่อมสงสัย)",
+      "shape": "Ask a counterintuitive 'why' or 'ever noticed' question the viewer can't answer immediately.",
+      "example_th": "เคยสงสัยไหมว่าทำไมร้านนี้ถึงขายดีทั้งที่ราคาแพงกว่า?",
+      "example_en": "Ever wonder why luxury brands never do this?",
+      "match": [
+        "(เคยสงสัยไหม|รู้ไหมว่าทำไม|ทำไมคนถึง|เฉลยแล้วว่าทำไม)",
+        "\\b(ever wonder why|did you know|here'?s why|the real reason why)\\b"
+      ]
+    },
+    {
+      "id": "authority_insider",
+      "name": "Insider / Behind-the-Scenes (ความลับคนวงใน)",
+      "shape": "Reveal something only an employee, business owner, or specialist in the industry knows.",
+      "example_th": "ในฐานะคนทำวงการนี้มา 10 ปี นี่คือสิ่งที่เขาไม่บอกลูกค้า",
+      "example_en": "As a former employee, here's what they don't tell you.",
+      "match": [
+        "(วงใน|เบื้องหลัง|ในฐานะ|ทำอาชีพนี้|เจ้าของร้านไม่บอก|ความลับของวงการ)",
+        "\\b(as a (former|ex|doctor|lawyer|designer)|industry secret|they don'?t tell you|behind the scenes)\\b"
+      ]
+    },
+    {
+      "id": "price_budget_anchor",
+      "name": "Specific Price / Budget Anchor (งบ/ตัวเลขล่อเป้า)",
+      "shape": "Anchor on a concrete, surprising budget or time constraint right away.",
+      "example_th": "งบ 500 บาท ทำได้ขนาดนี้จริงดิ?",
+      "example_en": "How to build this setup for under $50.",
+      "match": [
+        "(งบ\\s*\\d+|ไม่เกิน\\s*\\d+\\s*(บาท|นาที)|ราคา\\s*\\d+|ภายใน\\s*\\d+\\s*(วิ|นาที|วัน))",
+        "\\b(under \\$?\\d+|for \\$?\\d+|in \\d+ (seconds|minutes|days)|budget)\\b"
+      ]
+    },
+    {
+      "id": "red_green_flags",
+      "name": "Signs / Red Flags Checklist (เช็กลิสต์สัญญาณเตือน)",
+      "shape": "Give viewers a quick self-diagnosis checklist they want to comment on or tag friends in.",
+      "example_th": "เช็กด่วน! 4 สัญญาณที่บอกว่าคุณกำลัง...",
+      "example_en": "4 subtle signs you're actually doing better than you think.",
+      "match": [
+        "(เช็กด่วน|สัญญาณเตือน|สัญญาณที่บอกว่า|อาการแบบนี้|red flag|green flag)",
+        "\\b(signs (that|you)|red flags|green flags|if you have these)\\b"
+      ]
+    },
+    {
+      "id": "visual_pattern_interrupt",
+      "name": "Visual / Action Pattern Interrupt (ภาพเปิดกระชากสายตา)",
+      "shape": "No text needed initially—an unexpected movement, prop, zoom, or bold visual contrast in the first 1.5 seconds.",
+      "example_th": "(เปิดคลิปด้วยการโยนของ/ซูมใกล้/โชว์ของพังในวิแรก แล้วพูดทันทีโดยไม่มี Intro)",
+      "example_en": "(Opens mid-action with unexpected prop or visual contrast, zero greeting.)",
+      "match": []
+    }
+  ]
+}
