@@ -19,7 +19,7 @@
 - **`cutaway-lab-reel`** — คลิป 9:16 ผ่ากลไกของใช้/อุปกรณ์สไตล์ Emerald Drafting Board (SVG/Canvas2D)
 - **`tech-neon-breakdown-reel`** — คลิป 9:16 เทียบสเปก/ชิป/สถาปัตยกรรมเทคโนโลยีสไตล์ Dark-Neon
 - **`thai-geo-story-reel`** — คลิป 9:16 แผนที่ไทยพิกัดจริง + ไดโอราม่าเล่าประวัติศาสตร์/ภูมิศาสตร์ไทย
-- **`video-pro-toolkit`** — เอนจินกลางสำหรับทุกสกิลวิดีโอ (`faster-whisper` + Silero VAD ซิงก์ซับระดับคำ, Openverse SFX ฟรี, HyperFrames HTML/GSAP Motion Graphics)
+- **`video-pro-toolkit`** — เอนจินกลางสำหรับทุกสกิลวิดีโอ (`faster-whisper` + Silero VAD ซิงก์ซับระดับคำ, Openverse SFX ฟรี, HyperFrames HTML/GSAP Motion Graphics, Audio Studio, และ Zero-Quota 2.5D Parallax `parallax_25d.py`)
 - **`hyperframes` / `hyperframes-cli` / `hyperframes-registry`** — สร้างกราฟิกโมชันและซับคาราโอเกะไทย (Chromium HarfBuzz สระไม่ลอย)
 - **`media-use`** — จัดการสื่อ, ตัดพื้นหลัง, เกรดสี, มิกซ์เสียง
 - **`rea-video` / `reverse-any-video` / `reverse-engineer-anything` / `style-sampling` / `video-to-skill`** — แกะสไตล์วิดีโอตัวอย่างและเปลี่ยนคลิปสอนเป็น Skill

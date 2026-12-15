@@ -72,6 +72,12 @@ To guarantee consistent, pro-grade video quality across all current and future s
 - **Vocal Cleanup & FX (`scripts/voice_enhance.py`):** Use for user-recorded voiceovers/talking-head clips (`--preset podcast --denoise --lufs -14`) or creative sound design (`--preset radio|phone|cinema|warm`) powered by `noisereduce` + Spotify `pedalboard` on CPU.
 - **One-Command Audio Studio (`scripts/audio_studio.py`):** Use whenever a workflow wants a single-command pass from script/manifest or user recording to trimmed lines, millisecond `vo_manifest.json`, Whisper `.words.json`/`.karaoke.json`/`.srt`, auto-ducked BGM + SFX, and `-14 LUFS` `master_audio.wav` (defaults to Gemini TTS; never silently downgrades to `edge-tts`).
 
+## 10. Zero-Quota 2.5D Parallax Scene Engine (Opt-In B-Roll Upgrade)
+- **True 3D Homography 2.5D Renderer (`scripts/parallax_25d.py`):** Use to turn flat news photos, historical images, documentary stills, or product photos into 30fps/60fps 2.5D parallax clips with **zero AI morphing** and **zero `image-generator` quota**:
+  - **Premium multi-layer mode (`--layers-dir`):** Feed RGBA layers from MCP `gflow_decompose_image_layers` (1 request, 0 Veo credits).
+  - **Local offline mode (`--single-image`):** Zero-quota 2-layer split (`rembg` if installed, else OpenCV GrabCut + Telea inpaint).
+  - Supports 6 camera presets (`figure8_loop`, `push_in`, `pull_out`, `pan_drift`, `dolly_zoom`, `aerial_roll`), 3 depth intensities (`low`, `medium`, `high`), 3D atmospheric FX (`embers`, `fairy_motes`, `stars`, `rain`), and 4-keyframe `--qa-sheet` output.
+
 
 
 
