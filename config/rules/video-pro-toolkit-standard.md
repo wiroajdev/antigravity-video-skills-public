@@ -78,13 +78,17 @@ To guarantee consistent, pro-grade video quality across all current and future s
   - **Local offline mode (`--single-image`):** Zero-quota 2-layer split (`rembg` if installed, else OpenCV GrabCut + Telea inpaint).
   - Supports 6 camera presets (`figure8_loop`, `push_in`, `pull_out`, `pan_drift`, `dolly_zoom`, `aerial_roll`), 3 depth intensities (`low`, `medium`, `high`), 3D atmospheric FX (`embers`, `fairy_motes`, `stars`, `rain`), and 4-keyframe `--qa-sheet` output.
 
-## 11. Channel Content Framework — 4 Core Pillars & Dilemma-First Formula (All Videos)
-- **ALWAYS frame video planning, hooks, and scripts around the channel's 4 Core Pillars** (unless the user explicitly requests a different topic/niche), referencing `C:\Users\wiroa\.gemini\config\shared\channel_voice.md`:
-  1. **ปากท้อง / เงินในกระเป๋า** (ค่าไฟ, ค่าครองชีพ, ราคาสินค้า, สิทธิประโยชน์/ความเสี่ยงการเงิน)
-  2. **อาชีพ / การหาเงินเพิ่ม** (เปิดธุรกิจตัวคนเดียวแบบ OPC, งานที่เสี่ยง/งานที่รอด, ใช้ AI ทุ่นแรงหาเงิน)
-  3. **การเดินทาง / การใช้ชีวิต** (แท็กซี่ไร้คนขับ, โดรน/หุ่นยนต์, ร้านค้า/บริการยุคใหม่ในชีวิตประจำวัน)
-  4. **ลูกหลาน / มิจฉาชีพ** (การศึกษา/การเรียนยุค AI, เตือนภัยกลโกง AI/ปลอมเสียง-ปลอมหน้า, ความปลอดภัยครอบครัว)
-- **Mass-Thai Framing ("Dilemma-First, Survival-Second"):** Avoid heavy tech/corporate jargon; open with an everyday **Dilemma / 2-sided conflict**, back it with concrete numbers/visuals (Visual-First, not plain talking-head), deliver 1–2 practical survival/adaptation takeaways, and close with a side-taking comment question + the mandatory Outro CTA (Section 7).
+## 11. Channel Content Framework — Dual-Track Strategy (4 Core Pillars + Tutorial/Review)
+- **ALWAYS frame video planning, hooks, and scripts around the channel's Dual-Track Strategy** (unless the user explicitly requests otherwise), referencing `C:\Users\wiroa\.gemini\config\shared\channel_voice.md`:
+  - **Track A — Mass Viral / Dilemma (4 Core Pillars):**
+    1. **ปากท้อง / เงินในกระเป๋า** (ค่าไฟ, ค่าครองชีพ, ราคาสินค้า, สิทธิประโยชน์/ความเสี่ยงการเงิน)
+    2. **อาชีพ / การหาเงินเพิ่ม** (เปิดธุรกิจตัวคนเดียวแบบ OPC, งานที่เสี่ยง/งานที่รอด, ใช้ AI ทุ่นแรงหาเงิน)
+    3. **การเดินทาง / การใช้ชีวิต** (แท็กซี่ไร้คนขับ, โดรน/หุ่นยนต์, ร้านค้า/บริการยุคใหม่ในชีวิตประจำวัน)
+    4. **ลูกหลาน / มิจฉาชีพ** (การศึกษา/การเรียนยุค AI, เตือนภัยกลโกง AI/ปลอมเสียง-ปลอมหน้า, ความปลอดภัยครอบครัว)
+    - *Framing ("Dilemma-First, Survival-Second"):* Avoid heavy tech jargon; open with an everyday 2-sided Dilemma, back it with concrete numbers/visuals (Visual-First), give 1–2 practical survival takeaways, and close with a side-taking comment question + mandatory Outro CTA (Section 7).
+  - **Track B — Deep Utility (Tutorial & Software/Tool Review):**
+    - Hands-on tutorials and deep-dive reviews of specific interesting topics, AI tools, and software.
+    - *Framing ("Proof-First / Result-First"):* Show the real outcome/demo on screen within the first 3 seconds before walking through steps or honest pros/cons to maximize Save Rate and channel authority, closing with the mandatory Outro CTA (Section 7).
 
 
 
