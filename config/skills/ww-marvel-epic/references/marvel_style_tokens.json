@@ -49,7 +49,7 @@
     }
   },
   "typography": {
-    "thai_renderer_required": "%USERPROFILE_POSIX%/.gemini/config/shared/thai_text.py",
+    "thai_renderer_required": "C:/Users/wiroa/.gemini/config/shared/thai_text.py",
     "dialogue_subtitle": {
       "font_style": "Clean Thai Sans/Looped Cinema (Sarabun / Noto Sans Thai Medium)",
       "fill": "#FFFFFF",

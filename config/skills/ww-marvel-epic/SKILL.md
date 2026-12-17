@@ -149,7 +149,7 @@ Once approved:
 
 ## Default Production Engine (`video-pro-toolkit` — Primary)
 
-**ALWAYS use `video-pro-toolkit` (`%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the Marvel identity (`--theme marvel`, override `--theme-json` for `crimson_blast` / `storm_cyan` / `multiverse_void`). Reserve `thai_text.py` for static `cover_9x16.jpg` / storyboard QC sheets and keep legacy synthetic SFX only as fallback:
+**ALWAYS use `video-pro-toolkit` (`C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the Marvel identity (`--theme marvel`, override `--theme-json` for `crimson_blast` / `storm_cyan` / `multiverse_void`). Reserve `thai_text.py` for static `cover_9x16.jpg` / storyboard QC sheets and keep legacy synthetic SFX only as fallback:
 
 - **Default Beat & Word Sync (`whisper_sync.py`):** Always extract word-level timestamps from the voiceover to land BRAAAMs, silence drops, and Act-3/Act-4 slams on exact keywords.
 - **Default Real Trailer SFX (`openverse_assets.py`):** Fetch CC0/CC-BY impacts, risers, metallic hits, and whooshes (`--max-sec 5`) from Openverse into the shared cache first.

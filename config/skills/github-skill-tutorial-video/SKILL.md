@@ -13,7 +13,7 @@ Turn any **GitHub Repository URL** (Mode A) or **Local Installed Skill** (Mode B
 
 1. **Auto-First, Quality-First:** Automate every stage end-to-end. However, **never sacrifice final video quality**. Whenever a repo lacks compelling demo footage or requires a private desktop GUI recording that cannot be cleanly automated, **pause and notify the user** with exact Google Flow prompts or a short screen-recording checklist.
 2. **Audio-First Sync:** Always generate voiceover WAVs *before* recording screen scenes so every Playwright recording, zoom keyframe, and capsule subtitle locks to exact spoken durations.
-3. **Google AI Studio Gemini TTS Only:** Always use `scripts/gemini_tts.py` (which loads `%USERPROFILE%\.gemini\config\shared\gemini_tts.env` with `PRIMARY → SECONDARY` automatic fallback). **NEVER silently downgrade to `edge-tts`.** If both keys are exhausted, stop and notify the user.
+3. **Google AI Studio Gemini TTS Only:** Always use `scripts/gemini_tts.py` (which loads `C:\Users\wiroa\.gemini\config\shared\gemini_tts.env` with `PRIMARY → SECONDARY` automatic fallback). **NEVER silently downgrade to `edge-tts`.** If both keys are exhausted, stop and notify the user.
 4. **HarfBuzz Thai Rendering (Windows):** ALWAYS use `scripts/thai_text.py` (`uharfbuzz` + `freetype-py`) for all Thai text. NEVER use raw `PIL.ImageDraw.text()` or raw emojis (`⭐`, `✓`, `🔥`) in Kanit TTF fonts.
 5. **Channel Branding Defaults (`references/style_tokens.json`):**
    - **Theme:** `c2_cyber_indigo` (**C2. Vibrant Cyber Indigo** — switchable to `c1_cobalt_navy`, `c3_aurora_blue`, `a_blue_purple`, `b_obsidian_emerald`)
@@ -117,7 +117,7 @@ Write `storyboard.json` with **Dual Scripts** for every scene:
 ### Stage 3: Audio-First Generation (Gemini TTS)
 Run `scripts/gemini_tts.py` first to generate high-quality Thai voiceover WAVs and `audio_manifest.json`:
 ```powershell
-python "%USERPROFILE%\.gemini\config\skills\github-skill-tutorial-video\scripts\gemini_tts.py" `
+python "C:\Users\wiroa\.gemini\config\skills\github-skill-tutorial-video\scripts\gemini_tts.py" `
   --storyboard "<project>/storyboard.json" `
   --out-dir "<project>/audio"
 ```
@@ -125,7 +125,7 @@ python "%USERPROFILE%\.gemini\config\skills\github-skill-tutorial-video\scripts\
 ### Stage 4: Automated 16:9 Screen Recording (Synced to Audio)
 Run `scripts/screen_recorder.py` to record all `github_scroll`, `terminal_demo`, and `chat_ui_demo` scenes to exact spoken durations:
 ```powershell
-python "%USERPROFILE%\.gemini\config\skills\github-skill-tutorial-video\scripts\screen_recorder.py" `
+python "C:\Users\wiroa\.gemini\config\skills\github-skill-tutorial-video\scripts\screen_recorder.py" `
   --storyboard "<project>/storyboard.json" `
   --audio-manifest "<project>/audio/audio_manifest.json" `
   --out-dir "<project>/media"
@@ -135,7 +135,7 @@ python "%USERPROFILE%\.gemini\config\skills\github-skill-tutorial-video\scripts\
 ### Stage 5: Mandatory Storyboard Visual QC
 Before full rendering, generate and inspect the Storyboard QC contact sheet with `read_file`:
 ```powershell
-python "%USERPROFILE%\.gemini\config\skills\github-skill-tutorial-video\scripts\tutorial_engine.py" `
+python "C:\Users\wiroa\.gemini\config\skills\github-skill-tutorial-video\scripts\tutorial_engine.py" `
   --storyboard "<project>/storyboard.json" `
   --audio-manifest "<project>/audio/audio_manifest.json" `
   --media-dir "<project>/media" `
@@ -148,13 +148,13 @@ Verify:
 
 ### Stage 6: Final 9:16 Render + SFX + `-14 LUFS` Muxing
 ```powershell
-python "%USERPROFILE%\.gemini\config\skills\github-skill-tutorial-video\scripts\tutorial_engine.py" `
+python "C:\Users\wiroa\.gemini\config\skills\github-skill-tutorial-video\scripts\tutorial_engine.py" `
   --storyboard "<project>/storyboard.json" `
   --audio-manifest "<project>/audio/audio_manifest.json" `
   --media-dir "<project>/media" `
   --out "<project>/output/video_silent.mp4"
 
-python "%USERPROFILE%\.gemini\config\skills\github-skill-tutorial-video\scripts\sfx_and_mux.py" `
+python "C:\Users\wiroa\.gemini\config\skills\github-skill-tutorial-video\scripts\sfx_and_mux.py" `
   --video "<project>/output/video_silent.mp4" `
   --audio-manifest "<project>/audio/audio_manifest.json" `
   --storyboard "<project>/storyboard.json" `
@@ -167,7 +167,7 @@ Deliver `final_tutorial_9x16.mp4` along with a ready-to-post **TikTok/Reels/Shor
 
 ## Default Production Engine (`video-pro-toolkit` — Primary)
 
-**ALWAYS use `video-pro-toolkit` (`%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the C2 Vibrant Cyber Indigo identity (`--theme cyber_indigo`). Reserve `thai_text.py` for static covers/storyboard QC sheets and keep legacy synthetic SFX only as fallback:
+**ALWAYS use `video-pro-toolkit` (`C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the C2 Vibrant Cyber Indigo identity (`--theme cyber_indigo`). Reserve `thai_text.py` for static covers/storyboard QC sheets and keep legacy synthetic SFX only as fallback:
 
 - **Default Audio-First Word Sync (`whisper_sync.py`):** Always generate exact word-level timestamps & `.karaoke.json` from Gemini TTS so UI highlights, cursor moves, and captions lock to speech.
 - **Default UI & Transition SFX (`openverse_assets.py`):** Fetch real CC0/CC-BY `whoosh`, `mouse click`, `keyboard`, and `notification pop` SFX (`--max-sec 3`) from Openverse into the shared cache first.

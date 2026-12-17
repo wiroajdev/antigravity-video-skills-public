@@ -20,7 +20,7 @@ End-to-end 1080p commercial motion-graphics & Hybrid video pipeline in code for 
 Requires Python 3.9+, `ffmpeg` / `ffprobe` on PATH, and packages from `requirements.txt`:
 
 ```powershell
-pip install -r "%USERPROFILE%\.gemini\config\skills\shopee-affiliate-video\requirements.txt"
+pip install -r "C:\Users\wiroa\.gemini\config\skills\shopee-affiliate-video\requirements.txt"
 ```
 
 ## Bundled Scripts
@@ -142,7 +142,7 @@ Once approved:
 
 ## Default Production Engine (`video-pro-toolkit` — Primary)
 
-**ALWAYS use `video-pro-toolkit` (`%USERPROFILE%\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the Shopee Affiliate identity (`--theme shopee`). Reserve `thai_text.py` for static `cover_9x16.jpg` / storyboard QC sheets and keep legacy synthetic SFX only as fallback:
+**ALWAYS use `video-pro-toolkit` (`C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\SKILL.md`) by default** instead of legacy Pillow motion frames or synthetic-only SFX, while preserving the Shopee Affiliate identity (`--theme shopee`). Reserve `thai_text.py` for static `cover_9x16.jpg` / storyboard QC sheets and keep legacy synthetic SFX only as fallback:
 
 - **Default Highlight Subtitles (`whisper_sync.py`):** Always run on voiceover (Gemini TTS / manual / edge-tts) to produce `.karaoke.json` so every highlighted keyword pops on the exact spoken syllable.
 - **Default Commercial SFX (`openverse_assets.py`):** Fetch crisp CC0/CC-BY `pop`, `whoosh`, `cash register`, and `sparkle` SFX (`--max-sec 3`) from Openverse into the shared cache first.

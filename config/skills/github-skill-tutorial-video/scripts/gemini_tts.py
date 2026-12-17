@@ -1,6 +1,6 @@
 """Google AI Studio / Gemini TTS Generator with Primary -> Secondary API Key Fallback.
 Policy (Quality-First):
-- Always uses Google AI Studio Gemini TTS (loaded from %USERPROFILE_ESCAPED%\\.gemini\\config\\shared\\gemini_tts.env).
+- Always uses Google AI Studio Gemini TTS (loaded from C:\\Users\\wiroa\\.gemini\\config\\shared\\gemini_tts.env).
 - Tries PRIMARY key first; automatically switches to SECONDARY key on 429 / RESOURCE_EXHAUSTED.
 - NEVER silently downgrades to edge-tts. If both keys are exhausted, raises a clear RuntimeError.
 """
@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 import wave
 
-ENV_PATH = r"%USERPROFILE%\.gemini\config\shared\gemini_tts.env"
+ENV_PATH = r"C:\Users\wiroa\.gemini\config\shared\gemini_tts.env"
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOKENS_PATH = os.path.join(SKILL_DIR, "references", "style_tokens.json")
 

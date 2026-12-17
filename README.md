@@ -7,7 +7,12 @@
 
 ## 1. ชุดนี้ทำอะไรได้บ้าง?
 
-รวม **19 Skills** + **4 Global Rules** + **Thai HarfBuzz Renderer (`thai_text.py`)** สำหรับผลิตวิดีโอภาษาไทยระดับมืออาชีพบน **Google Antigravity**:
+รวม **24 Skills** + **Global Rules** + **Thai HarfBuzz Renderer (`thai_text.py`)** สำหรับวิจัยเทรนด์ไวรัลและผลิตวิดีโอภาษาไทยระดับมืออาชีพบน **Google Antigravity**:
+
+### สกิลวิจัยเทรนด์ & วิเคราะห์ความไวรัล (Pre-Production & Analytics)
+- **`last30days`** — ค้นหาเทรนด์ & สัญญาณไวรัลรอบ 30 วันข้ามแพลตฟอร์ม (YouTube/Podcasts + Comments ผ่าน `yt-dlp`, Hacker News, Polymarket, GitHub, Patents, Jobs) แบบ Safe Mode (Zero-Login)
+- **`yt-viral` / `tt-viral`** — หาคลิปไวรัล Outlier บน YouTube และ TikTok แกะสูตร Hook 3 วินาที
+- **`yt-package` / `yt-retention`** — ลับชื่อคลิป + ข้อความหน้าปกเพิ่ม CTR และวิเคราะห์กราฟ Retention หาจุดคนดูหลุด
 
 ### สกิลผลิตวิดีโอ & คอนเทนต์
 - **`shopee-affiliate-video`** — ทำคลิปโฆษณา Shopee Affiliate แนวตั้ง 9:16 (6 ธีม, ซับไทย, ป้ายราคา/รีวิว, CTA ตะกร้าส้ม)
