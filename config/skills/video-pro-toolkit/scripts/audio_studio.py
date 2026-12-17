@@ -64,8 +64,7 @@ from voice_enhance import (  # noqa: E402
 GEMINI_ENV_PATH = r"C:\Users\wiroa\.gemini\config\shared\gemini_tts.env"
 GEMINI_MODELS_PRIORITY = [
     "gemini-3.8-flash-tts",
-    "gemini-3.1-flash-tts-preview",
-    "gemini-2.5-flash-preview-tts",
+    "gemini-3.8-flash-lite-tts",
 ]
 
 
@@ -88,12 +87,18 @@ def load_gemini_keys(env_path: str = GEMINI_ENV_PATH) -> List[Tuple[str, str]]:
                 k, v = line.split("=", 1)
                 env[k.strip()] = v.strip()
     keys: List[Tuple[str, str]] = []
-    if env.get("GEMINI_TTS_API_KEY_PRIMARY"):
-        keys.append(("PRIMARY", env["GEMINI_TTS_API_KEY_PRIMARY"]))
-    if env.get("GEMINI_TTS_API_KEY_SECONDARY"):
-        keys.append(("SECONDARY", env["GEMINI_TTS_API_KEY_SECONDARY"]))
+    ordered_suffixes = ["PRIMARY", "SECONDARY", "TERTIARY", "QUATERNARY"]
+    seen: set = set()
+    for sfx in ordered_suffixes:
+        env_k = f"GEMINI_TTS_API_KEY_{sfx}"
+        if env.get(env_k):
+            keys.append((sfx, env[env_k]))
+            seen.add(env_k)
+    for k, v in env.items():
+        if k.startswith("GEMINI_TTS_API_KEY_") and k not in seen and v:
+            keys.append((k.replace("GEMINI_TTS_API_KEY_", ""), v))
     if not keys:
-        raise ValueError(f"No GEMINI_TTS_API_KEY_PRIMARY/SECONDARY found in {env_path}")
+        raise ValueError(f"No GEMINI_TTS_API_KEY_* found in {env_path}")
     return keys
 
 
@@ -103,23 +108,25 @@ def synth_gemini_line(
     keys: List[Tuple[str, str]],
     active_key_idx: int = 0,
     style: Optional[str] = None,
-    timeout: int = 90,
+    timeout: int = 120,
 ) -> Tuple[bytes, str, int, str]:
-    """Call Google AI Studio Gemini TTS API with Primary->Secondary fallback."""
-    prompt_text = f"{style.strip()}\n\n{text.strip()}" if style else text.strip()
-    payload = json.dumps(
-        {
-            "contents": [{"role": "user", "parts": [{"text": prompt_text}]}],
-            "generationConfig": {
-                "responseModalities": ["AUDIO"],
-                "speechConfig": {
-                    "voiceConfig": {
-                        "prebuiltVoiceConfig": {"voiceName": voice_name}
-                    }
-                },
+    """Call Google AI Studio Gemini TTS API with multi-key fallback (4+ keys)."""
+    body_obj: Dict[str, Any] = {
+        "contents": [{"role": "user", "parts": [{"text": text.strip()}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {
+                    "prebuiltVoiceConfig": {"voiceName": voice_name}
+                }
             },
+        },
+    }
+    if style and style.strip():
+        body_obj["systemInstruction"] = {
+            "parts": [{"text": style.strip()}]
         }
-    ).encode("utf-8")
+    payload = json.dumps(body_obj).encode("utf-8")
 
     last_err = None
     for key_idx in range(active_key_idx, len(keys)):
@@ -403,7 +410,8 @@ def main() -> int:
     parser.add_argument("--lang", default="th", help="Language code for defaults & Whisper (default: th)")
     parser.add_argument("--voice", default=None, help="Voice name (e.g. Kore/Puck for gemini, th-TH-PremwadeeNeural/en-US-AndrewNeural for edge)")
     parser.add_argument("--rate", default="+0%", help="Edge-TTS speaking rate (e.g. +12%%, -5%%; default: +0%%)")
-    parser.add_argument("--style", default=None, help="Plain-English Gemini TTS style/tone prompt (no quoted script words)")
+    parser.add_argument("--style", default=None, help="Plain-English Gemini TTS style/tone prompt (sent via systemInstruction)")
+    parser.add_argument("--single-pass", action="store_true", help="Synthesize entire Gemini script in 1 single API call (10x quota savings; pair with --whisper)")
 
     parser.add_argument("--preset", choices=PRESETS, default=None, help="Vocal FX preset (default: clean for TTS, podcast for recording)")
     parser.add_argument("--denoise", action="store_true", help="Enable non-stationary noise reduction")
@@ -505,67 +513,96 @@ def main() -> int:
         chunks: List[np.ndarray] = [np.zeros(int(round(args.lead_pad * sr)), dtype=np.float32)]
         cursor_s = args.lead_pad
 
-        for idx, item in enumerate(items, start=1):
-            lid = item["id"]
-            text = item["text"]
-            clean_script_lines.append(text)
-            line_fx = item.get("fx") or default_preset
-            print(f"[{idx}/{len(items)}] Synthesizing {lid} ({args.engine}:{voice_name})...", flush=True)
-
-            if args.engine == "gemini":
-                raw_b, mime, active_key_idx, used_model = synth_gemini_line(
-                    text, voice_name, gemini_keys, active_key_idx=active_key_idx, style=args.style
-                )
-                arr = decode_gemini_bytes(raw_b, mime, target_sr=sr)
-                manifest["tts_model"] = used_model
-            else:
-                arr = synth_edge_line(text, voice_name, args.rate, target_sr=sr)
-
+        if args.engine == "gemini" and args.single_pass:
+            full_text = "\n\n".join(it["text"].strip() for it in items if it.get("text", "").strip())
+            clean_script_lines = [it["text"].strip() for it in items if it.get("text", "").strip()]
+            print(f"[1/1] Single-Pass Synthesizing {len(items)} lines ({args.engine}:{voice_name})...", flush=True)
+            raw_b, mime, active_key_idx, used_model = synth_gemini_line(
+                full_text, voice_name, gemini_keys, active_key_idx=active_key_idx, style=args.style
+            )
+            arr = decode_gemini_bytes(raw_b, mime, target_sr=sr)
+            manifest["tts_model"] = used_model
+            manifest["single_pass"] = True
             arr, _ = enhance_audio_array(
-                arr,
-                sr=sr,
-                preset=line_fx,
-                denoise=args.denoise,
-                denoise_strength=args.denoise_strength,
-                trim_silence=not args.no_trim,
-                trim_thresh_db=args.trim_thresh_db,
-                pad_start_s=0.02,
-                pad_end_s=0.05,
+                arr, sr=sr, preset=default_preset, denoise=args.denoise,
+                denoise_strength=args.denoise_strength, trim_silence=not args.no_trim,
+                trim_thresh_db=args.trim_thresh_db, pad_start_s=0.02, pad_end_s=0.05,
             )
-
-            line_wav = lines_dir / f"{lid}.wav"
-            write_wav_pcm16(line_wav, arr, sr=sr)
-
-            dur_s = len(arr) / sr
-            start_s = cursor_s
-            end_s = start_s + dur_s
-
-            for sfx_name in item.get("sfx", []):
-                sfx_events.append((start_s, str(sfx_name)))
-
-            manifest["lines"].append(
-                {
-                    "id": lid,
-                    "text": text,
-                    "file": str(line_wav),
-                    "fx": line_fx,
-                    "sfx": item.get("sfx", []),
-                    "start_s": round(start_s, 4),
-                    "end_s": round(end_s, 4),
-                    "duration_s": round(dur_s, 4),
-                    "start_ms": int(round(start_s * 1000)),
-                    "end_ms": int(round(end_s * 1000)),
-                    "duration_ms": int(round(dur_s * 1000)),
-                }
-            )
-
             chunks.append(arr)
-            pause_s = float(item.get("pause_after", args.gap)) if idx < len(items) else args.tail_pad
-            if pause_s > 0:
-                chunks.append(np.zeros(int(round(pause_s * sr)), dtype=np.float32))
-                cursor_s = end_s + pause_s
-            else:
-                cursor_s = end_s
+            if args.tail_pad > 0:
+                chunks.append(np.zeros(int(round(args.tail_pad * sr)), dtype=np.float32))
+            dur_s = len(arr) / sr
+            manifest["lines"].append({
+                "id": "full", "text": full_text, "file": str(out_dir / "voiceover.wav"),
+                "fx": default_preset, "sfx": [],
+                "start_s": round(args.lead_pad, 4), "end_s": round(args.lead_pad + dur_s, 4),
+                "duration_s": round(dur_s, 4),
+                "start_ms": int(round(args.lead_pad * 1000)),
+                "end_ms": int(round((args.lead_pad + dur_s) * 1000)),
+                "duration_ms": int(round(dur_s * 1000)),
+            })
+        else:
+            for idx, item in enumerate(items, start=1):
+                lid = item["id"]
+                text = item["text"]
+                clean_script_lines.append(text)
+                line_fx = item.get("fx") or default_preset
+                print(f"[{idx}/{len(items)}] Synthesizing {lid} ({args.engine}:{voice_name})...", flush=True)
+
+                if args.engine == "gemini":
+                    raw_b, mime, active_key_idx, used_model = synth_gemini_line(
+                        text, voice_name, gemini_keys, active_key_idx=active_key_idx, style=args.style
+                    )
+                    arr = decode_gemini_bytes(raw_b, mime, target_sr=sr)
+                    manifest["tts_model"] = used_model
+                else:
+                    arr = synth_edge_line(text, voice_name, args.rate, target_sr=sr)
+
+                arr, _ = enhance_audio_array(
+                    arr,
+                    sr=sr,
+                    preset=line_fx,
+                    denoise=args.denoise,
+                    denoise_strength=args.denoise_strength,
+                    trim_silence=not args.no_trim,
+                    trim_thresh_db=args.trim_thresh_db,
+                    pad_start_s=0.02,
+                    pad_end_s=0.05,
+                )
+
+                line_wav = lines_dir / f"{lid}.wav"
+                write_wav_pcm16(line_wav, arr, sr=sr)
+
+                dur_s = len(arr) / sr
+                start_s = cursor_s
+                end_s = start_s + dur_s
+
+                for sfx_name in item.get("sfx", []):
+                    sfx_events.append((start_s, str(sfx_name)))
+
+                manifest["lines"].append(
+                    {
+                        "id": lid,
+                        "text": text,
+                        "file": str(line_wav),
+                        "fx": line_fx,
+                        "sfx": item.get("sfx", []),
+                        "start_s": round(start_s, 4),
+                        "end_s": round(end_s, 4),
+                        "duration_s": round(dur_s, 4),
+                        "start_ms": int(round(start_s * 1000)),
+                        "end_ms": int(round(end_s * 1000)),
+                        "duration_ms": int(round(dur_s * 1000)),
+                    }
+                )
+
+                chunks.append(arr)
+                pause_s = float(item.get("pause_after", args.gap)) if idx < len(items) else args.tail_pad
+                if pause_s > 0:
+                    chunks.append(np.zeros(int(round(pause_s * sr)), dtype=np.float32))
+                    cursor_s = end_s + pause_s
+                else:
+                    cursor_s = end_s
 
         voice_track = np.concatenate(chunks)
 
