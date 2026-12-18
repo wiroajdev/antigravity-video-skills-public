@@ -90,6 +90,17 @@ To guarantee consistent, pro-grade video quality across all current and future s
     - Hands-on tutorials and deep-dive reviews of specific interesting topics, AI tools, and software.
     - *Framing ("Proof-First / Result-First"):* Show the real outcome/demo on screen within the first 3 seconds before walking through steps or honest pros/cons to maximize Save Rate and channel authority, closing with the mandatory Outro CTA (Section 7).
 
+## 12. Mandatory Automated Pre-Publish Quality Gate (`video_preflight_qc.py` — Hard Gate)
+- **NEVER deliver any rendered 9:16 TikTok/Reels/Shorts MP4 to the user until `video_preflight_qc.py` passes with exit code `0` (`PASS`):**
+  ```powershell
+  python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\video_preflight_qc.py" "<final.mp4>" --out-dir "<project_dir>" --check-audio
+  ```
+- **What this Hard Gate enforces automatically (zero human forgetfulness):**
+  1. **Frame 0 (`t=0.00s`) Anti-Fade-In Gate:** S01 overlay MUST be **100% opaque at `t=0.00s`** (NEVER apply `fade=t=in` to S01!). Visually inspect `qc_frame0_check.jpg` (`0.00s` vs `0.50s` vs `2.00s`) alongside the 10-scene storyboard.
+  2. **Opening Speech Onset Gate (`<= 0.22s`):** For TikTok/Reels/Shorts, trim `lead_pad` to **`0.08–0.12s` max** so speech starts immediately without dead air (preventing `0:01` retention cliffs).
+  3. **TTS English-Leak Gate (`--check-audio`):** Automatically audits the first 5s via Whisper so leaked English style instructions or misreads NEVER reach the user.
+  4. **Cover Self-Containment Check:** Every line on `cover_9x16.jpg` MUST be 100% self-explanatory to a cold viewer who has not watched the video (no relative time words like `"เดือนก่อน"` or unexplained ratios).
+
 
 
 
