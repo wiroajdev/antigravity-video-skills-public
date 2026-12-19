@@ -17,4 +17,8 @@ description: Mandatory Windows Thai text rendering via HarfBuzz + FreeType (thai
 - **Thai Years (พ.ศ. vs ค.ศ.):** For Thailand-focused content in Thai, display years on screen as `พ.ศ. 2568` / `พ.ศ. 2569`, and in the **TTS voiceover script** write `พอศอ2568` / `พอศอ2569` (without periods) so TTS pronounces it smoothly without pausing. For international/foreign stories, keep Gregorian years (`2025`, `2026`).
 - **Gemini TTS Style Direction Prompts:** Keep style prompts strictly about tone, pacing, and emotion in plain English — NEVER put quoted script words or numbers inside the style prompt (to prevent TTS from echoing/repeating quoted words).
 - **Audio Leading Silence:** For **short-form vertical videos (TikTok/Reels/Shorts)**, keep leading silence to **`0.08s–0.12s` max** so speech begins immediately without triggering `0:01` swipe-aways (while still protecting the first syllable during AAC encode). For **long-form YouTube documentaries**, `0.4s–1.0s` is acceptable.
-- **Symmetric Centering (`9:16`):** Keep vertical cards, chat boxes, and overlays symmetrically centered (`left_margin == right_margin`) with large mobile-readable font sizes.
+- **Symmetric Centering (`9:16`):** Keep vertical cards, chat boxes, and overlays symmetrically centered (`left_margin == right_margin`, e.g., `64px / 64px`) with large mobile-readable font sizes (`>= 26–38px` body/labels, `40px` subtitles).
+- **TikTok Safe-Zone Pixel Guardrails (`1080×1920`, Verified on Live TikTok UI 2026-12-19):**
+  - **Top Search Bar Clearance (`y >= 210px`):** NEVER place any top pill, header bar, episode badge, or headline above **`y = 210px`** — TikTok's `"Find related content | Search"` bar overlaps `y = 0..205px`!
+  - **Cover 3:4 Profile-Grid Safe Zone (`y <= 1380px`):** On `cover_9x16.jpg`, place ALL text and value-prop strips inside **`y = 96..1380px`** so TikTok's 3:4 profile grid crop never slices off bottom info cards.
+
