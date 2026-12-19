@@ -1,0 +1,35 @@
+{
+  "name": "sunlit_studio_editorial",
+  "display_name": "Sunlit Studio Editorial (v2)",
+  "description": "Cinematic Daily Lifestyle Education โทนแสงแดดยามเช้า พื้นครีมแดดเช้า (#F6EFE6 -> #E7DAC8) หมึกน้ำตาลเอสเปรสโซ (#1C1917) การ์ดขาวอุ่น (#FFFCF7) ตัดฟ้า Skydive (#0284C7 / #38BDF8) ฟอนต์ Anuphan + Kanit + Prompt + IBM Plex Mono",
+  "bg": "#F6EFE6",
+  "bg_alt": "#E7DAC8",
+  "card_bg": "#FFFCF7",
+  "card_border": "#0284C7",
+  "ink": "#1C1917",
+  "ink_dark": "#1C1917",
+  "ink_muted": "#57534E",
+  "accent": "#0284C7",
+  "accent_2": "#38BDF8",
+  "pro_green": "#15803D",
+  "con_red": "#DC2626",
+  "font_display": "'Kanit', 'Anuphan', sans-serif",
+  "font_body": "'Anuphan', 'Prompt', sans-serif",
+  "font_mono": "'IBM Plex Mono', monospace",
+  "grid_color": "rgba(28, 25, 23, 0.06)",
+  "typography": {
+    "font_match": {
+      "method": "in_house_original_spec",
+      "best": "Anuphan",
+      "alternates": [
+        "Kanit",
+        "Prompt"
+      ],
+      "detail": "Original Sunlit Studio Editorial v2 spec: Anuphan body/subtitles, Kanit bold headlines & big numbers, Prompt taglines, IBM Plex Mono badges/labels.",
+      "confidence": "exact",
+      "sheet": "N/A (original theme)"
+    }
+  },
+  "media_type": "both",
+  "category": "lifestyle_editorial"
+}
