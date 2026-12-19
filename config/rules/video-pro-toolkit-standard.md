@@ -101,6 +101,14 @@ To guarantee consistent, pro-grade video quality across all current and future s
   3. **TTS English-Leak Gate (`--check-audio`):** Automatically audits the first 5s via Whisper so leaked English style instructions or misreads NEVER reach the user.
   4. **Cover Self-Containment Check:** Every line on `cover_9x16.jpg` MUST be 100% self-explanatory to a cold viewer who has not watched the video (no relative time words like `"เดือนก่อน"` or unexplained ratios).
 
+## 13. Strictly Forward-Only Video Footage (NEVER Ping-Pong / Reverse Loop — Mandatory)
+- **NEVER use `reverse` / ping-pong (`forward -> reverse -> forward`) looping to pad or stretch short AI/stock clips to fill scene duration.** Reversed motion (steam flowing backward, hands un-placing objects, people walking backward) immediately breaks cinematic realism and ruins viewer trust.
+- **Approved Ways to Fill Scene Duration Cleanly (Forward-Only):**
+  1. **Add more unique forward-only B-roll clips** (plan the shot count directly against audio duration: e.g., for 4s Google Flow clips at natural `0.85x–1.0x` forward speed, plan ~1 clip per `4.0–4.7s` of live footage).
+  2. **Use gentle forward-only slow-motion (`0.80x–0.90x` max)** — never slow down so much that motion looks stuttery, and never reverse.
+  3. **Alternate with Mode C Full-Frame Editorial Motion Graphics (`3–8s`)** (e.g., Sunlit Studio Editorial Prompt cards, real data tables, or charts) per Section 8 A/B/C Visual Pacing so live footage cuts stay brisk (`3–5s` per shot) and never repeat or reverse.
+
+
 
 
 
