@@ -108,6 +108,13 @@ To guarantee consistent, pro-grade video quality across all current and future s
   2. **Use gentle forward-only slow-motion (`0.80x–0.90x` max)** — never slow down so much that motion looks stuttery, and never reverse.
   3. **Alternate with Mode C Full-Frame Editorial Motion Graphics (`3–8s`)** (e.g., Sunlit Studio Editorial Prompt cards, real data tables, or charts) per Section 8 A/B/C Visual Pacing so live footage cuts stay brisk (`3–5s` per shot) and never repeat or reverse.
 
+## 14. Adaptive 16:9-in-9:16 Framing (Zero Black Bars — Mandatory When Using Landscape Footage)
+- **Choose per-shot framing via `scripts/adaptive_frame.py` (see `references/motion_pacing_and_timing.md` Section 4):**
+  - **`full` (Full-Frame `9:16`):** Use when the clip is native vertical OR center-cropping preserves 100% of the meaningful subject (e.g., opening `0–10s` hooks, close-ups, emotional beats).
+  - **`framed_blur` (Framed `16:9` + Self-Blur BG):** Use whenever a `16:9` video, UI recording, news article, or wide interview would lose key info if cropped to `9:16`. Place the crisp bordered frame (`--frame-width 980`, centered around `y = 900`) over a heavily blurred + darkened scaled-to-fill copy of the exact same clip/image — **never leave flat black bars**.
+  - **`framed_bg` (Framed `16:9` + Meaningful Custom BG):** Use when a separate relevant B-roll video/image (`--bg <path>`) adds context behind the framed foreground (forward-only, blurred/dimmed).
+- Alternate `full` ↔ `framed_blur`/`framed_bg` ↔ Mode C cards every `2–4s` for high retention while respecting TikTok safe zones (`y >= 210px` top clearance).
+
 
 
 

@@ -39,3 +39,33 @@ Pair `whisper_sync.py` (exact `wordStart` timestamps) with `pacing_planner.py` t
 - **No robotic `linear` UI motion:** Use `power3.out` for crisp entrances, `back.out(1.4–1.6)` for punchy stat/badge settles, and `power2.in` for brisk exits (`0.25–0.35s`).
 - **Safe-Zone Edge Discipline (9:16):** Place Mode B overlays in `top-left`, `top-right`, `bottom-left`, or `bottom-right` with ≥ `128px` right margin (clears TikTok/Reels action icons) and ≥ `380px` bottom margin (clears captions/UI), keeping the center focal area unobstructed.
 - **Thai Text Purity:** Always render via HyperFrames (`hf_render.py`, native Chromium HarfBuzz) for motion graphics, or `thai_text.py` for static Pillow frames. Never use raw `PIL.ImageDraw.text()` or unshaped Canvas text for Thai.
+
+---
+
+## 4. Adaptive 16:9-in-9:16 Framing Standard (Zero Black Bars)
+
+Modeled after proven editorial TikTok news/storytelling editing (e.g., `@kru.pbeeza`): never blindly center-crop wide `16:9` clips when cropping cuts off essential meaning (UI dashboards, headlines, graphs, wide interviews, left/right subjects), and **never leave flat black letterbox bars**.
+
+Instead, choose the best framing **per shot** using `scripts/adaptive_frame.py`:
+
+| Mode | When to Use | Visual Treatment (`1080×1920`) |
+| :--- | :--- | :--- |
+| **`full`** (Full-Frame `9:16`) | Native vertical clips, or horizontal footage where the focal subject sits cleanly in the center (`0–10s` hooks, emotional beats). | Scale-to-fill `1080×1920` center crop (+ optional light scrim `--fg-dim`). |
+| **`framed_blur`** (Framed `16:9` + Self-Blur BG) | Landscape `16:9` video, UI screen recording, news screenshot, or wide talking-head where left/right context matters. | Crisp full-width frame (`--frame-width 980`, `--border-px 4`, centered around `y = 900`) over a **heavily blurred + darkened scaled-to-fill copy of the exact same clip/image**. |
+| **`framed_bg`** (Framed `16:9` + Meaningful Custom BG) | Landscape clip or card that benefits from a **separate thematic B-roll** behind it (e.g., typing laptop, server room, city street). | Same crisp framed foreground floating over `--bg <path>` (blurred + dimmed, strictly forward-only). |
+
+### Rhythm & Safe-Zone Guidelines
+- Alternate **`full` ↔ `framed_blur`/`framed_bg` ↔ Mode C graphic card** every **2–4 seconds** to keep visual momentum high.
+- Keep framed windows and headline pills **below `y = 210px`** (clears TikTok's top Search bar) and above the bottom subtitle/CTA zone.
+- When showing external news/UI/footage, include a small source credit label in the safe top-right corner (`y >= 215px`, `right >= 64px`).
+
+```powershell
+# Auto-detect (landscape -> framed_blur, vertical -> full)
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\adaptive_frame.py" `
+  -i ".\clip_16x9.mp4" -o ".\out_9x16.mp4" --mode auto --preview-frame ".\preview.jpg"
+
+# Framed 16:9 over a separate meaningful background video
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\adaptive_frame.py" `
+  -i ".\news_ui.png" --bg ".\broll_typing.mp4" --loop-bg --duration 4.5 `
+  --mode framed_bg -o ".\scene_ui.mp4"
+```

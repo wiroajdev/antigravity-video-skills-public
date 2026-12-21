@@ -30,6 +30,7 @@ A centralized, opt-in toolkit designed to elevate every video skill in this work
   - `voice_enhance.py` — Module 8: Studio Vocal Cleanup (`noisereduce`) + Spotify `pedalboard` C++ FX Presets (`clean`, `podcast`, `cinema`, `warm`, `radio`, `phone`) + silence trim + `-14 LUFS` loudness normalization
   - `audio_studio.py` — Module 9: One-Command Audio Studio (Gemini TTS / Edge-TTS / User Recording -> Auto Silence Trim + 0.45s leading pad -> `vo_manifest.json` -> Whisper sync -> Voice Enhance/FX -> BGM Auto-Ducking + SFX -> `-14 LUFS` `master_audio.wav`)
   - `parallax_25d.py` — Module 10: Zero-Quota 2.5D Parallax Renderer (true 3D OpenCV homography, 6 camera presets, 3D particles, works with `gflow_decompose_image_layers` 0-credit RGBA layers or local `rembg`/GrabCut 2-layer split)
+  - `adaptive_frame.py` — Module 11: Adaptive 16:9-in-9:16 Framing Helper (`auto` / `full` / `framed_blur` / `framed_bg`) — zero black bars, crisp bordered window over blurred self-background or meaningful custom B-roll
   - `thai_text.py` — Mandatory HarfBuzz + FreeType Thai renderer for any Pillow/PIL fallback
 - **Templates:** `C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\templates\`
   - `title_card.html`, `lower_third.html`, `callout_card.html`, `broll_overlay_beat.html`, `karaoke_subs.html`, `pros_cons_card.html`, `compare_table_4col.html`, `tier_hud_overlay.html`
