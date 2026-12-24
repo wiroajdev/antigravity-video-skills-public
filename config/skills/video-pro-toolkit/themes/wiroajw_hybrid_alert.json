@@ -1,0 +1,76 @@
+{
+  "id": "wiroajw_hybrid_alert",
+  "name": "wiroajw_hybrid_alert",
+  "media": "video",
+  "category": "news_cover",
+  "description": "สไตล์เล่าข่าวเตือนภัย/หักมุม 9:16 ประจำช่อง @wiroajw: เส้นแถบเรืองแสงซ้าย + ป้ายขาวพื้นแดง (#FFFFFF บน #DC2626) + พาดหัวขาวตัวใหญ่ขอบหนา + บรรทัด 2 ดำพื้นเหลือง (#090C14 บน #FACC15) + ตราประทับกระแทก (Impact Stamp) + ซับล่าง Karaoke ตัวใหญ่ไร้กล่องดำ เด้งเป็นป้ายดำพื้นเหลือง/ขาวพื้นแดงตามจังหวะเสียงพากย์",
+  "best_for": [
+    "เตือนภัยมิจฉาชีพ / โฆษณาปลอม / ไม่ตรงปก",
+    "ข่าว AI กระทบปากท้อง / หักมุม 2 ด้าน / เปรียบเทียบของจริง vs ของปลอม",
+    "คลิปที่มีเช็กลิสต์ 3 จุดแคปเก็บไว้ (Save-Bait)"
+  ],
+  "palette": {
+    "bg": "#05070E",
+    "surface": "#0F1624",
+    "text": "#FFFFFF",
+    "accent": "#FACC15",
+    "accent_text": "#090C14",
+    "danger": "#DC2626",
+    "danger_text": "#FFFFFF",
+    "muted": "#94A3B8"
+  },
+  "typography": {
+    "font_display": "Kanit",
+    "font_body": "IBM Plex Sans Thai",
+    "font_mono": "JetBrains Mono",
+    "headline_h1_px": 52,
+    "headline_h2_px": 48,
+    "karaoke_px": 52,
+    "stamp_px": 50,
+    "stroke_px": 10,
+    "font_match": {
+      "method": "authored_native_catalog",
+      "best": "Kanit",
+      "alternates": [
+        "Prompt",
+        "Chakra Petch"
+      ],
+      "detail": "Authored natively with Kanit 800/900 (display & big karaoke) + IBM Plex Sans Thai 600/700 (checklist body) + JetBrains Mono 700/800 (counters)",
+      "confidence": "exact",
+      "sheet": "c:/AnyUpdateVideos_AGY/ai_fake_ads_refund_tiktok/qc/demo_style3_preview.jpg"
+    }
+  },
+  "layout": {
+    "aspect": "9:16",
+    "canvas": [
+      1080,
+      1920
+    ],
+    "stage_window_c": {
+      "x": 0,
+      "y": 455,
+      "w": 1080,
+      "h": 860
+    },
+    "stage_window_sheet": {
+      "x": 20,
+      "y": 375,
+      "w": 1040,
+      "h": 520
+    },
+    "safe_zones": {
+      "kicker_y_min": 210,
+      "right_margin_min": 126
+    },
+    "subtitle_mode": "no_box_big_karaoke_pills",
+    "impact_stamps": true,
+    "reference_script": "c:/AnyUpdateVideos_AGY/ai_fake_ads_refund_tiktok/src/build_video_v2_hybrid.py"
+  },
+  "production_guardrails": [
+    "ห้ามมีหน้าพิธีกร/ผู้บรรยายคนอื่นยืนพูดกับกล้อง (กันคนดูสับสนว่าเป็นเจ้าของช่อง)",
+    "ห้ามใช้ฟุตเทจข่าวทีวีที่มีโลโก้ช่องชัดเจน (ความเสี่ยงลิขสิทธิ์)",
+    "ห้ามให้มีข้อมูลส่วนบุคคล/ที่อยู่จริงติดในเฟรม (PDPA)",
+    "ซิงก์ป้าย Stamp และคำ Karaoke ให้ตรงจังหวะเสียงพากย์เป๊ะ ไม่ขึ้นก่อนหรือหายก่อนคำพูด"
+  ],
+  "media_type": "video"
+}
