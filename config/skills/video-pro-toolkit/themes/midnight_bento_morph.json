@@ -1,0 +1,99 @@
+{
+  "display_name": "Midnight Bento Morph (Code-Rendered Multi-Frame UI)",
+  "description_th": "สไตล์พรีเซนต์เทค/AI แบบ Code-Rendered (ต้นแบบ @pakorn.in.th): พื้นกรมท่าเรเดียนต์เรืองแสง + กรอบ Bento โค้งมนใส่ฟุตเทจหลายหน้าต่างที่ย่อ-ขยาย-ย้ายตำแหน่งแบบ Spatial Morph + การ์ด Prompt ขอบส้มคอรัล + แถบคลื่นเสียงสดและ Progress Bar ล่างสุด",
+  "description": "Code-rendered 9:16 tech & AI workflow explainer style modeled after @pakorn.in.th: deep midnight-navy radial-glow canvas, persistent top brand/topic HUD + bottom subtitle pill + live symmetric audio waveform + progress bar, and spatial-morphing rounded Bento containers that combine talking-head, multi-clip grids (2x2, 3+2 pyramid, 3-col, 4-col), coral-bordered prompt cards, ripple-cut timelines, and active-focus 2-column decision matrices.",
+  "source": "TikTok @pakorn.in.th (video 7722358811909950738 — 'ไม่มี CapCut แล้ว Claude ตัดคลิปยังไง?') analyzed via rea-video tiles + frame-by-frame motion dissection",
+  "reference_image": "data/references/midnight_bento_morph.png",
+  "aspect_ratios": [
+    "9:16"
+  ],
+  "colors": {
+    "bg": "#05081A",
+    "bg_alt": "#0D1842",
+    "bg_bottom_teal": "#061020",
+    "card_bg": "#111E3C",
+    "card_border": "rgba(109, 255, 227, 0.35)",
+    "prompt_bg": "#050B1C",
+    "prompt_border": "#CD7D72",
+    "accent": "#6DFFE3",
+    "accent_2": "#F8D06A",
+    "cta_red": "#E84A5F",
+    "ink": "#FFFFFF",
+    "ink_dark": "#05081A",
+    "ink_muted": "#94A3B8",
+    "sub_pill_bg": "#1B2230",
+    "pro_green": "#6DFFE3",
+    "con_red": "#E84A5F",
+    "grid_color": "rgba(109, 255, 227, 0.04)",
+    "radial_glow": "radial-gradient(circle at 55% 38%, #0D1842 0%, #061020 55%, #05081A 100%)"
+  },
+  "typography": {
+    "font_display": "'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_body": "'Prompt', 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', 'JetBrains Mono', monospace",
+    "effect_preset": "clean_tech",
+    "weights": {
+      "brand_hud": 700,
+      "headline_setup": 700,
+      "headline_punch": 800,
+      "card_title": 700,
+      "card_body": 500,
+      "subtitle_pill": 700
+    },
+    "notes": "Two-line dual-tone headline hierarchy on 1080x1920: Line 1 (Setup) Pure White #FFFFFF ~44px Bold; Line 2 (Punchline/Result) Mint-Cyan #6DFFE3 (solutions/outcomes) or Warm Gold #F8D06A (questions/problems/stats) ~68px ExtraBold. Persistent top HUD: left brand in #6FFFE5, right topic in muted slate. Bottom subtitle capsule: #1B2230 dark pill with crisp #FFFFFF 38px Bold text.",
+    "font_match": {
+      "method": "font_match.py live comparison against all 34 Thai Google Fonts in thai_google_fonts.json + visual stroke/loop verification",
+      "best": "Prompt",
+      "alternates": [
+        "Anuphan",
+        "Kanit"
+      ],
+      "detail": "Prompt Bold/ExtraBold (700-800) matches the wide geometric loopless Thai glyphs (โ, ย, ฟ, ส, พ) and clean rounded-square diacritics in the reference headline. Anuphan and Kanit are strong alternates.",
+      "confidence": "high",
+      "sheet": "data/references/font_match_sheet_midnight_bento_morph.png"
+    }
+  },
+  "layout": {
+    "persistent_chrome": {
+      "top_hud": "y=215px (TikTok safe-zone clear): left uppercase brand (#6FFFE5), right topic tag (#CBD5E1)",
+      "headline_zone": "y=275..440px: 2-line centered dual-tone headline (White setup + Mint/Gold punch)",
+      "stage_zone": "y=465..1340px: Dynamic Bento Stage where footage containers morph, split, stack, and swap",
+      "bottom_hud": "y=1375px subtitle dark capsule pill -> y=1510px symmetric live audio waveform (#6DFFE3 bars) -> y=1790px thin rounded progress bar"
+    },
+    "bento_patterns": [
+      "1_showcase_3col: 3 tall 9:16 rounded video cards side-by-side + floating brand/status pills above & yellow label pills below",
+      "2_hero_to_dropzone_stack: Large yellow-bordered 16:9 talking-head frame shrinks & flies into a dashed dropzone inside a folder card, making room for coral-bordered Prompt Card + 2-col Tool Stack Card below",
+      "3_hero_plus_ripple_timeline: 16:9 video hero with dark floating prompt overlay + animated blue/red timeline bar that collapses red silence slices left while headline counter ticks up (590->591)",
+      "4_grid2x2_to_split_output: Full-width 2x2 footage grid shrinks to 48% width on left (or alternates right!) + coral Prompt Card below + tall 9:16 edited output video slides in on the opposite half",
+      "5_pyramid_5clip_to_3out: 5 rounded 16:9 clips pop in staggered (3 top + 2 bottom) -> shift up -> full-width Prompt Card -> 3-column output row with mint duration badges",
+      "6_decision_matrix_focus: 2-column comparison cards (Cyan border left vs Coral border right); inactive column dims to opacity 0.35 while active column pops pill tags, then both light up with bottom synthesis card",
+      "7_outro_4col_interactive_cta: 4 tall preview cards stagger in + white typewriter comment input box + coral Follow button that clicks and morphs into mint 'Followed'"
+    ]
+  },
+  "motion_dna": {
+    "scene_move_out": "Upward drift + subtle shrink + fade (translateY: 0 -> -18px, scale: 1 -> 0.96, opacity: 1 -> 0, duration: 0.18-0.22s, ease: power2.in). Persistent chrome NEVER moves.",
+    "scene_move_in": "Line 1 headline fades/slides in first, Line 2 accent punch follows +0.12s later (translateY: +16px -> 0, opacity: 0 -> 1, duration: 0.25s, ease: power3.out).",
+    "spatial_flip_morph": "In-place FLIP / Spring container transform (e.g. 2x2 grid scale 1.0 -> 0.48 transform-origin top-left/top-right, or 16:9 hero flying into folder dropzone thumbnail) over 0.35s with cubic-bezier(0.22, 1, 0.36, 1).",
+    "card_stagger_popin": "Scale-up + fade (scale: 0.88 -> 1.0, opacity: 0 -> 1, stagger: 0.10-0.12s per card, duration: 0.25-0.30s spring).",
+    "output_reveal": "Slide up + scale pop (translateY: +28px -> 0, scale: 0.85 -> 1.0, opacity: 0 -> 1, duration: 0.30s back.out(1.1)).",
+    "prompt_card_typewriter": "Coral-bordered card pops in below source footage, then Thai prompt text types in progressively synced to narration.",
+    "focus_dimming": "Active column opacity 1.0 + glowing border; inactive column dims smoothly to opacity 0.35 over 0.25s."
+  },
+  "audio_dna": {
+    "integrated_lufs": -14.1,
+    "loudness_range_lu": 2.2,
+    "visualizer": "Centered symmetric vertical cyan-mint bar equalizer reactive to vocal amplitude",
+    "pacing": "Brisk conversational voiceover with tight silence removal; visual state changes every 1.5-4.0s"
+  },
+  "signature_templates": [
+    "callout_card",
+    "compare_table_4col",
+    "broll_overlay_beat",
+    "karaoke_subs"
+  ],
+  "image_prompt_hints": "Clean real-world footage, screen recordings, or talking-head clips intended to sit inside rounded dark-navy Bento containers (16:9, 4:3, or 9:16 frames) with high clarity and uncluttered center framing.",
+  "usage_th": "ใช้กับคลิปสอน/รีวิวเครื่องมือ AI, โชว์เวิร์กโฟลว์ Before->After, เปรียบเทียบตัวเลือก 2 ฝั่ง หรือคลิปที่ต้องรวมฟุตเทจหลายมุมเข้าด้วยกันในกรอบ Bento เคลื่อนไหวลื่นไหล",
+  "name": "midnight_bento_morph",
+  "media_type": "video",
+  "category": "tech_tutorial"
+}
