@@ -50,9 +50,9 @@ Instead, choose the best framing **per shot** using `scripts/adaptive_frame.py`:
 
 | Mode | When to Use | Visual Treatment (`1080×1920`) |
 | :--- | :--- | :--- |
-| **`full`** (Full-Frame `9:16`) | Native vertical clips, or horizontal footage where the focal subject sits cleanly in the center (`0–10s` hooks, emotional beats). | Scale-to-fill `1080×1920` center crop (+ optional light scrim `--fg-dim`). |
-| **`framed_blur`** (Framed `16:9` + Self-Blur BG) | Landscape `16:9` video, UI screen recording, news screenshot, or wide talking-head where left/right context matters. | Crisp full-width frame (`--frame-width 980`, `--border-px 4`, centered around `y = 900`) over a **heavily blurred + darkened scaled-to-fill copy of the exact same clip/image**. |
-| **`framed_bg`** (Framed `16:9` + Meaningful Custom BG) | Landscape clip or card that benefits from a **separate thematic B-roll** behind it (e.g., typing laptop, server room, city street). | Same crisp framed foreground floating over `--bg <path>` (blurred + dimmed, strictly forward-only). |
+| **`full`** (Full-Frame `9:16`) | 1) ถ่ายมาเป็นแนวตั้งอยู่แล้ว 2) จุดสนใจมีจุดเดียวและอยู่กลางภาพ (หน้าคนพูด, สินค้า, มือที่กำลังทำ) 3) ต้องการอารมณ์/ความดื่มด่ำ (hook ช่วงเปิด, reaction, บรรยากาศ) 4) Crop แล้วไม่เสียข้อมูลสำคัญและภาพยังคมพอ | Scale-to-fill `1080×1920` center crop (+ optional light scrim `--fg-dim`). |
+| **`framed_blur`** (Framed `16:9` + Self-Blur BG) | ใช้บางส่วนของเฟรมเมื่อ: 1) มีตัวหนังสือ/รายละเอียด (หน้าจอคอม, กราฟ, โค้ด, สไลด์) 2) ความกว้างคือเนื้อหา (คนสองคนคุยกัน, เปรียบเทียบซ้าย–ขวา, วิวกว้าง) 3) ต้องเห็นสองอย่างพร้อมกัน (หน้าผู้พูดกับหน้าจอ) 4) Footage เป็นหลักฐานประกอบ (ข่าว, โพสต์, คลิปที่พูดถึง) | Crisp full-width frame (`--frame-width 980`, `--border-px 4`, centered around `y = 900`) over a **heavily blurred + darkened scaled-to-fill copy of the exact same clip/image**. |
+| **`framed_bg`** (Framed `16:9` + Meaningful Custom BG) | เหมือน `framed_blur` แต่ต้องการ **Background Video ที่มีความหมาย** เฉพาะด้านหลัง (เช่น มือพิมพ์แล็ปท็อป, ห้องเซิร์ฟเวอร์, ถนนในเมือง) | Same crisp framed foreground floating over `--bg <path>` (blurred + dimmed, strictly forward-only). |
 
 ### Rhythm & Safe-Zone Guidelines
 - Alternate **`full` ↔ `framed_blur`/`framed_bg` ↔ Mode C graphic card** every **2–4 seconds** to keep visual momentum high.

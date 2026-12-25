@@ -112,9 +112,18 @@ To guarantee consistent, pro-grade video quality across all current and future s
 - **NEVER use flat/solid-color backgrounds (e.g., solid black bars, solid emerald `#0B1F1E`, solid navy, or solid grid-only matte panels) behind framed footage or diagram inserts.**
 - **ALWAYS use a heavily blurred + darkened scaled-to-fill moving copy of the footage itself (`framed_blur`) or relevant moving B-roll (`framed_bg`) as the background** behind framed video windows and overlaid diagram/step cards (consistent with all other scenes). If a subtle tint/grid is needed for a companion insert (like `cutaway-lab-reel`), apply it ONLY as a translucent scrim over the blurred moving footage — never an opaque solid-color wall.
 - **Choose per-shot framing via `scripts/adaptive_frame.py` (see `references/motion_pacing_and_timing.md` Section 4):**
-  - **`full` (Full-Frame `9:16`):** Use when the clip is native vertical OR center-cropping preserves 100% of the meaningful subject (e.g., opening `0–10s` hooks, close-ups, emotional beats).
-  - **`framed_blur` (Framed `16:9` + Self-Blur BG):** Use whenever a `16:9` video, UI recording, news article, or wide interview would lose key info if cropped to `9:16`. Place the crisp bordered frame over a heavily blurred + darkened scaled-to-fill copy of the exact same clip/image — **never leave flat black bars or solid-color mats**.
-  - **`framed_bg` (Framed `16:9` + Meaningful Custom BG):** Use when a separate relevant B-roll video/image (`--bg <path>`) adds context behind the framed foreground (forward-only, blurred/dimmed).
+  - **`full` (Full-Frame `9:16`) — ใช้เต็มเฟรมเมื่อ:**
+    1. ถ่ายมาเป็นแนวตั้งอยู่แล้ว (Native `9:16`)
+    2. จุดสนใจมีจุดเดียวและอยู่กลางภาพ (เช่น หน้าคนพูด, สินค้า, มือที่กำลังทำ)
+    3. ต้องการอารมณ์หรือความดื่มด่ำ (เช่น hook ช่วงเปิด `0–10s`, reaction, บรรยากาศ)
+    4. Crop แล้วไม่เสียข้อมูลสำคัญ และภาพยังคมพอ
+  - **`framed_blur` / `framed_bg` (Framed `16:9` / Partial Frame) — ใช้บางส่วนของเฟรมเมื่อ:**
+    1. มีตัวหนังสือหรือรายละเอียด (เช่น หน้าจอคอม, กราฟ, โค้ด, สไลด์)
+    2. ความกว้างคือเนื้อหา (เช่น คนสองคนคุยกัน, การเปรียบเทียบซ้าย–ขวา, วิวกว้าง)
+    3. ต้องเห็นสองอย่างพร้อมกัน (เช่น หน้าผู้พูดกับหน้าจอ)
+    4. Footage เป็นแค่หลักฐานประกอบ (เช่น ข่าว, โพสต์, หรือคลิปที่เรากำลังพูดถึง)
+    - **`framed_blur` (Self-Blur BG):** วางกรอบคมชัดบนพื้นหลังเบลอ + ดรอปมืดจากคลิป/ภาพเดียวกัน (**never leave flat black bars or solid-color mats**).
+    - **`framed_bg` (Meaningful Custom BG):** วางกรอบคมชัดบน B-Roll ที่มีความหมาย (`--bg <path>`, forward-only, blurred/dimmed).
 - Alternate `full` ↔ `framed_blur`/`framed_bg` ↔ Mode C cards every `2–4s` for high retention while respecting TikTok safe zones (`y >= 248px` top clearance on real mobile devices).
 
 
