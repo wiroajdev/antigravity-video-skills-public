@@ -122,8 +122,11 @@ To guarantee consistent, pro-grade video quality across all current and future s
     2. ความกว้างคือเนื้อหา (เช่น คนสองคนคุยกัน, การเปรียบเทียบซ้าย–ขวา, วิวกว้าง)
     3. ต้องเห็นสองอย่างพร้อมกัน (เช่น หน้าผู้พูดกับหน้าจอ)
     4. Footage เป็นแค่หลักฐานประกอบ (เช่น ข่าว, โพสต์, หรือคลิปที่เรากำลังพูดถึง)
-    - **`framed_blur` (Self-Blur BG):** วางกรอบคมชัดบนพื้นหลังเบลอ + ดรอปมืดจากคลิป/ภาพเดียวกัน (**never leave flat black bars or solid-color mats**).
-    - **`framed_bg` (Meaningful Custom BG):** วางกรอบคมชัดบน B-Roll ที่มีความหมาย (`--bg <path>`, forward-only, blurred/dimmed).
+    - **`framed_blur` (Self-Blur BG):** วางกรอบคมชัดบนพื้นหลังเบลอ + ดรอปมืดจากคลิป/ภาพเดียวกัน (**never leave flat black bars or solid-color mats**, and **never self-blur a dark/black webpage into a dead black background — use `framed_bg` with bright moving real-world footage instead**).
+    - **`framed_bg` (Meaningful Custom BG):** วางกรอบคมชัดบน B-Roll ที่มีความหมาย (`--bg <path>`, forward-only, blurred/dimmed, 100% watermark-free and title-card-free).
+    - **Mandatory `2%` Side-Margin & Tight Text-Gap Layout (`1080×1920` — Locked 2026-12-26):**
+      1. **Upper Framed Video Width = `96%` (`1036px` wide, `2%` / `22px` margin on left and right):** Expand framed `16:9` video/dashboard windows nearly edge-to-edge (`x = 22px`, `width = 1036px`) so UI text, charts, and product details are maximally legible on mobile.
+      2. **Tight Frame-to-Text Spacing (`24–34px` gap):** Position the lower editorial headline/spec group tightly beneath the bottom edge of the framed video (`~24–34px` below the frame, backed by a clean dark gradient) — NEVER leave a wide `150–200px+` empty gap between the video frame and the lower text block.
 - Alternate `full` ↔ `framed_blur`/`framed_bg` ↔ Mode C cards every `2–4s` for high retention while respecting TikTok safe zones (`y >= 248px` top clearance on real mobile devices).
 
 
