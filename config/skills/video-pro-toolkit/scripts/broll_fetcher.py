@@ -53,25 +53,49 @@ def slugify(text: str, max_len: int = 36) -> str:
     return (s or "clip")[:max_len]
 
 
+def load_api_keys() -> List[str]:
+    keys: List[str] = []
+    for name in ("PIXABAY_API_KEY", "PIXABAY_API_KEY_BACKUP"):
+        k = load_api_key(name)
+        if k and k not in keys:
+            keys.append(k)
+    return keys
+
+
 def search_pixabay_videos(
-    api_key: str,
+    api_keys: List[str],
     query: str,
     per_page: int = 12,
     video_type: str = "film",
     safesearch: bool = True,
 ) -> List[Dict[str, Any]]:
-    params = {
-        "key": api_key,
-        "q": query,
-        "per_page": max(3, min(50, per_page)),
-        "video_type": video_type,
-        "safesearch": "true" if safesearch else "false",
-    }
-    url = PIXABAY_VIDEO_ENDPOINT + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "video-pro-toolkit/2.0"})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data.get("hits", [])
+    last_err: Optional[Exception] = None
+    for idx, api_key in enumerate(api_keys):
+        params = {
+            "key": api_key,
+            "q": query,
+            "per_page": max(3, min(50, per_page)),
+            "video_type": video_type,
+            "safesearch": "true" if safesearch else "false",
+        }
+        url = PIXABAY_VIDEO_ENDPOINT + "?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"User-Agent": "video-pro-toolkit/2.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            return data.get("hits", [])
+        except Exception as exc:
+            last_err = exc
+            if idx + 1 < len(api_keys):
+                print(
+                    f"[broll_fetcher] Key #{idx + 1} failed ({exc}); failing over to backup key #{idx + 2}...",
+                    file=sys.stderr,
+                )
+            else:
+                raise
+    if last_err:
+        raise last_err
+    return []
 
 
 def pick_best_stream(hit: Dict[str, Any], prefer_4k: bool = True) -> Tuple[str, int, int]:
@@ -192,16 +216,16 @@ def main() -> int:
     parser.add_argument("--out-dir", required=True, help="Output folder for selected clips & manifest.json")
     args = parser.parse_args()
 
-    api_key = load_api_key("PIXABAY_API_KEY")
-    if not api_key:
+    api_keys = load_api_keys()
+    if not api_keys:
         print(
             f"[ERROR] PIXABAY_API_KEY not found in env or {SHARED_ENV_PATH}",
             file=sys.stderr,
         )
         return 1
 
-    print(f"[broll_fetcher] Searching Pixabay Videos: '{args.query}'...")
-    hits = search_pixabay_videos(api_key, args.query, per_page=max(args.candidates, args.count * 3))
+    print(f"[broll_fetcher] Searching Pixabay Videos: '{args.query}' (keys configured: {len(api_keys)})...")
+    hits = search_pixabay_videos(api_keys, args.query, per_page=max(args.candidates, args.count * 3))
     if not hits:
         print("[broll_fetcher] No hits found.", file=sys.stderr)
         return 1
