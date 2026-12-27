@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Sarabun:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #080C16;
+        --card: rgba(17, 24, 39, 0.90);
+        --border: rgba(56, 189, 248, 0.30);
+        --cyan: #22D3EE;
+        --indigo: #818CF8;
+        --emerald: #10B981;
+        --gold: #FACC15;
+        --ink: #F8FAFC;
+        --muted: #94A3B8;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      body.transparent-mode,
+      body.transparent-mode #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 254px 52px 245px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(circle at 20% 25%, rgba(34, 211, 238, 0.14) 0%, transparent 45%),
+          radial-gradient(circle at 80% 78%, rgba(129, 140, 248, 0.16) 0%, transparent 48%),
+          linear-gradient(180deg, #0B1120 0%, #070A12 100%);
+      }
+      body.landscape #root {
+        padding: 52px 76px 52px;
+      }
+      .tech-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+        background-size: 46px 46px;
+        pointer-events: none;
+      }
+
+      /* Header */
+      .header {
+        position: relative;
+        z-index: 10;
+        padding-right: 76px;
+      }
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(34, 211, 238, 0.16);
+        border: 1.5px solid rgba(34, 211, 238, 0.55);
+        color: var(--cyan);
+        font-family: var(--font-mono);
+        font-size: 21px;
+        font-weight: 700;
+        padding: 6px 16px;
+        border-radius: 999px;
+        letter-spacing: 0.06em;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+      .headline {
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #FFFFFF;
+      }
+      .headline .hl { color: var(--gold); }
+      .headline .cyan { color: var(--cyan); }
+
+      /* Pipeline Area */
+      .pipeline-stage {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        margin: 26px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      body.landscape .pipeline-stage {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 24px;
+      }
+
+      /* Animated Conduit SVG behind cards */
+      .conduit-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .conduit-track {
+        fill: none;
+        stroke: rgba(56, 189, 248, 0.22);
+        stroke-width: 6;
+      }
+      .conduit-flow {
+        fill: none;
+        stroke: var(--cyan);
+        stroke-width: 6;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.85));
+      }
+
+      /* Pipeline Node Card */
+      .node-card {
+        position: relative;
+        z-index: 5;
+        flex: 1;
+        background: var(--card);
+        border: 2px solid var(--border);
+        border-radius: 20px;
+        padding: 22px 26px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50);
+        backdrop-filter: blur(10px);
+      }
+      body.landscape .node-card {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 28px 24px;
+      }
+      .node-card.glow-active {
+        border-color: var(--cyan);
+        box-shadow: 0 0 32px rgba(34, 211, 238, 0.28), 0 18px 42px rgba(0,0,0,0.55);
+      }
+      .node-icon-box {
+        width: 82px;
+        height: 82px;
+        min-width: 82px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.24));
+        border: 2px solid rgba(34, 211, 238, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cyan);
+        box-shadow: 0 0 22px rgba(34, 211, 238, 0.22);
+      }
+      .node-icon-box.emerald {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.2));
+        border-color: rgba(16, 185, 129, 0.65);
+        color: #34D399;
+      }
+      .node-icon-box.gold {
+        background: linear-gradient(135deg, rgba(250, 204, 21, 0.25), rgba(217, 119, 6, 0.2));
+        border-color: rgba(250, 204, 21, 0.65);
+        color: #FDE047;
+      }
+      .node-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .node-step {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      .node-title {
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.18;
+        color: #FFFFFF;
+        margin-bottom: 4px;
+      }
+      .node-desc {
+        font-family: 'Sarabun', sans-serif;
+        font-size: 23px;
+        font-weight: 600;
+        color: #CBD5E1;
+        line-height: 1.32;
+      }
+      .node-metric {
+        background: rgba(250, 204, 21, 0.14);
+        border: 1.5px solid rgba(250, 204, 21, 0.5);
+        color: #FEF08A;
+        font-size: 24px;
+        font-weight: 800;
+        padding: 8px 16px;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+
+      /* Summary Footer */
+      .summary-bar {
+        position: relative;
+        z-index: 10;
+        background: linear-gradient(90deg, rgba(16, 185, 129, 0.20) 0%, rgba(34, 211, 238, 0.14) 100%);
+        border: 2px solid rgba(16, 185, 129, 0.55);
+        border-radius: 16px;
+        padding: 20px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .summary-label {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        color: #6EE7B7;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .summary-text {
+        font-size: 32px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+      .summary-badge {
+        background: var(--emerald);
+        color: #052E16;
+        font-size: 32px;
+        font-weight: 800;
+        padding: 10px 22px;
+        border-radius: 12px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="tech-grid" id="techGrid"></div>
+
+      <div class="header">
+        <div class="kicker" id="kickerText">AI SYSTEM WORKFLOW</div>
+        <div class="headline" id="headlineText"></div>
+      </div>
+
+      <div class="pipeline-stage" id="pipelineStage">
+        <svg class="conduit-svg" id="conduitSvg"></svg>
+      </div>
+
+      <div class="summary-bar" id="summaryBar">
+        <div>
+          <div class="summary-label" id="summaryLabel">RESULT // OUTPUT</div>
+          <div class="summary-text" id="summaryText"></div>
+        </div>
+        <div class="summary-badge" id="summaryBadge"></div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const dur = Number("__DURATION__") || 5.5;
+      const isLandscape = __WIDTH__ > __HEIGHT__;
+      if (isLandscape) document.body.classList.add("landscape");
+      if (PAYLOAD.transparent) {
+        document.body.classList.add("transparent-mode");
+        document.getElementById("techGrid").style.display = "none";
+      }
+
+      // Built-in crisp Lucide-style SVG Icons (zero external dependencies)
+      const ICONS = {
+        bot: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>',
+        brain: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.54"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.54"/></svg>',
+        database: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+        zap: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        dollar: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+        mail: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        chart: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        users: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        rocket: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>',
+        cpu: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>'
+      };
+
+      document.getElementById("kickerText").textContent = p.kicker || "AI AUTOMATION PIPELINE";
+      const rawTitle = p.title || "ระบบ <cyan>AI Agent</cyan> รันธุรกิจแทนทั้งทีมใน <hl>4 ขั้นตอน</hl>";
+      document.getElementById("headlineText").innerHTML = rawTitle
+        .replace(/<hl>(.*?)<\/hl>/g, '<span class="hl">$1</span>')
+        .replace(/<cyan>(.*?)<\/cyan>/g, '<span class="cyan">$1</span>');
+
+      const steps = (p.steps && p.steps.length >= 2) ? p.steps.slice(0, 4) : [
+        { tag: "STEP 01 // TRIGGER", icon: "mail", title: "รับข้อความลูกค้าอัตโนมัติ", desc: "ดึงแชทจาก LINE OA + TikTok เข้าคิวทันที", metric: "0.2 วิ", tone: "cyan" },
+        { tag: "STEP 02 // AI AGENT", icon: "brain", title: "วิเคราะห์ + ค้นฐานข้อมูลสินค้า", desc: "AI เช็กสต็อก ราคา และประวัติลูกค้าอัตโนมัติ", metric: "แม่น 98%", tone: "cyan" },
+        { tag: "STEP 03 // ACTION", icon: "zap", title: "ตอบกลับ + ส่งลิงก์ชำระเงิน", desc: "ปิดการขายและออกใบเสร็จโดยไม่ต้องรอแอดมิน", metric: "24 ชม.", tone: "gold" },
+        { tag: "STEP 04 // REPORT", icon: "dollar", title: "สรุปยอดขายส่งเข้ามือถือทุกเช้า", desc: "รายงานกำไร-ต้นทุนรายวันอัตโนมัติ 08:00 น.", metric: "+40% กำไร", tone: "emerald" }
+      ];
+
+      const stage = document.getElementById("pipelineStage");
+      const cardEls = [];
+      steps.forEach((st, idx) => {
+        const card = document.createElement("div");
+        card.className = "node-card";
+        card.id = `node${idx}`;
+        const iconSvg = ICONS[st.icon] || ICONS.cpu;
+        const toneCls = st.tone === "emerald" ? "emerald" : (st.tone === "gold" ? "gold" : "");
+        card.innerHTML = `
+          <div class="node-icon-box ${toneCls}">${iconSvg}</div>
+          <div class="node-body">
+            <div class="node-step"></div>
+            <div class="node-title"></div>
+            <div class="node-desc"></div>
+          </div>
+          ${st.metric ? `<div class="node-metric"></div>` : ""}
+        `;
+        card.querySelector(".node-step").textContent = st.tag || `STEP 0${idx + 1}`;
+        card.querySelector(".node-title").textContent = st.title || "";
+        card.querySelector(".node-desc").textContent = st.desc || "";
+        if (st.metric) card.querySelector(".node-metric").textContent = st.metric;
+        stage.appendChild(card);
+        cardEls.push(card);
+      });
+
+      document.getElementById("summaryLabel").textContent = p.summary_label || "BUSINESS IMPACT";
+      document.getElementById("summaryText").textContent = p.summary_text || "ลดงานแอดมิน 80% ทำงานแทนได้ 24 ชม.";
+      const badgeEl = document.getElementById("summaryBadge");
+      if (p.summary_badge) {
+        badgeEl.textContent = p.summary_badge;
+      } else {
+        badgeEl.textContent = "ประหยัด 60K/ด.";
+      }
+
+      // Draw connecting glowing spine line behind the icon column
+      const conduitSvg = document.getElementById("conduitSvg");
+      const rect = stage.getBoundingClientRect();
+      const sw = Math.max(100, rect.width);
+      const sh = Math.max(100, rect.height);
+      conduitSvg.setAttribute("viewBox", `0 0 ${sw} ${sh}`);
+      const d = isLandscape
+        ? `M 60 ${sh / 2} L ${sw - 60} ${sh / 2}`
+        : `M 67 60 L 67 ${sh - 60}`;
+      conduitSvg.innerHTML = `
+        <path class="conduit-track" d="${d}"/>
+        <path class="conduit-flow" id="flowLine" d="${d}"/>
+      `;
+
+      const flowLine = document.getElementById("flowLine");
+      const len = flowLine.getTotalLength ? flowLine.getTotalLength() : 900;
+      gsap.set(flowLine, { strokeDasharray: len, strokeDashoffset: len });
+
+      // Deterministic GSAP timeline (Card 0 visible at Frame 0!)
+      const tl = gsap.timeline();
+      const stepGap = Math.max(0.55, (dur - 1.5) / steps.length);
+
+      tl.to(flowLine, { strokeDashoffset: 0, duration: Math.max(1.8, dur - 1.4), ease: "power1.inOut" }, 0.15);
+
+      cardEls.forEach((el, idx) => {
+        const at = idx === 0 ? 0 : idx * stepGap;
+        if (idx > 0) {
+          tl.fromTo(el, { y: 28, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "power3.out" }, at);
+        }
+        tl.to(el, { borderColor: "#22D3EE", boxShadow: "0 0 32px rgba(34,211,238,0.32), 0 18px 42px rgba(0,0,0,0.55)", duration: 0.3 }, at + 0.1);
+      });
+
+      tl.fromTo(
+        "#summaryBar",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        Math.min(dur - 1.1, steps.length * stepGap + 0.15)
+      );
+    </script>
+  </body>
+</html>

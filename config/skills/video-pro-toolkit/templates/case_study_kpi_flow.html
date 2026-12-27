@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Sarabun:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0A0E17;
+        --card: rgba(18, 24, 38, 0.92);
+        --red: #EF4444;
+        --green: #10B981;
+        --gold: #FACC15;
+        --ink: #F8FAFC;
+        --muted: #94A3B8;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      body.transparent-mode,
+      body.transparent-mode #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 254px 52px 245px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+        background:
+          radial-gradient(circle at 82% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 44%),
+          radial-gradient(circle at 18% 75%, rgba(250, 204, 21, 0.10) 0%, transparent 46%),
+          linear-gradient(180deg, #0D1322 0%, #070A12 100%);
+      }
+      body.landscape #root {
+        padding: 48px 76px;
+        gap: 20px;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 46px 46px;
+        pointer-events: none;
+      }
+
+      /* Header */
+      .header {
+        position: relative;
+        z-index: 10;
+        padding-right: 76px;
+      }
+      .kicker {
+        display: inline-block;
+        background: var(--gold);
+        color: #111827;
+        font-family: var(--font-mono);
+        font-size: 21px;
+        font-weight: 700;
+        padding: 5px 16px;
+        border-radius: 6px;
+        letter-spacing: 0.06em;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .headline {
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #FFFFFF;
+      }
+      .headline .hl { color: var(--gold); }
+      .headline .green { color: #34D399; }
+
+      /* Before -> After Transformation Block */
+      .ba-wrap {
+        position: relative;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .ba-card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 26px 24px;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      }
+      .ba-card.before {
+        border-color: rgba(239, 68, 68, 0.45);
+        background: linear-gradient(180deg, rgba(127, 29, 29, 0.25) 0%, rgba(18, 24, 38, 0.94) 100%);
+      }
+      .ba-card.after {
+        border-color: rgba(16, 185, 129, 0.65);
+        background: linear-gradient(180deg, rgba(6, 95, 70, 0.30) 0%, rgba(18, 24, 38, 0.94) 100%);
+        box-shadow: 0 0 34px rgba(16, 185, 129, 0.22);
+      }
+      .ba-pill {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 19px;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+        width: fit-content;
+      }
+      .ba-card.before .ba-pill { background: rgba(239,68,68,0.22); color: #FCA5A5; border: 1.5px solid #EF4444; }
+      .ba-card.after .ba-pill { background: rgba(16,185,129,0.22); color: #6EE7B7; border: 1.5px solid #10B981; }
+      .ba-big {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+      .ba-card.before .ba-big { color: #FCA5A5; }
+      .ba-card.after .ba-big { color: #34D399; }
+      .ba-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ba-list li {
+        font-family: 'Sarabun', sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: #E2E8F0;
+        line-height: 1.32;
+      }
+      .arrow-mid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .arrow-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #111827;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 28px rgba(250, 204, 21, 0.45);
+      }
+
+      /* 3 KPI Impact Tiles */
+      .kpi-grid {
+        position: relative;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .kpi-tile {
+        background: var(--card);
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        padding: 24px 18px;
+        text-align: center;
+        box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+      }
+      .kpi-label {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .kpi-val {
+        font-size: 48px;
+        font-weight: 800;
+        color: var(--gold);
+        line-height: 1.05;
+        margin-bottom: 6px;
+      }
+      .kpi-val.green { color: #34D399; }
+      .kpi-sub {
+        font-family: 'Sarabun', sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        color: #CBD5E1;
+      }
+
+      /* Save / Cheat-Sheet Footer */
+      .save-bar {
+        position: relative;
+        z-index: 10;
+        background: rgba(250, 204, 21, 0.12);
+        border: 2px solid rgba(250, 204, 21, 0.55);
+        border-radius: 16px;
+        padding: 18px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .save-text {
+        font-size: 30px;
+        font-weight: 800;
+        color: #FEF08A;
+      }
+      .save-chip {
+        background: var(--gold);
+        color: #111827;
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        padding: 8px 18px;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="grid-bg" id="gridBg"></div>
+
+      <div class="header">
+        <div class="kicker" id="kickerText">CASE STUDY // UNIT ECONOMICS</div>
+        <div class="headline" id="headlineText"></div>
+      </div>
+
+      <div class="ba-wrap">
+        <div class="ba-card before" id="beforeCard">
+          <div>
+            <div class="ba-pill" id="beforePill">BEFORE // แบบเดิม</div>
+            <div class="ba-big" id="beforeBig"></div>
+          </div>
+          <ul class="ba-list" id="beforeList"></ul>
+        </div>
+
+        <div class="arrow-mid" id="arrowMid">
+          <div class="arrow-circle">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="ba-card after" id="afterCard">
+          <div>
+            <div class="ba-pill" id="afterPill">AFTER // ใช้ AI</div>
+            <div class="ba-big" id="afterBig"></div>
+          </div>
+          <ul class="ba-list" id="afterList"></ul>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="save-bar" id="saveBar">
+        <div class="save-text" id="saveText"></div>
+        <div class="save-chip" id="saveChip">PAUSE &amp; SAVE</div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const dur = Number("__DURATION__") || 5.5;
+      if (__WIDTH__ > __HEIGHT__) document.body.classList.add("landscape");
+      if (PAYLOAD.transparent) {
+        document.body.classList.add("transparent-mode");
+        document.getElementById("gridBg").style.display = "none";
+      }
+
+      document.getElementById("kickerText").textContent = p.kicker || "CASE STUDY // ธุรกิจจริง";
+      const rawTitle = p.title || "คลินิก SME เปลี่ยนระบบ <hl>Before → After</hl> ด้วย <green>AI</green>";
+      document.getElementById("headlineText").innerHTML = rawTitle
+        .replace(/<hl>(.*?)<\/hl>/g, '<span class="hl">$1</span>')
+        .replace(/<green>(.*?)<\/green>/g, '<span class="green">$1</span>');
+
+      const before = p.before || {
+        pill: "BEFORE // เดิม",
+        big: "85,000 ฿/ด.",
+        items: ["• จ้างแอดมิน 4 คนสลับกะ", "• ตอบแชทช้า 15–30 นาที", "• ปิดการขายหลุดกลางคืน"]
+      };
+      const after = p.after || {
+        pill: "AFTER // ใช้ AI",
+        big: "18,000 ฿/ด.",
+        items: ["• ใช้ AI + แอดมินดูแล 1 คน", "• ตอบแชททันทีใน 3 วินาที", "• จองคิวอัตโนมัติ 24 ชม."]
+      };
+
+      document.getElementById("beforePill").textContent = before.pill || "BEFORE";
+      document.getElementById("beforeBig").textContent = before.big || "";
+      const bList = document.getElementById("beforeList");
+      (before.items || []).forEach((it) => {
+        const li = document.createElement("li");
+        li.textContent = it;
+        bList.appendChild(li);
+      });
+
+      document.getElementById("afterPill").textContent = after.pill || "AFTER";
+      document.getElementById("afterBig").textContent = after.big || "";
+      const aList = document.getElementById("afterList");
+      (after.items || []).forEach((it) => {
+        const li = document.createElement("li");
+        li.textContent = it;
+        aList.appendChild(li);
+      });
+
+      const kpis = p.kpis || [
+        { label: "ลดต้นทุน", val: "-79%", sub: "ประหยัด 67K/ด.", green: true },
+        { label: "ความเร็วตอบ", val: "3 วิ", sub: "จากเดิม 20 นาที", green: false },
+        { label: "ยอดจองเพิ่ม", val: "+38%", sub: "ไม่พลาดแชทกลางคืน", green: true }
+      ];
+      const kpiGrid = document.getElementById("kpiGrid");
+      const kpiEls = [];
+      kpis.slice(0, 3).forEach((k, idx) => {
+        const tile = document.createElement("div");
+        tile.className = "kpi-tile";
+        tile.id = `kpi${idx}`;
+        tile.innerHTML = `
+          <div class="kpi-label">${k.label || ""}</div>
+          <div class="kpi-val ${k.green ? "green" : ""}">${k.val || ""}</div>
+          <div class="kpi-sub">${k.sub || ""}</div>
+        `;
+        kpiGrid.appendChild(tile);
+        kpiEls.push(tile);
+      });
+
+      document.getElementById("saveText").textContent = p.save_text || "กด Save เก็บตัวเลขนี้ไว้เทียบกับธุรกิจคุณ!";
+      document.getElementById("saveChip").textContent = p.save_chip || "SAVE FORMULA";
+
+      // Deterministic GSAP Timeline (Before card visible at Frame 0!)
+      const tl = gsap.timeline();
+      tl.fromTo("#arrowMid", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 0.45)
+        .fromTo("#afterCard", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 0.65)
+        .fromTo(kpiEls, { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.22, ease: "back.out(1.4)" }, 1.35)
+        .fromTo("#saveBar", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, Math.min(dur - 1.0, 2.35));
+    </script>
+  </body>
+</html>

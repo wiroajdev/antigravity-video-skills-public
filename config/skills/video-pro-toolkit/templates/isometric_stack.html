@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Sarabun:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #070B14;
+        --ink: #F8FAFC;
+        --muted: #94A3B8;
+        --gold: #FACC15;
+        --cyan: #22D3EE;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      body.transparent-mode,
+      body.transparent-mode #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 254px 52px 240px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.20) 0%, transparent 52%),
+          linear-gradient(180deg, #0A1020 0%, #050810 100%);
+      }
+      body.landscape #root {
+        padding: 50px 76px;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(129, 140, 248, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(129, 140, 248, 0.06) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+      }
+
+      /* Header */
+      .header {
+        position: relative;
+        z-index: 20;
+        padding-right: 76px;
+      }
+      .kicker {
+        display: inline-block;
+        background: rgba(129, 140, 248, 0.2);
+        border: 1.5px solid rgba(129, 140, 248, 0.6);
+        color: #C7D2FE;
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        padding: 6px 16px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .headline {
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #FFFFFF;
+      }
+      .headline .hl { color: var(--gold); }
+
+      /* Main Split: 3D Iso Visual + Flat Readable Callout Stack */
+      .content-area {
+        position: relative;
+        z-index: 15;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+      body.landscape .content-area {
+        flex-direction: row;
+        align-items: center;
+        gap: 48px;
+      }
+
+      /* 3D Isometric Stage */
+      .iso-stage {
+        position: relative;
+        height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1200px;
+      }
+      body.landscape .iso-stage {
+        flex: 1;
+        height: 620px;
+      }
+      .iso-stack {
+        position: relative;
+        width: 340px;
+        height: 340px;
+        transform-style: preserve-3d;
+        transform: rotateX(56deg) rotateZ(-36deg);
+      }
+      .iso-plate {
+        position: absolute;
+        inset: 0;
+        border-radius: 28px;
+        border: 4px solid rgba(255, 255, 255, 0.45);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          -18px 22px 40px rgba(0, 0, 0, 0.58),
+          inset 0 0 28px rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(6px);
+      }
+      .plate-num {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.9);
+        letter-spacing: 0.1em;
+      }
+      .plate-short {
+        font-size: 38px;
+        font-weight: 800;
+        color: #FFFFFF;
+        text-shadow: 0 4px 12px rgba(0,0,0,0.45);
+        margin-top: 4px;
+      }
+
+      /* Flat Crisp Thai Layer Legend Cards */
+      .legend-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      body.landscape .legend-stack {
+        flex: 1.15;
+      }
+      .legend-item {
+        background: rgba(15, 23, 42, 0.90);
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        border-left: 8px solid var(--cyan);
+        border-radius: 14px;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+      .legend-left {
+        flex: 1;
+      }
+      .legend-tag {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+      }
+      .legend-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.2;
+      }
+      .legend-desc {
+        font-family: 'Sarabun', sans-serif;
+        font-size: 22px;
+        color: #CBD5E1;
+      }
+      .legend-badge {
+        font-size: 26px;
+        font-weight: 800;
+        padding: 8px 16px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #FFFFFF;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="grid-bg" id="gridBg"></div>
+
+      <div class="header">
+        <div class="kicker" id="kickerText">3D ARCHITECTURE STACK</div>
+        <div class="headline" id="headlineText"></div>
+      </div>
+
+      <div class="content-area">
+        <div class="iso-stage">
+          <div class="iso-stack" id="isoStack"></div>
+        </div>
+        <div class="legend-stack" id="legendStack"></div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const dur = Number("__DURATION__") || 5.5;
+      if (__WIDTH__ > __HEIGHT__) document.body.classList.add("landscape");
+      if (PAYLOAD.transparent) {
+        document.body.classList.add("transparent-mode");
+        document.getElementById("gridBg").style.display = "none";
+      }
+
+      document.getElementById("kickerText").textContent = p.kicker || "โครงสร้างธุรกิจ AI 4 ชั้น";
+      const rawTitle = p.title || "เบื้องหลัง <hl>AI Roll-Up</hl> ดันกำไร 15% → 40%";
+      document.getElementById("headlineText").innerHTML =
+        rawTitle.replace(/<hl>(.*?)<\/hl>/g, '<span class="hl">$1</span>');
+
+      // Ordered Bottom -> Top (index 0 = foundation, last = top profit layer)
+      const layers = (p.layers && p.layers.length >= 2) ? p.layers.slice(0, 4) : [
+        { short: "DATA", tag: "LAYER 01 // FOUNDATION", title: "ฐานข้อมูลลูกค้า & บิลเก่า", desc: "รวมข้อมูลธุรกิจเดิมเข้าศูนย์กลางเดียว", badge: "Step 1", color: "#38BDF8", bg: "linear-gradient(135deg, rgba(14,165,233,0.78), rgba(3,105,161,0.88))" },
+        { short: "AI AGENT", tag: "LAYER 02 // ENGINE", title: "AI ทำงานแทนงานซ้ำซ้อน", desc: "ตอบแชท ทำบัญชี ออกใบเสนอราคาอัตโนมัติ", badge: "-70% เวลา", color: "#818CF8", bg: "linear-gradient(135deg, rgba(99,102,241,0.82), rgba(67,56,202,0.90))" },
+        { short: "MARGIN", tag: "LAYER 03 // PROFIT", title: "กำไรสุทธิพุ่ง 2.5 เท่า", desc: "ขยายยอดขายได้โดยไม่ต้องเพิ่มคนเท่าตัว", badge: "+40% Net", color: "#10B981", bg: "linear-gradient(135deg, rgba(16,185,129,0.84), rgba(4,120,87,0.92))" }
+      ];
+
+      const defaultColors = [
+        { color: "#38BDF8", bg: "linear-gradient(135deg, rgba(14,165,233,0.78), rgba(3,105,161,0.88))" },
+        { color: "#818CF8", bg: "linear-gradient(135deg, rgba(99,102,241,0.82), rgba(67,56,202,0.90))" },
+        { color: "#F59E0B", bg: "linear-gradient(135deg, rgba(245,158,11,0.84), rgba(180,83,9,0.92))" },
+        { color: "#10B981", bg: "linear-gradient(135deg, rgba(16,185,129,0.84), rgba(4,120,87,0.92))" }
+      ];
+
+      const isoStack = document.getElementById("isoStack");
+      const legendStack = document.getElementById("legendStack");
+      const plateEls = [];
+      const legendEls = [];
+
+      const zStep = layers.length === 4 ? 72 : 90;
+      const zBase = -((layers.length - 1) * zStep) / 2;
+
+      layers.forEach((ly, idx) => {
+        const pal = defaultColors[idx % defaultColors.length];
+        const col = ly.color || pal.color;
+        const bg = ly.bg || pal.bg;
+        const targetZ = zBase + idx * zStep;
+
+        const plate = document.createElement("div");
+        plate.className = "iso-plate";
+        plate.id = `plate${idx}`;
+        plate.style.background = bg;
+        plate.style.borderColor = col;
+        plate.style.transform = `translateZ(${targetZ}px)`;
+        plate.innerHTML = `
+          <div class="plate-num">L0${idx + 1}</div>
+          <div class="plate-short">${ly.short || `LAYER ${idx + 1}`}</div>
+        `;
+        isoStack.appendChild(plate);
+        plateEls.push({ el: plate, z: targetZ });
+
+        // Legend displayed top-down (highest layer first) or matching order
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.id = `legend${idx}`;
+        item.style.borderLeftColor = col;
+        item.innerHTML = `
+          <div class="legend-left">
+            <div class="legend-tag" style="color:${col}"></div>
+            <div class="legend-title"></div>
+            <div class="legend-desc"></div>
+          </div>
+          ${ly.badge ? `<div class="legend-badge" style="border:1.5px solid ${col}; color:${col}"></div>` : ""}
+        `;
+        item.querySelector(".legend-tag").textContent = ly.tag || `LAYER 0${idx + 1}`;
+        item.querySelector(".legend-title").textContent = ly.title || "";
+        item.querySelector(".legend-desc").textContent = ly.desc || "";
+        if (ly.badge) item.querySelector(".legend-badge").textContent = ly.badge;
+        legendStack.appendChild(item);
+        legendEls.push(item);
+      });
+
+      // Deterministic GSAP animation: Foundation layer visible at Frame 0, upper layers levitate in!
+      const tl = gsap.timeline();
+      const gap = Math.max(0.65, (dur - 1.4) / layers.length);
+
+      // Gentle 3D floating breath on whole stack
+      tl.fromTo(
+        "#isoStack",
+        { rotateZ: -40, y: 12 },
+        { rotateZ: -32, y: -12, duration: dur, ease: "sine.inOut" },
+        0
+      );
+
+      plateEls.forEach((pObj, idx) => {
+        const at = idx === 0 ? 0 : idx * gap;
+        if (idx > 0) {
+          tl.fromTo(
+            pObj.el,
+            { opacity: 0, z: pObj.z + 110 },
+            { opacity: 1, z: pObj.z, duration: 0.55, ease: "back.out(1.4)" },
+            at
+          );
+          tl.fromTo(
+            legendEls[idx],
+            { x: -30, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+            at + 0.1
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

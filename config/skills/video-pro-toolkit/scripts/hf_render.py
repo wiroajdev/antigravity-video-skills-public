@@ -156,7 +156,7 @@ def main() -> int:
     parser.add_argument(
         "--template",
         required=True,
-        help="Template name (title_card, lower_third, callout_card, karaoke_subs, broll_overlay_beat, news_highlighter, evidence_collage, finance_chart_anim, world_geo_map, etc.) or path to .html",
+        help="Template name (title_card, lower_third, callout_card, karaoke_subs, broll_overlay_beat, news_highlighter, evidence_collage, finance_chart_anim, world_geo_map, workflow_pipeline, isometric_stack, case_study_kpi_flow, etc.) or path to .html",
     )
     parser.add_argument(
         "--theme",

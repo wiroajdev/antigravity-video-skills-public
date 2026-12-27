@@ -130,6 +130,12 @@ All 4 templates enforce TikTok `9:16` safe zones (`y >= 248px` top clearance, `x
 - **`finance_chart_anim`** — Animated financial & unit-economics data journalism card supporting `chart_type: "bar_compare"` (growing bars + `delta_badge` shock stamp) and `chart_type: "line_trend"` (animated SVG curve + shaded area + milestone nodes).
 - **`world_geo_map`** — Stylized offline world/regional documentary map (`map_style: "dark_intel" | "vox_parchment"`) with animated camera pan/zoom (`zoom_start`, `zoom_end`), pulsing radar pins (`pins: [{city|lat/lon, label, stat, sub}]`), curved route arcs, and floating city stat cards.
 
+### Business Case Study & 3D System Diagram Pack (High-LTV — Built-in Templates)
+All 3 templates include crisp built-in SVG vector icons (zero raw emoji boxes), `9:16` TikTok safe zones + `16:9` landscape layout, `--transparent` support, and Frame-0 instant legibility:
+- **`workflow_pipeline`** — Glassmorphic AI Automation / System Pipeline (2–4 nodes with glowing SVG data conduit, Lucide vector icons `bot|brain|database|zap|dollar|mail|chart|users|rocket|cpu`, per-step metric pills, and bottom ROI summary bar).
+- **`isometric_stack`** — True CSS 3D Isometric floating architecture/business layers (2–4 translucent glowing plates levitating sequentially) paired with flat, mobile-sharp Thai legend spec cards.
+- **`case_study_kpi_flow`** — Executive Before → After AI transformation card + 3 animated KPI impact tiles (`-79%`, `3 วิ`, `+38%`) + "Pause & Save" cheat-sheet footer bar.
+
 ## Compositing Transparent Overlays with FFmpeg
 ```powershell
 ffmpeg -y -i base_video.mp4 -c:v libvpx-vp9 -i overlay.webm `
