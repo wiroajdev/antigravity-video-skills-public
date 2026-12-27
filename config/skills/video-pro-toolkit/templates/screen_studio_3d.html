@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Sarabun:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #080C18;
+        --cyan: #22D3EE;
+        --indigo: #818CF8;
+        --gold: #FACC15;
+        --green: #10B981;
+        --ink: #F8FAFC;
+        --muted: #94A3B8;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      body.transparent-mode,
+      body.transparent-mode #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 254px 34px 245px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(circle at 22% 28%, rgba(99, 102, 241, 0.28) 0%, transparent 48%),
+          radial-gradient(circle at 82% 72%, rgba(34, 211, 238, 0.22) 0%, transparent 48%),
+          linear-gradient(160deg, #0D1426 0%, #070B14 60%, #0B1020 100%);
+      }
+      body.landscape #root {
+        padding: 46px 76px;
+      }
+      .ambient-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 46px 46px;
+        pointer-events: none;
+      }
+
+      /* Safe-Zone Header */
+      .header {
+        position: relative;
+        z-index: 25;
+        padding: 0 18px;
+        padding-right: 92px;
+      }
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(34, 211, 238, 0.16);
+        border: 1.5px solid rgba(34, 211, 238, 0.55);
+        color: var(--cyan);
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        padding: 6px 16px;
+        border-radius: 999px;
+        letter-spacing: 0.06em;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .live-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #10B981;
+        box-shadow: 0 0 10px #10B981;
+      }
+      .headline {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #FFFFFF;
+      }
+      .headline .hl { color: var(--gold); }
+      .headline .cyan { color: var(--cyan); }
+
+      /* 3D Perspective Stage */
+      .stage-3d {
+        position: relative;
+        z-index: 15;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1500px;
+        margin: 18px 0;
+      }
+
+      /* Browser 3D Shell */
+      .device-shell {
+        position: relative;
+        width: 96%;
+        max-width: 1000px;
+        aspect-ratio: 16 / 10;
+        background: #0F172A;
+        border-radius: 22px;
+        border: 2px solid rgba(148, 163, 184, 0.35);
+        box-shadow:
+          0 45px 95px rgba(0, 0, 0, 0.72),
+          0 0 48px rgba(99, 102, 241, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        overflow: hidden;
+        transform-style: preserve-3d;
+        will-change: transform;
+        display: flex;
+        flex-direction: column;
+      }
+      .device-shell.phone {
+        width: 470px;
+        max-width: 470px;
+        aspect-ratio: 9 / 18.2;
+        border-radius: 54px;
+        border: 10px solid #1E293B;
+        box-shadow:
+          0 45px 95px rgba(0, 0, 0, 0.78),
+          0 0 55px rgba(34, 211, 238, 0.25),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+      }
+      .browser-bar {
+        height: 48px;
+        min-height: 48px;
+        background: linear-gradient(180deg, #1E293B 0%, #141C2E 100%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        padding: 0 18px;
+        gap: 14px;
+        z-index: 10;
+      }
+      .device-shell.phone .browser-bar { display: none; }
+      .traffic-dots {
+        display: flex;
+        gap: 8px;
+      }
+      .dot { width: 13px; height: 13px; border-radius: 50%; }
+      .dot.r { background: #EF4444; }
+      .dot.y { background: #F59E0B; }
+      .dot.g { background: #10B981; }
+      .url-bar {
+        flex: 1;
+        height: 28px;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        color: #94A3B8;
+      }
+      .phone-island {
+        display: none;
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 126px;
+        height: 30px;
+        background: #020617;
+        border-radius: 999px;
+        z-index: 20;
+      }
+      .device-shell.phone .phone-island { display: block; }
+
+      /* Inner Viewport (Zoom Target!) */
+      .screen-viewport {
+        position: relative;
+        flex: 1;
+        overflow: hidden;
+        background: #0B1120;
+      }
+      .screen-canvas {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-origin: 0 0;
+        will-change: transform;
+      }
+      .screen-media {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Built-in Fallback AI Dashboard UI (when no external media_src is provided) */
+      .mock-ui {
+        width: 100%;
+        height: 100%;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: linear-gradient(180deg, #0F172A 0%, #090E1A 100%);
+      }
+      .device-shell.phone .mock-ui {
+        padding: 58px 20px 24px;
+      }
+      .mock-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .mock-brand {
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        color: #22D3EE;
+      }
+      .mock-btn {
+        background: linear-gradient(90deg, #6366F1, #22D3EE);
+        color: #090E1A;
+        font-weight: 800;
+        font-size: 18px;
+        padding: 7px 16px;
+        border-radius: 8px;
+      }
+      .mock-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .device-shell.phone .mock-grid {
+        grid-template-columns: 1fr;
+      }
+      .mock-stat {
+        background: rgba(30, 41, 59, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .mock-stat-lbl {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: #94A3B8;
+        margin-bottom: 4px;
+      }
+      .mock-stat-val {
+        font-size: 28px;
+        font-weight: 800;
+        color: #F8FAFC;
+      }
+      .mock-stat-val.green { color: #34D399; }
+      .mock-stat-val.gold { color: #FACC15; }
+      .mock-log {
+        flex: 1;
+        background: rgba(2, 6, 23, 0.75);
+        border: 1px solid rgba(34, 211, 238, 0.28);
+        border-radius: 12px;
+        padding: 16px;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        line-height: 1.65;
+        color: #CBD5E1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .log-ok { color: #34D399; }
+      .log-hi { color: #FACC15; }
+
+      /* Stylized Cursor & Click Ripple inside Screen Canvas */
+      .cursor-wrap {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 40;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .cursor-ripple {
+        position: absolute;
+        left: -26px;
+        top: -26px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 4px solid #FACC15;
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.85);
+        opacity: 0;
+        transform: scale(0.2);
+      }
+      .cursor-svg {
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+      }
+
+      /* Floating Callout Caption Bar below Device (Safe Zone) */
+      .callout-bar {
+        position: relative;
+        z-index: 25;
+        margin: 0 18px;
+        background: rgba(15, 23, 42, 0.94);
+        border: 1.5px solid rgba(250, 204, 21, 0.55);
+        border-left: 8px solid var(--gold);
+        border-radius: 16px;
+        padding: 20px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      }
+      .callout-step {
+        font-family: var(--font-mono);
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--cyan);
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      .callout-text {
+        font-size: 33px;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.2;
+      }
+      .callout-badge {
+        background: var(--gold);
+        color: #111827;
+        font-size: 24px;
+        font-weight: 800;
+        padding: 8px 18px;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="ambient-grid" id="ambientGrid"></div>
+
+      <div class="header">
+        <div class="kicker"><span class="live-dot"></span><span id="kickerText">LIVE AI DEMO</span></div>
+        <div class="headline" id="headlineText"></div>
+      </div>
+
+      <div class="stage-3d">
+        <div class="device-shell" id="deviceShell">
+          <div class="phone-island"></div>
+          <div class="browser-bar">
+            <div class="traffic-dots">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            </div>
+            <div class="url-bar" id="urlBar">https://agentusecases.ai/dashboard</div>
+          </div>
+
+          <div class="screen-viewport" id="screenViewport">
+            <div class="screen-canvas" id="screenCanvas">
+              <div id="mediaMount" style="width:100%;height:100%;"></div>
+              <div class="cursor-wrap" id="cursorWrap">
+                <div class="cursor-ripple" id="cursorRipple"></div>
+                <svg class="cursor-svg" width="34" height="34" viewBox="0 0 28 28" fill="none">
+                  <path d="M4 2L22 14L14 16L10 24L4 2Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-bar" id="calloutBar">
+        <div>
+          <div class="callout-step" id="calloutStep">DEMO HIGHLIGHT</div>
+          <div class="callout-text" id="calloutText"></div>
+        </div>
+        <div class="callout-badge" id="calloutBadge">1-CLICK AI</div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const dur = Number("__DURATION__") || 5.0;
+      if (__WIDTH__ > __HEIGHT__) document.body.classList.add("landscape");
+      if (PAYLOAD.transparent) {
+        document.body.classList.add("transparent-mode");
+        document.getElementById("ambientGrid").style.display = "none";
+      }
+
+      const device = p.device === "phone" ? "phone" : "browser";
+      const shell = document.getElementById("deviceShell");
+      if (device === "phone") shell.classList.add("phone");
+
+      document.getElementById("kickerText").textContent = p.kicker || "SCREEN STUDIO // LIVE DEMO";
+      document.getElementById("urlBar").textContent = p.url || "https://ai-agent-workspace.app/live";
+      const rawTitle = p.title || "ตั้งค่า <cyan>AI Agent</cyan> รันงานอัตโนมัติใน <hl>3 คลิก</hl>";
+      document.getElementById("headlineText").innerHTML = rawTitle
+        .replace(/<hl>(.*?)<\/hl>/g, '<span class="hl">$1</span>')
+        .replace(/<cyan>(.*?)<\/cyan>/g, '<span class="cyan">$1</span>');
+
+      document.getElementById("calloutStep").textContent = p.callout_step || "FEATURE SPOTLIGHT";
+      document.getElementById("calloutText").textContent = p.callout_text || "กดรันครั้งเดียว ระบบวิเคราะห์และส่งงานให้เองทุกเช้า";
+      document.getElementById("calloutBadge").textContent = p.callout_badge || "20 นาทีเสร็จ";
+
+      // Mount real screenshot/video OR built-in crisp AI dashboard UI
+      const mount = document.getElementById("mediaMount");
+      if (p.media_src) {
+        if (/\.(mp4|webm|mov)(\?|$)/i.test(p.media_src)) {
+          mount.innerHTML = `<video class="screen-media" src="${p.media_src}" muted playsinline></video>`;
+        } else {
+          mount.innerHTML = `<img class="screen-media" src="${p.media_src}" />`;
+        }
+      } else {
+        mount.innerHTML = `
+          <div class="mock-ui">
+            <div class="mock-top">
+              <div class="mock-brand">AI AGENT STUDIO v2.6</div>
+              <div class="mock-btn">▶ RUN AUTOPILOT</div>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-stat">
+                <div class="mock-stat-lbl">TASKS TODAY</div>
+                <div class="mock-stat-val">148</div>
+              </div>
+              <div class="mock-stat">
+                <div class="mock-stat-lbl">TIME SAVED</div>
+                <div class="mock-stat-val gold">6.4 hrs</div>
+              </div>
+              <div class="mock-stat">
+                <div class="mock-stat-lbl">AUTO REVENUE</div>
+                <div class="mock-stat-val green">+42,800 ฿</div>
+              </div>
+            </div>
+            <div class="mock-log">
+              <div><span class="log-ok">[07:00]</span> Scan inbox &amp; LINE OA leads -> 34 new inquiries</div>
+              <div><span class="log-ok">[07:01]</span> Match pricing + stock DB -> accuracy 98.7%</div>
+              <div><span class="log-hi">[07:02]</span> Sent 12 quotes + payment links automatically</div>
+              <div><span class="log-ok">[07:05]</span> Morning P&amp;L report delivered to owner!</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Compute viewport dimensions for exact keyframe zoom
+      const vp = document.getElementById("screenViewport");
+      const vpW = vp.clientWidth || 920;
+      const vpH = vp.clientHeight || 540;
+
+      const focusPoints = (p.focus_points && p.focus_points.length > 0)
+        ? p.focus_points
+        : [
+            { x: 0.84, y: 0.14, scale: 1.75, at: 0.75, hold: 1.0, click: true },
+            { x: 0.78, y: 0.42, scale: 1.85, at: 2.35, hold: 1.1, click: true }
+          ];
+
+      const tl = gsap.timeline();
+
+      // 3D Hero Tilt -> Straighten during zoom -> Gentle 3D return
+      tl.fromTo(
+        "#deviceShell",
+        { rotateY: -8, rotateX: 5, scale: 0.96 },
+        { rotateY: 0, rotateX: 0, scale: 1.0, duration: 0.75, ease: "power2.out" },
+        0
+      );
+
+      // Start cursor near center
+      gsap.set("#cursorWrap", { x: vpW * 0.48, y: vpH * 0.56 });
+
+      focusPoints.forEach((fp) => {
+        const tx = Math.max(0.08, Math.min(0.92, Number(fp.x) || 0.5)) * vpW;
+        const ty = Math.max(0.08, Math.min(0.92, Number(fp.y) || 0.5)) * vpH;
+        const sc = Math.max(1.15, Math.min(2.6, Number(fp.scale) || 1.75));
+        const at = typeof fp.at === "number" ? fp.at : 0.8;
+
+        // Compute clamped pan so zoomed canvas stays cleanly inside viewport
+        let panX = vpW / 2 - tx * sc;
+        let panY = vpH / 2 - ty * sc;
+        panX = Math.min(0, Math.max(vpW * (1 - sc), panX));
+        panY = Math.min(0, Math.max(vpH * (1 - sc), panY));
+
+        // Move cursor smoothly to target & zoom viewport in
+        tl.to("#cursorWrap", { x: tx, y: ty, duration: 0.55, ease: "power2.inOut" }, at);
+        tl.to("#screenCanvas", { x: panX, y: panY, scale: sc, duration: 0.65, ease: "power3.inOut" }, at + 0.08);
+
+        if (fp.click !== false) {
+          tl.fromTo(
+            "#cursorRipple",
+            { scale: 0.25, opacity: 1 },
+            { scale: 1.5, opacity: 0, duration: 0.55, ease: "power2.out" },
+            at + 0.62
+          );
+        }
+      });
+
+      // Pull back to full 3D overview near the end
+      const pullBackAt = Math.max(dur - 0.95, 3.2);
+      if (pullBackAt < dur - 0.35) {
+        tl.to("#screenCanvas", { x: 0, y: 0, scale: 1, duration: 0.65, ease: "power2.inOut" }, pullBackAt);
+        tl.to("#deviceShell", { rotateY: 5, rotateX: 3, duration: 0.7, ease: "power2.inOut" }, pullBackAt);
+      }
+    </script>
+  </body>
+</html>

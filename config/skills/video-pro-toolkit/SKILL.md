@@ -136,6 +136,9 @@ All 3 templates include crisp built-in SVG vector icons (zero raw emoji boxes), 
 - **`isometric_stack`** — True CSS 3D Isometric floating architecture/business layers (2–4 translucent glowing plates levitating sequentially) paired with flat, mobile-sharp Thai legend spec cards.
 - **`case_study_kpi_flow`** — Executive Before → After AI transformation card + 3 animated KPI impact tiles (`-79%`, `3 วิ`, `+38%`) + "Pause & Save" cheat-sheet footer bar.
 
+### Screen-Studio 3D Tech / AI Demo Engine (Built-in Template)
+- **`screen_studio_3d`** — 3D tilted macOS Browser or iPhone mockup (`device: "browser" | "phone"`) with keyframe smooth zoom (`focus_points: [{x, y, scale, at, click}]`), stylized macOS cursor + glowing click ripple, supports any screenshot/screen-recording via `media_src` (or built-in AI Agent dashboard mockup), plus `--transparent` overlay mode.
+
 ## Compositing Transparent Overlays with FFmpeg
 ```powershell
 ffmpeg -y -i base_video.mp4 -c:v libvpx-vp9 -i overlay.webm `
