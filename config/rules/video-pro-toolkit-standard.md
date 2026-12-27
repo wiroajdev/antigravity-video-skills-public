@@ -129,6 +129,16 @@ To guarantee consistent, pro-grade video quality across all current and future s
       2. **Tight Frame-to-Text Spacing (`24–34px` gap):** Position the lower editorial headline/spec group tightly beneath the bottom edge of the framed video (`~24–34px` below the frame, backed by a clean dark gradient) — NEVER leave a wide `150–200px+` empty gap between the video frame and the lower text block.
 - Alternate `full` ↔ `framed_blur`/`framed_bg` ↔ Mode C cards every `2–4s` for high retention while respecting TikTok safe zones (`y >= 248px` top clearance on real mobile devices).
 
+## 15. Automatic Visual Graphic & B-Roll Selection Matrix (All Video Skills — Mandatory)
+When planning or producing any video, **proactively select and mix the best-fit visual modules from `video-pro-toolkit` to match each script beat** (never wait for the user to name templates; present the chosen visual mix in the plan so the user can approve or adjust):
+- **News / Policy / Report Proof Beat:** `news_highlighter` (2.5D article sheet + animated marker highlight + red pen circle; use `--transparent` over real B-roll or standalone).
+- **Investigation / Multi-Factor Cause-Effect Beat:** `evidence_collage` (paper-cutout cards + pushpins + red yarn connectors).
+- **Cost / Profit / Price Shock / Trend Data Beat:** `finance_chart_anim` (`bar_compare` for cost/price contrast, `line_trend` for growth/decline curves).
+- **Geographic / Cross-Border / Seismic / Climate Beat:** `world_geo_map` (`dark_intel` for AI/Tech/Finance, `vox_parchment` for History/Editorial, `topo_relief` / `topo_dark` for Earthquakes/Borders/Energy/Terrain with real 4K 3D mountains + Natural Earth 50m borders).
+- **Business Case Study / AI Workflow / Architecture Beat:** `workflow_pipeline` (step-by-step AI automation flow), `isometric_stack` (3D layered business/tech model), `case_study_kpi_flow` (Before → After AI + 3 KPI tiles + Save strip).
+- **Web / App / Chat / AI Tool Demo Beat:** `screen_studio_3d` (3D tilted macOS browser or iPhone mockup + smooth keyframe zoom & click ripple).
+- **Real Moving B-Roll & Unified Film Look:** Use `broll_fetcher.py --rank --trim-sec` (Pixabay 4K/HD watermark-free, Primary→Backup key failover) + `film_polish.py` (`vox_editorial`, `tech_cobalt`, `cinema_teal_orange`, `high_contrast_news` + smooth `xfade` transitions) to keep multi-source footage cohesive.
+
 
 
 
