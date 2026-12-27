@@ -202,6 +202,18 @@
         opacity: 0.82;
       }
 
+      /* Handcrafted Mixed-Media Stop-Motion Mode */
+      body.handcrafted .ev-card {
+        border-radius: 2px;
+        clip-path: polygon(
+          0% 1.5%, 6% 0.3%, 14% 1.8%, 24% 0.4%, 35% 1.5%, 48% 0.2%, 60% 1.6%, 72% 0.3%, 85% 1.5%, 94% 0.4%, 100% 1.4%,
+          100% 98.4%, 93% 99.7%, 82% 98.5%, 70% 99.6%, 58% 98.3%, 45% 99.7%, 32% 98.4%, 20% 99.6%, 9% 98.5%, 0% 99.5%
+        );
+      }
+      body.handcrafted .yarn-svg,
+      body.handcrafted .link-pill {
+        filter: url(#boilFilterCollage);
+      }
       /* Connector Pill Label */
       .link-pill {
         position: absolute;
@@ -228,6 +240,14 @@
       data-width="__WIDTH__"
       data-height="__HEIGHT__"
     >
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <filter id="boilFilterCollage">
+            <feTurbulence id="boilTurbCollage" type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="1" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+      </svg>
       <div class="board-grid" id="boardGrid"></div>
       <div class="board-grain" id="boardGrain"></div>
 
@@ -250,6 +270,8 @@
       const W = __WIDTH__;
       const H = __HEIGHT__;
       const isLandscape = W > H;
+      const isHandcrafted = Boolean(p.handcrafted);
+      if (isHandcrafted) document.body.classList.add("handcrafted");
       if (isLandscape) document.body.classList.add("landscape");
       if (PAYLOAD.transparent) {
         document.body.classList.add("transparent-mode");
@@ -383,9 +405,10 @@
       // Deterministic GSAP animation: Frame 0 shows Card 1 + Header instantly
       const tl = gsap.timeline();
       const stepDur = Math.max(1.0, (dur - 0.8) / cards.length);
+      const cardEase = isHandcrafted ? "steps(4)" : "back.out(1.5)";
 
       // Card 0 visible immediately with slight settle
-      tl.fromTo(cardEls[0], { scale: 0.94 }, { scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 0);
+      tl.fromTo(cardEls[0], { scale: 0.94 }, { scale: 1, duration: 0.35, ease: cardEase }, 0);
 
       for (let i = 1; i < cardEls.length; i++) {
         const tAt = Math.min(dur - 1.0, i * stepDur);
@@ -394,30 +417,57 @@
         gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
 
         // Draw yarn -> stamp next evidence card -> pop connector pill
-        tl.to(path, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, tAt - 0.35);
+        tl.to(path, { strokeDashoffset: 0, duration: 0.5, ease: isHandcrafted ? "steps(5)" : "power2.inOut" }, tAt - 0.35);
         tl.fromTo(
           cardEls[i],
           { scale: 1.18, opacity: 0, y: -28 },
-          { scale: 1, opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.5)" },
+          { scale: 1, opacity: 1, y: 0, duration: 0.42, ease: cardEase },
           tAt
         );
         if (pillEls[i - 1]) {
           tl.fromTo(
             pillEls[i - 1],
             { scale: 0, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(2)" },
+            { scale: 1, opacity: 1, duration: 0.32, ease: isHandcrafted ? "steps(3)" : "back.out(2)" },
             tAt + 0.15
           );
         }
       }
 
-      // Subtle documentary camera drift (zoom slightly out at the end to reveal full web)
-      tl.fromTo(
-        "#boardCamera",
-        { scale: 1.04, y: 18 },
-        { scale: 0.98, y: -12, duration: dur, ease: "sine.inOut" },
-        0
-      );
+      if (isHandcrafted) {
+        // True 8fps stop-motion boiling-line + subtle desk-camera micro-jitter
+        const boilTurb = document.getElementById("boilTurbCollage");
+        const proxy = { frame: 0 };
+        const steps8 = Math.max(8, Math.round(dur * 8));
+        tl.to(
+          proxy,
+          {
+            frame: steps8,
+            duration: dur,
+            ease: `steps(${steps8})`,
+            onUpdate: () => {
+              const f = Math.floor(proxy.frame);
+              if (boilTurb) boilTurb.setAttribute("seed", String((f % 6) + 1));
+              gsap.set("#boardCamera", { rotation: ((f % 3) - 1) * 0.35 });
+            }
+          },
+          0
+        );
+        tl.fromTo(
+          "#boardCamera",
+          { scale: 1.04, y: 14 },
+          { scale: 0.98, y: -10, duration: dur, ease: `steps(${steps8})` },
+          0
+        );
+      } else {
+        // Subtle documentary camera drift (zoom slightly out at the end to reveal full web)
+        tl.fromTo(
+          "#boardCamera",
+          { scale: 1.04, y: 18 },
+          { scale: 0.98, y: -12, duration: dur, ease: "sine.inOut" },
+          0
+        );
+      }
     </script>
   </body>
 </html>

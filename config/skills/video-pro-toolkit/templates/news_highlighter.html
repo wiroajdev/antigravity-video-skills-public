@@ -162,6 +162,30 @@
         pointer-events: none;
       }
 
+      /* Handcrafted Mixed-Media Stop-Motion Mode (torn paper + boiling doodle line) */
+      .paper-sheet.handcrafted {
+        border-radius: 2px;
+        clip-path: polygon(
+          0% 1.2%, 3% 0.3%, 7% 1.4%, 12% 0.4%, 18% 1.3%, 24% 0.2%, 31% 1.1%, 38% 0.3%,
+          45% 1.4%, 52% 0.4%, 60% 1.2%, 67% 0.2%, 75% 1.3%, 82% 0.4%, 89% 1.2%, 95% 0.3%, 100% 1.1%,
+          100% 98.8%, 96% 99.7%, 90% 98.6%, 84% 99.6%, 77% 98.7%, 70% 99.8%, 62% 98.6%, 55% 99.5%,
+          47% 98.7%, 39% 99.7%, 32% 98.5%, 25% 99.6%, 17% 98.7%, 10% 99.7%, 4% 98.6%, 0% 99.4%
+        );
+        background-image:
+          radial-gradient(rgba(120, 95, 60, 0.10) 1px, transparent 1px),
+          linear-gradient(180deg, #F7F1E1 0%, #EFE6D0 100%);
+        background-size: 18px 18px, 100% 100%;
+      }
+      .paper-sheet.handcrafted .pen-circle-svg,
+      .paper-sheet.handcrafted .doodle-svg {
+        filter: url(#boilFilter);
+      }
+      .doodle-svg {
+        position: absolute;
+        pointer-events: none;
+        overflow: visible;
+        z-index: 30;
+      }
       /* Masking tape accents */
       .tape {
         position: absolute;
@@ -342,6 +366,14 @@
       data-width="__WIDTH__"
       data-height="__HEIGHT__"
     >
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <filter id="boilFilter">
+            <feTurbulence id="boilTurb" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+      </svg>
       <div class="bg-img" id="bgImg"></div>
       <div class="grid-overlay" id="gridOverlay"></div>
       <div class="grain-overlay" id="grainOverlay"></div>
@@ -396,8 +428,12 @@
         bgEl.style.backgroundImage = `url("${p.bg_image}")`;
         bgEl.style.display = "block";
       }
+      const isHandcrafted = Boolean(p.handcrafted);
       if (p.paper_tone === "dark_slate") {
         document.getElementById("paperSheet").classList.add("dark-slate");
+      }
+      if (isHandcrafted) {
+        document.getElementById("paperSheet").classList.add("handcrafted");
       }
       if (p.highlight_color) {
         document.documentElement.style.setProperty("--hl-color", p.highlight_color);
@@ -483,13 +519,41 @@
       // Deterministic GSAP Timeline (Frame 0 already crisp & legible!)
       const tl = gsap.timeline();
 
-      // 2.5D Documentary Push-In & Gentle Tilt
-      tl.fromTo(
-        "#paperSheet",
-        { rotateX: 5, rotateY: -3, scale: 0.96, y: 12 },
-        { rotateX: 0.5, rotateY: 1.5, scale: 1.05, y: -14, duration: dur, ease: "sine.inOut" },
-        0
-      );
+      // 2.5D Documentary Push-In & Gentle Tilt (or 8fps Stop-Motion stepped camera in handcrafted mode!)
+      if (isHandcrafted) {
+        const boilTurb = document.getElementById("boilTurb");
+        const boilProxy = { frame: 0 };
+        const totalSteps = Math.max(8, Math.round(dur * 8)); // True 8 fps boiling-line feel
+        tl.to(
+          boilProxy,
+          {
+            frame: totalSteps,
+            duration: dur,
+            ease: `steps(${totalSteps})`,
+            onUpdate: () => {
+              const f = Math.floor(boilProxy.frame);
+              if (boilTurb) boilTurb.setAttribute("seed", String((f % 6) + 1));
+              const jRot = ((f % 3) - 1) * 0.55;
+              const jY = ((f % 2) === 0 ? -2 : 2);
+              gsap.set("#paperSheet", { rotation: jRot, y: jY });
+            }
+          },
+          0
+        );
+        tl.fromTo(
+          "#paperSheet",
+          { scale: 0.96 },
+          { scale: 1.04, duration: dur, ease: `steps(${Math.max(10, Math.round(dur * 10))})` },
+          0
+        );
+      } else {
+        tl.fromTo(
+          "#paperSheet",
+          { rotateX: 5, rotateY: -3, scale: 0.96, y: 12 },
+          { rotateX: 0.5, rotateY: 1.5, scale: 1.05, y: -14, duration: dur, ease: "sine.inOut" },
+          0
+        );
+      }
 
       // Animate highlighter marker strokes sequentially (multi-line safe!)
       const hlNodes = document.querySelectorAll(".hl-wrap");
