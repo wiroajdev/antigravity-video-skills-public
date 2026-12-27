@@ -244,5 +244,30 @@ python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\parallax_
 
 ---
 
+## Module 11 — `broll_fetcher.py` (Real 4K/HD Watermark-Free B-Roll Video Fetcher & Auto-Ranker)
+Fetches real moving footage (4K/1080p, watermark-free, Pixabay Commercial License) with shared local caching (`C:\Users\wiroa\.gemini\config\shared\video_assets_cache\broll_videos\`), automatic `CREDITS_BROLL.md`, OpenCV brightness + motion scoring (`--rank`), and best-window forward-only trimming (`--trim-sec`). Reads `PIXABAY_API_KEY` from env or `C:\Users\wiroa\.gemini\config\shared\.env`.
+
+```powershell
+# Fetch top 3 brightest, highest-motion 4K clips and trim best 4.5s forward-only window
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\broll_fetcher.py" `
+  "shanghai skyline night" --count 3 --candidates 6 --rank --trim-sec 4.5 --out-dir ".\broll"
+```
+
+## Module 12 — `film_polish.py` (Cinematic Color Grading LUTs + Smooth Transitions + Grain)
+Unifies multi-source real footage into a cohesive broadcast/documentary look (`vox_editorial`, `tech_cobalt`, `cinema_teal_orange`, `high_contrast_news`, `clean_neutral`) with subtle film grain, vignette, and smooth FFmpeg `xfade` camera transitions (`whip_left`, `whip_right`, `zoom_in`, `smooth_fade`, `flash_white`, `slide_up`, `wipe_left`):
+
+```powershell
+# 1) Grade a single clip
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\film_polish.py" grade `
+  ".\raw.mp4" --look vox_editorial --grain 4 --vignette --output ".\graded.mp4"
+
+# 2) Normalize, grade, and stitch multiple clips with smooth whip transitions (9:16)
+python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\film_polish.py" stitch `
+  ".\c1.mp4" ".\c2.mp4" ".\c3.mp4" --look tech_cobalt --transition whip_left --trans-dur 0.35 `
+  --grain 4 --vignette --aspect 9:16 --output ".\polished_reel.mp4"
+```
+
+---
+
 ## Font Match Before Registering Styles (Mandatory)
 Before style_registry.py register, run scripts/font_match.py to compare the reference image's text with ALL current fonts (catalog JSON + skills' assets/fonts) and record 	ypography.font_match. See rules/video-pro-toolkit-standard.md 6 step 1b.
