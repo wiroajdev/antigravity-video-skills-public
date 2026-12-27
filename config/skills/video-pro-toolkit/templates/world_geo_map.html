@@ -39,6 +39,70 @@
         font-family: var(--font-display);
         color: var(--ink);
       }
+      body.topo-relief {
+        --ocean: #0C233C;
+        --ocean-2: #123354;
+        --ocean-grid: rgba(255, 255, 255, 0.16);
+        --land: transparent;
+        --land-stroke: rgba(255, 255, 255, 0.72);
+        --hl-origin: rgba(239, 68, 68, 0.24);
+        --hl-origin-stroke: #FCA5A5;
+        --hl-dest: rgba(250, 204, 21, 0.22);
+        --hl-dest-stroke: #FDE047;
+        --accent: #FACC15;
+        --arc: #EF4444;
+        --ink: #FFFFFF;
+      }
+      body.topo-dark {
+        --ocean: #060C16;
+        --ocean-2: #0B1526;
+        --ocean-grid: rgba(56, 189, 248, 0.12);
+        --land: transparent;
+        --land-stroke: rgba(203, 213, 225, 0.58);
+        --hl-origin: rgba(239, 68, 68, 0.28);
+        --hl-origin-stroke: #F87171;
+        --hl-dest: rgba(250, 204, 21, 0.24);
+        --hl-dest-stroke: #FACC15;
+        --accent: #FACC15;
+        --arc: #EF4444;
+        --ink: #F8FAFC;
+      }
+      body.topo-dark .terrain-img {
+        filter: brightness(0.50) contrast(1.38) saturate(0.58);
+      }
+      body.topo-relief .terrain-img {
+        filter: brightness(0.95) contrast(1.12) saturate(1.18);
+      }
+      .elev-legend {
+        display: none;
+        position: absolute;
+        top: 392px;
+        left: 52px;
+        z-index: 28;
+        background: rgba(9, 14, 26, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 10px;
+        padding: 9px 14px;
+        backdrop-filter: blur(6px);
+      }
+      body.topo-relief .elev-legend,
+      body.topo-dark .elev-legend {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .elev-bar {
+        width: 110px;
+        height: 11px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #1E5A38 0%, #7C9A48 38%, #C9A66B 72%, #EFE6D8 100%);
+      }
+      .elev-txt {
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        color: #E2E8F0;
+      }
       body.parchment {
         --ocean: #CFC5AE;
         --ocean-2: #DDD4BF;
@@ -64,6 +128,8 @@
         position: absolute;
         inset: 0;
         overflow: hidden;
+        transform-origin: 50% 50%;
+        will-change: transform;
       }
       #mapSvg {
         width: 100%;
@@ -221,6 +287,7 @@
       <div class="map-stage">
         <svg id="mapSvg" viewBox="0 0 __WIDTH__ __HEIGHT__">
           <g id="cameraGroup">
+            <g id="terrainGroup"></g>
             <g id="graticuleGroup"></g>
             <g id="countriesGroup"></g>
             <g id="routesGroup"></g>
@@ -230,6 +297,12 @@
       </div>
 
       <div class="vignette"></div>
+
+      <div class="elev-legend">
+        <span class="elev-txt">0m</span>
+        <span class="elev-bar"></span>
+        <span class="elev-txt">5,000m+</span>
+      </div>
 
       <div class="header-bar">
         <div class="kicker" id="kickerText">GLOBAL AI RADAR</div>
@@ -246,7 +319,11 @@
       const W = __WIDTH__;
       const H = __HEIGHT__;
       if (W > H) document.body.classList.add("landscape");
-      if (p.map_style === "vox_parchment") document.body.classList.add("parchment");
+      const mapStyle = p.map_style || "dark_intel"; // dark_intel | vox_parchment | topo_relief | topo_dark
+      const isTopo = mapStyle === "topo_relief" || mapStyle === "topo_dark";
+      if (mapStyle === "vox_parchment") document.body.classList.add("parchment");
+      else if (mapStyle === "topo_relief") document.body.classList.add("topo-relief");
+      else if (mapStyle === "topo_dark") document.body.classList.add("topo-dark");
 
       document.getElementById("kickerText").textContent = p.kicker || "GLOBAL AI RADAR";
       const rawTitle = p.title || "จาก <hl>เซี่ยงไฮ้</hl> สู่ <hl>กรุงเทพฯ</hl> คลื่น OPC ระลอกใหม่";
@@ -257,6 +334,10 @@
       const CITIES = {
         bangkok: [13.7563, 100.5018, "Thailand"],
         chiang_mai: [18.7883, 98.9853, "Thailand"],
+        yangon: [16.8661, 96.1951, "Myanmar"],
+        mandalay: [21.9588, 96.0891, "Myanmar"],
+        phnom_penh: [11.5564, 104.9282, "Cambodia"],
+        vientiane: [17.9757, 102.6331, "Laos"],
         shanghai: [31.2304, 121.4737, "China"],
         beijing: [39.9042, 116.4074, "China"],
         wuhan: [30.5928, 114.3055, "China"],
@@ -348,15 +429,31 @@
           }
         };
 
-        // Fit real Mercator projection cleanly into the safe middle window of 9:16 or 16:9
+        // Fit projection cleanly into the safe middle window (Equirectangular for 1:1 4K Topo Relief alignment!)
         const fitMarginTop = W > H ? 130 : 410;
         const fitMarginBot = W > H ? 150 : 480;
         const fitMarginX = W > H ? 110 : 75;
-        const projection = d3.geoMercator().fitExtent(
+        const projFn = isTopo ? d3.geoEquirectangular() : d3.geoMercator();
+        const projection = projFn.fitExtent(
           [[fitMarginX, fitMarginTop], [W - fitMarginX, H - fitMarginBot]],
           bboxFeature
         );
         const pathGen = d3.geoPath().projection(projection);
+
+        // 0. 4K Shaded-Relief Topographic Terrain Raster (pixel-perfect Equirectangular alignment!)
+        if (isTopo) {
+          const tlPt = projection([-180, 90]);
+          const brPt = projection([180, -90]);
+          const imgEl = document.createElementNS("http://www.w3.org/2000/svg", "image");
+          imgEl.setAttribute("href", "./assets/world_topo_relief.jpg");
+          imgEl.setAttribute("x", tlPt[0]);
+          imgEl.setAttribute("y", tlPt[1]);
+          imgEl.setAttribute("width", brPt[0] - tlPt[0]);
+          imgEl.setAttribute("height", brPt[1] - tlPt[1]);
+          imgEl.setAttribute("preserveAspectRatio", "none");
+          imgEl.setAttribute("class", "terrain-img");
+          document.getElementById("terrainGroup").appendChild(imgEl);
+        }
 
         // 1. Graticule
         const gratGroup = document.getElementById("graticuleGroup");
@@ -433,8 +530,9 @@
           const bw = Math.max(180, lbl.length * 15.5 + 42);
           const bh = 48;
           // Clamp label box safely inside canvas & TikTok right-icon safe zone
-          const labelX = Math.max(bw / 2 + 24, Math.min(W - bw / 2 - 95, pt.x));
-          const labelY = pt.y - bh - 20;
+          const labelX = Math.max(bw / 2 + 28, Math.min(W - bw / 2 - 110, pt.x));
+          const placeBelow = idx > 0 && pt.y > projected[0].y;
+          const labelY = placeBelow ? (pt.y + 24) : (pt.y - bh - 20);
           g.innerHTML = `
             <circle class="pulse-ring" cx="${pt.x}" cy="${pt.y}" r="18" fill="none" stroke="#FACC15" stroke-width="3.5" opacity="0.9"/>
             <circle cx="${pt.x}" cy="${pt.y}" r="11" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
@@ -444,12 +542,12 @@
           pinsGroup.appendChild(g);
         });
 
-        // 6. Deterministic GSAP Documentary Camera Push-In & Route Draw
+        // 6. Deterministic GSAP Documentary Camera Push-In & Route Draw (on HTML .map-stage so center never drifts!)
         const tl = gsap.timeline();
         tl.fromTo(
-          "#cameraGroup",
-          { scale: 0.94, y: 12 },
-          { scale: 1.07, y: -10, duration: dur, ease: "sine.inOut" },
+          ".map-stage",
+          { scale: 0.97, y: 10 },
+          { scale: 1.05, y: -8, duration: dur, ease: "sine.inOut" },
           0
         );
 
