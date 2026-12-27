@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Sarabun:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0E1118;
+        --card: rgba(20, 25, 36, 0.94);
+        --border: rgba(255, 255, 255, 0.12);
+        --ink: #F8FAFC;
+        --muted: #94A3B8;
+        --gold: #FACC15;
+        --green: #10B981;
+        --red: #EF4444;
+        --blue: #38BDF8;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      body.transparent-mode,
+      body.transparent-mode #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 256px 52px 260px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: radial-gradient(circle at 50% 28%, #1C2333 0%, #0E1118 65%, #07090E 100%);
+      }
+      body.landscape #root {
+        padding: 52px 84px 52px;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+      }
+
+      /* Header */
+      .header {
+        position: relative;
+        z-index: 10;
+        padding-right: 76px;
+      }
+      .kicker-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .kicker-badge {
+        background: var(--gold);
+        color: #111827;
+        font-size: 22px;
+        font-weight: 800;
+        padding: 5px 15px;
+        border-radius: 5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .unit-tag {
+        font-family: var(--font-mono);
+        font-size: 20px;
+        color: var(--muted);
+      }
+      .headline {
+        font-size: 52px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #FFFFFF;
+      }
+      .headline .hl { color: var(--gold); }
+      .headline .red { color: var(--red); }
+
+      /* Main Chart Card */
+      .chart-card {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        margin: 26px 0;
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 22px;
+        padding: 36px 36px 32px;
+        box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .chart-area {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        gap: 28px;
+        padding: 40px 12px 12px;
+        border-bottom: 2px solid rgba(255,255,255,0.16);
+      }
+      .grid-lines {
+        position: absolute;
+        inset: 40px 0 0 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .grid-line {
+        border-top: 1px dashed rgba(255,255,255,0.1);
+        width: 100%;
+      }
+
+      /* Vertical Bars (bar_compare & waterfall_pl) */
+      .bar-col {
+        position: relative;
+        flex: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        z-index: 2;
+      }
+      .bar-val {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 12px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .bar-rect {
+        width: 72%;
+        max-width: 190px;
+        border-radius: 14px 14px 4px 4px;
+        transform-origin: bottom center;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      }
+      .bar-labels-row {
+        display: flex;
+        justify-content: space-around;
+        gap: 28px;
+        padding-top: 18px;
+      }
+      .bar-label {
+        flex: 1;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        color: #E2E8F0;
+        line-height: 1.25;
+      }
+      .bar-sublabel {
+        display: block;
+        font-family: 'Sarabun', sans-serif;
+        font-size: 21px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* Line Chart SVG */
+      .line-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      /* Delta Shock Stamp */
+      .delta-stamp {
+        position: absolute;
+        top: 26px;
+        right: 28px;
+        background: var(--red);
+        color: #FFFFFF;
+        font-size: 34px;
+        font-weight: 800;
+        padding: 10px 24px;
+        border-radius: 12px;
+        border: 3px solid #FEF08A;
+        box-shadow: 0 14px 32px rgba(239, 68, 68, 0.45);
+        transform: rotate(3deg);
+        z-index: 20;
+      }
+      .delta-stamp.positive {
+        background: var(--green);
+        border-color: #D1FAE5;
+        box-shadow: 0 14px 32px rgba(16, 185, 129, 0.4);
+      }
+
+      /* Footer Takeaway & Source */
+      .footer-bar {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(250, 204, 21, 0.12);
+        border: 1.5px solid rgba(250, 204, 21, 0.45);
+        border-radius: 14px;
+        padding: 20px 26px;
+        gap: 16px;
+      }
+      .takeaway-text {
+        font-size: 32px;
+        font-weight: 700;
+        color: #FEF08A;
+        line-height: 1.25;
+      }
+      .source-cite {
+        font-family: var(--font-mono);
+        font-size: 19px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="grid-bg" id="gridBg"></div>
+
+      <div class="header">
+        <div class="kicker-row">
+          <span class="kicker-badge" id="kickerBadge">DATA BREAKDOWN</span>
+          <span class="unit-tag" id="unitTag">UNIT: THB (บาท)</span>
+        </div>
+        <div class="headline" id="headline"></div>
+      </div>
+
+      <div class="chart-card" id="chartCard">
+        <div class="delta-stamp" id="deltaStamp"></div>
+        <div class="chart-area" id="chartArea">
+          <div class="grid-lines">
+            <div class="grid-line"></div>
+            <div class="grid-line"></div>
+            <div class="grid-line"></div>
+            <div class="grid-line"></div>
+          </div>
+        </div>
+        <div class="bar-labels-row" id="barLabelsRow"></div>
+      </div>
+
+      <div class="footer-bar" id="footerBar">
+        <div class="takeaway-text" id="takeawayText"></div>
+        <div class="source-cite" id="sourceCite"></div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const dur = Number("__DURATION__") || 5.0;
+      if (__WIDTH__ > __HEIGHT__) document.body.classList.add("landscape");
+      if (PAYLOAD.transparent) {
+        document.body.classList.add("transparent-mode");
+        document.getElementById("gridBg").style.display = "none";
+      }
+
+      document.getElementById("kickerBadge").textContent = p.kicker || "กางตัวเลขจริง";
+      document.getElementById("unitTag").textContent = p.unit_label || "เปรียบเทียบต้นทุน (บาท)";
+      const rawTitle = p.title || "ต้นทุนละครสั้น: <red>แบบเดิม</red> vs <hl>ใช้ AI</hl>";
+      document.getElementById("headline").innerHTML = rawTitle
+        .replace(/<hl>(.*?)<\/hl>/g, '<span class="hl">$1</span>')
+        .replace(/<red>(.*?)<\/red>/g, '<span class="red">$1</span>');
+
+      document.getElementById("takeawayText").textContent =
+        p.takeaway || "สรุป: ต้นทุนลดลงกว่า 95% แต่ความเร็วผลิตเพิ่มขึ้น 5 เท่า";
+      document.getElementById("sourceCite").textContent = p.source || "SRC: INDUSTRY DATA 2026";
+
+      const stampEl = document.getElementById("deltaStamp");
+      if (p.delta_badge) {
+        stampEl.textContent = p.delta_badge;
+        if (p.delta_positive) stampEl.classList.add("positive");
+      } else {
+        stampEl.style.display = "none";
+      }
+
+      const chartType = p.chart_type || "bar_compare"; // "bar_compare" | "line_trend"
+      const chartArea = document.getElementById("chartArea");
+      const labelsRow = document.getElementById("barLabelsRow");
+      const tl = gsap.timeline();
+
+      if (chartType === "line_trend") {
+        const points = p.points || [
+          { label: "2023", value: 18, display: "18B" },
+          { label: "2024", value: 42, display: "42B" },
+          { label: "2025", value: 89, display: "89B" },
+          { label: "2026", value: 165, display: "165B" }
+        ];
+        const maxV = Math.max(...points.map(pt => pt.value), 1) * 1.18;
+        const svgW = 860, svgH = 440, padX = 56, padY = 48;
+        const coords = points.map((pt, i) => ({
+          x: padX + (i / Math.max(1, points.length - 1)) * (svgW - padX * 2),
+          y: svgH - padY - (pt.value / maxV) * (svgH - padY * 2),
+          ...pt
+        }));
+        const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x} ${c.y}`).join(" ");
+        const areaD = `${lineD} L ${coords[coords.length - 1].x} ${svgH - padY} L ${coords[0].x} ${svgH - padY} Z`;
+
+        chartArea.innerHTML = `
+          <svg class="line-svg" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FACC15" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#FACC15" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <path id="areaPath" d="${areaD}" fill="url(#areaGrad)" opacity="0"/>
+            <path id="linePath" d="${lineD}" fill="none" stroke="#FACC15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            ${coords.map((c, i) => `
+              <g class="pt-node" id="ptNode${i}" opacity="0">
+                <circle cx="${c.x}" cy="${c.y}" r="13" fill="#0E1118" stroke="#FACC15" stroke-width="5"/>
+                <text x="${c.x}" y="${c.y - 24}" text-anchor="middle" fill="#FFFFFF" font-family="Kanit" font-size="30" font-weight="800">${c.display || c.value}</text>
+              </g>
+            `).join("")}
+          </svg>
+        `;
+        points.forEach((pt) => {
+          const d = document.createElement("div");
+          d.className = "bar-label";
+          d.textContent = pt.label;
+          labelsRow.appendChild(d);
+        });
+
+        const linePath = document.getElementById("linePath");
+        const len = linePath.getTotalLength ? linePath.getTotalLength() : 1200;
+        gsap.set(linePath, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(linePath, { strokeDashoffset: 0, duration: Math.min(2.2, dur * 0.52), ease: "power2.inOut" }, 0.15);
+        tl.to("#areaPath", { opacity: 1, duration: 0.7, ease: "power1.out" }, 0.65);
+        coords.forEach((_, i) => {
+          tl.to(`#ptNode${i}`, { opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.2 + i * 0.45);
+        });
+      } else {
+        // Default: bar_compare / waterfall_pl
+        const bars = p.bars || [
+          { label: "กองถ่ายปกติ", sub: "30+ คน / 3 สัปดาห์", value: 3000000, display: "3,000,000 ฿", color: "linear-gradient(180deg, #EF4444 0%, #991B1B 100%)" },
+          { label: "AI ละครสั้น", sub: "1 คน + AI / 2 วัน", value: 95000, display: "95,000 ฿", color: "linear-gradient(180deg, #10B981 0%, #065F46 100%)" }
+        ];
+        const maxVal = Math.max(...bars.map(b => Number(b.value) || 0), 1);
+        const palette = [
+          "linear-gradient(180deg, #EF4444 0%, #991B1B 100%)",
+          "linear-gradient(180deg, #10B981 0%, #065F46 100%)",
+          "linear-gradient(180deg, #38BDF8 0%, #0369A1 100%)",
+          "linear-gradient(180deg, #FACC15 0%, #B45309 100%)"
+        ];
+
+        bars.forEach((b, idx) => {
+          const pct = Math.max(10, Math.round((Number(b.value) / maxVal) * 86));
+          const col = document.createElement("div");
+          col.className = "bar-col";
+          col.innerHTML = `
+            <div class="bar-val" id="bVal${idx}">${b.display || b.value}</div>
+            <div class="bar-rect" id="bRect${idx}" style="height:${pct}%; background:${b.color || palette[idx % palette.length]};"></div>
+          `;
+          chartArea.appendChild(col);
+
+          const lbl = document.createElement("div");
+          lbl.className = "bar-label";
+          lbl.innerHTML = `${b.label}${b.sub ? `<span class="bar-sublabel">${b.sub}</span>` : ""}`;
+          labelsRow.appendChild(lbl);
+
+          // Animate bar growth + number pop
+          tl.fromTo(
+            `#bRect${idx}`,
+            { scaleY: 0.04 },
+            { scaleY: 1, duration: 0.85, ease: "power3.out" },
+            0.12 + idx * 0.45
+          );
+          tl.fromTo(
+            `#bVal${idx}`,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+            0.35 + idx * 0.45
+          );
+        });
+      }
+
+      if (p.delta_badge) {
+        tl.fromTo(
+          "#deltaStamp",
+          { scale: 1.8, opacity: 0, rotate: -8 },
+          { scale: 1, opacity: 1, rotate: 3, duration: 0.42, ease: "back.out(1.8)" },
+          Math.min(dur * 0.48, 1.5)
+        );
+      }
+      tl.fromTo(
+        "#footerBar",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+        Math.min(dur * 0.55, 1.8)
+      );
+    </script>
+  </body>
+</html>

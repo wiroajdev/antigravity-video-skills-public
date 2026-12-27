@@ -123,6 +123,13 @@ python "C:\Users\wiroa\.gemini\config\skills\video-pro-toolkit\scripts\hf_render
 
 You can also pass `--theme-json '{"accent":"#FF0055"}'` to override any color/font token per project, or pass a custom `.html` path to `--template`.
 
+### Editorial Documentary Pack (Vox / Johnny Harris Style — Built-in Templates)
+All 4 templates enforce TikTok `9:16` safe zones (`y >= 248px` top clearance, `x <= 940px` right clearance), native HarfBuzz Thai shaping, deterministic GSAP timelines, and support `--transparent` or `16:9` landscape:
+- **`news_highlighter`** — Broadsheet/article sheet with 2.5D camera push-in, animated yellow/red marker highlighter sweeps (`highlights: [{text, at, color}]`), hand-drawn SVG red pen circle (`circle_text`, `circle_at`), and bottom editorial callout (`callout_text`, `callout_stat`). Supports `paper_tone: "cream" | "dark_slate"` and optional `bg_image`.
+- **`evidence_collage`** — Investigative paper-cutout board with 2–4 pinned cards (`cards: [{tag, stat, title, desc, image, dark, rot}]`), animated SVG red yarn connectors, floating relationship pills (`link_labels`), and gentle camera drift.
+- **`finance_chart_anim`** — Animated financial & unit-economics data journalism card supporting `chart_type: "bar_compare"` (growing bars + `delta_badge` shock stamp) and `chart_type: "line_trend"` (animated SVG curve + shaded area + milestone nodes).
+- **`world_geo_map`** — Stylized offline world/regional documentary map (`map_style: "dark_intel" | "vox_parchment"`) with animated camera pan/zoom (`zoom_start`, `zoom_end`), pulsing radar pins (`pins: [{city|lat/lon, label, stat, sub}]`), curved route arcs, and floating city stat cards.
+
 ## Compositing Transparent Overlays with FFmpeg
 ```powershell
 ffmpeg -y -i base_video.mp4 -c:v libvpx-vp9 -i overlay.webm `

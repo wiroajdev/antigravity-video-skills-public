@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Noto+Serif+Thai:wght@500;700;800&family=Playfair+Display:wght@700;900&family=Sarabun:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #111318;
+        --paper-bg: #F6F1E3;
+        --paper-ink: #18181B;
+        --paper-muted: #52525B;
+        --paper-rule: rgba(24, 24, 27, 0.18);
+        --hl-color: #FDE047;
+        --hl-ink: #111827;
+        --accent: #DC2626;
+        --accent-2: #F59E0B;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-serif: 'Playfair Display', 'Noto Serif Thai', serif;
+        --font-body: 'Sarabun', 'Kanit', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-body);
+        color: #F8FAFC;
+      }
+      body.transparent-mode,
+      body.transparent-mode #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, #232734 0%, #12141B 65%, #090A0F 100%);
+      }
+      .bg-img {
+        position: absolute;
+        inset: -30px;
+        background-size: cover;
+        background-position: center;
+        filter: blur(18px) brightness(0.42) saturate(1.1);
+        transform: scale(1.08);
+        display: none;
+      }
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+      }
+      .grain-overlay {
+        position: absolute;
+        inset: 0;
+        opacity: 0.08;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,0.62) 100%);
+        pointer-events: none;
+      }
+
+      /* Safe-Zone Editorial Header (y >= 248px on 9:16) */
+      .top-kicker-bar {
+        position: absolute;
+        top: 256px;
+        left: 56px;
+        right: 110px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        z-index: 20;
+      }
+      body.landscape .top-kicker-bar {
+        top: 52px;
+        left: 72px;
+        right: 72px;
+      }
+      .kicker-pill {
+        background: var(--accent);
+        color: #FFFFFF;
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        padding: 7px 18px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+      }
+      .kicker-meta {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        color: rgba(248, 250, 252, 0.78);
+        letter-spacing: 0.04em;
+      }
+
+      /* 2.5D Stage */
+      .camera-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1400px;
+        padding: 330px 44px 360px;
+        z-index: 10;
+      }
+      body.landscape .camera-stage {
+        padding: 120px 140px 110px;
+      }
+
+      /* Paper Article Sheet */
+      .paper-sheet {
+        position: relative;
+        width: 96%;
+        max-width: 960px;
+        background: var(--paper-bg);
+        color: var(--paper-ink);
+        border-radius: 8px;
+        padding: 46px 52px 50px;
+        box-shadow:
+          0 35px 80px rgba(0, 0, 0, 0.65),
+          0 12px 24px rgba(0, 0, 0, 0.4),
+          inset 0 0 0 1px rgba(255,255,255,0.65);
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .paper-sheet.dark-slate {
+        --paper-bg: #181C26;
+        --paper-ink: #F8FAFC;
+        --paper-muted: #94A3B8;
+        --paper-rule: rgba(248, 250, 252, 0.16);
+        box-shadow:
+          0 35px 80px rgba(0, 0, 0, 0.75),
+          inset 0 0 0 1px rgba(255,255,255,0.12);
+      }
+      .paper-sheet::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 45%, rgba(0,0,0,0.06) 100%);
+        pointer-events: none;
+      }
+
+      /* Masking tape accents */
+      .tape {
+        position: absolute;
+        width: 140px;
+        height: 36px;
+        background: rgba(235, 224, 192, 0.72);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+        top: -16px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-1.5deg);
+        backdrop-filter: blur(2px);
+      }
+      .paper-sheet.dark-slate .tape {
+        background: rgba(220, 38, 38, 0.85);
+        height: 10px;
+        width: 160px;
+        top: 0;
+        transform: translateX(-50%);
+      }
+
+      /* Masthead */
+      .masthead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 3px solid var(--paper-ink);
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+      }
+      .source-name {
+        font-family: var(--font-serif);
+        font-size: 40px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .dateline {
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--paper-muted);
+      }
+      .sub-rule {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 17px;
+        color: var(--paper-muted);
+        border-bottom: 1px solid var(--paper-rule);
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+      }
+
+      /* Article Headline */
+      .article-headline {
+        font-family: var(--font-display);
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.24;
+        margin-bottom: 22px;
+        color: var(--paper-ink);
+      }
+      .article-body {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .article-para {
+        font-family: var(--font-body);
+        font-size: 31px;
+        line-height: 1.58;
+        font-weight: 600;
+        color: var(--paper-ink);
+        opacity: 0.88;
+      }
+      .article-para.lead-para {
+        opacity: 1;
+        font-weight: 700;
+      }
+
+      /* Marker Highlighter Span (supports multi-line wrapped Thai text!) */
+      .hl-wrap {
+        display: inline;
+        padding: 1px 6px;
+        margin: 0 -2px;
+        border-radius: 5px;
+        background-image: linear-gradient(var(--hl-color), var(--hl-color));
+        background-repeat: no-repeat;
+        background-position: 0 78%;
+        background-size: 0% 82%;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      .hl-wrap.crimson {
+        background-image: linear-gradient(rgba(239, 68, 68, 0.38), rgba(239, 68, 68, 0.38));
+      }
+
+      /* Hand-drawn red pen circle around key stat */
+      .circle-wrap {
+        position: relative;
+        display: inline-block;
+        padding: 0 10px;
+        font-weight: 800;
+      }
+      .pen-circle-svg {
+        position: absolute;
+        left: -14px;
+        top: -12px;
+        width: calc(100% + 28px);
+        height: calc(100% + 24px);
+        pointer-events: none;
+        overflow: visible;
+      }
+      .pen-circle-path {
+        fill: none;
+        stroke: #DC2626;
+        stroke-width: 5.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Bottom Callout Banner (Safe above TikTok caption zone) */
+      .bottom-callout {
+        position: absolute;
+        left: 56px;
+        right: 110px;
+        bottom: 240px;
+        background: rgba(15, 18, 26, 0.94);
+        border-left: 8px solid var(--accent-2);
+        border-radius: 12px;
+        padding: 22px 28px;
+        box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+        z-index: 25;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      body.landscape .bottom-callout {
+        bottom: 42px;
+        left: 140px;
+        right: 140px;
+      }
+      .callout-label {
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--accent-2);
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      .callout-text {
+        font-family: var(--font-display);
+        font-size: 36px;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.2;
+      }
+      .callout-stat {
+        font-family: var(--font-display);
+        font-size: 46px;
+        font-weight: 800;
+        color: #FDE047;
+        white-space: nowrap;
+        padding-left: 16px;
+        border-left: 2px solid rgba(255,255,255,0.16);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="bg-img" id="bgImg"></div>
+      <div class="grid-overlay" id="gridOverlay"></div>
+      <div class="grain-overlay" id="grainOverlay"></div>
+      <div class="vignette" id="vignette"></div>
+
+      <div class="top-kicker-bar" id="topKicker">
+        <div class="kicker-pill" id="kickerPill">DOCUMENTARY EVIDENCE</div>
+        <div class="kicker-meta" id="kickerMeta">VERIFIED REPORT</div>
+      </div>
+
+      <div class="camera-stage">
+        <div class="paper-sheet" id="paperSheet">
+          <div class="tape"></div>
+          <div class="masthead">
+            <div class="source-name" id="sourceName">REUTERS</div>
+            <div class="dateline" id="dateline">DEC 2026</div>
+          </div>
+          <div class="sub-rule">
+            <span id="sectionTag">TECHNOLOGY &amp; AI POLICY</span>
+            <span id="docRef">ARCHIVE #2026-AI</span>
+          </div>
+          <h1 class="article-headline" id="articleHeadline"></h1>
+          <div class="article-body" id="articleBody"></div>
+        </div>
+      </div>
+
+      <div class="bottom-callout" id="bottomCallout">
+        <div>
+          <div class="callout-label" id="calloutLabel">ประเด็นสำคัญ</div>
+          <div class="callout-text" id="calloutText"></div>
+        </div>
+        <div class="callout-stat" id="calloutStat"></div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const t = PAYLOAD.theme || {};
+      const dur = Number("__DURATION__") || 5.0;
+
+      if (__WIDTH__ > __HEIGHT__) document.body.classList.add("landscape");
+      if (PAYLOAD.transparent) {
+        document.body.classList.add("transparent-mode");
+        document.getElementById("gridOverlay").style.display = "none";
+        document.getElementById("grainOverlay").style.display = "none";
+        document.getElementById("vignette").style.display = "none";
+      }
+
+      if (p.bg_image) {
+        const bgEl = document.getElementById("bgImg");
+        bgEl.style.backgroundImage = `url("${p.bg_image}")`;
+        bgEl.style.display = "block";
+      }
+      if (p.paper_tone === "dark_slate") {
+        document.getElementById("paperSheet").classList.add("dark-slate");
+      }
+      if (p.highlight_color) {
+        document.documentElement.style.setProperty("--hl-color", p.highlight_color);
+      }
+      if (t.accent) {
+        document.documentElement.style.setProperty("--accent", t.accent);
+      }
+
+      document.getElementById("kickerPill").textContent = p.kicker || "หลักฐานจากข่าวจริง";
+      document.getElementById("kickerMeta").textContent = p.kicker_meta || "SOURCE VERIFIED";
+      document.getElementById("sourceName").textContent = p.source || "REUTERS";
+      document.getElementById("dateline").textContent = p.date || "DEC 2026";
+      document.getElementById("sectionTag").textContent = p.section || "GLOBAL AI DESK";
+      document.getElementById("docRef").textContent = p.doc_ref || "FILE // 01";
+
+      // Helper to inject highlight spans and optional circle span into text
+      function renderAnnotatedHtml(text, highlights, circleText) {
+        let html = text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+
+        (highlights || []).forEach((h, idx) => {
+          const phrase = typeof h === "string" ? h : h.text;
+          if (!phrase) return;
+          const colorCls = (typeof h === "object" && h.color === "red") ? "crimson" : "";
+          const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          html = html.replace(
+            new RegExp(escaped, "g"),
+            `<span class="hl-wrap ${colorCls}" data-hl-idx="${idx}">${phrase}</span>`
+          );
+        });
+
+        if (circleText) {
+          const escapedC = circleText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          html = html.replace(
+            new RegExp(escapedC),
+            `<span class="circle-wrap">${circleText}<svg class="pen-circle-svg" viewBox="0 0 220 76" preserveAspectRatio="none"><path class="pen-circle-path" d="M 18,40 C 12,12 75,4 128,6 C 185,8 214,22 208,44 C 202,66 138,74 78,70 C 26,66 4,52 14,32 C 20,20 42,14 64,12"/></svg></span>`
+          );
+        }
+        return html;
+      }
+
+      const highlights = p.highlights || [
+        { text: "สั่งห้ามขายทันทีทั่วประเทศ", at: 0.7 },
+        { text: "ปรับวันละ 3.7 ล้านบาท", at: 1.7 }
+      ];
+      const circleText = p.circle_text || "";
+
+      const headlineEl = document.getElementById("articleHeadline");
+      headlineEl.innerHTML = renderAnnotatedHtml(
+        p.headline || "หน่วยงานคุ้มครองข้อมูลสั่งแบนแว่นอัจฉริยะ AI สั่งห้ามขายทันทีทั่วประเทศ",
+        highlights,
+        circleText
+      );
+
+      const bodyWrap = document.getElementById("articleBody");
+      const paragraphs = p.paragraphs || [
+        "คำสั่งระบุชัดเจนว่าหากบริษัทไม่ยุติการเก็บภาพจากกล้องโดยไม่ได้รับความยินยอม จะถูกปรับวันละ 3.7 ล้านบาท จนกว่าจะแก้ไขระบบเสร็จสิ้น",
+        "นักวิเคราะห์ชี้ว่านี่คือบททดสอบสำคัญของกฎหมายความเป็นส่วนตัวในยุค AI ที่อาจลามไปทั่วสหภาพยุโรปและเอเชียภายในปีนี้"
+      ];
+      paragraphs.forEach((para, idx) => {
+        const div = document.createElement("p");
+        div.className = "article-para" + (idx === 0 ? " lead-para" : "");
+        div.innerHTML = renderAnnotatedHtml(para, highlights, idx === 0 ? circleText : "");
+        bodyWrap.appendChild(div);
+      });
+
+      const calloutBox = document.getElementById("bottomCallout");
+      if (p.callout_text) {
+        document.getElementById("calloutLabel").textContent = p.callout_label || "สรุปประเด็นสำคัญ";
+        document.getElementById("calloutText").textContent = p.callout_text;
+        const statEl = document.getElementById("calloutStat");
+        if (p.callout_stat) {
+          statEl.textContent = p.callout_stat;
+        } else {
+          statEl.style.display = "none";
+        }
+      } else {
+        calloutBox.style.display = "none";
+      }
+
+      // Deterministic GSAP Timeline (Frame 0 already crisp & legible!)
+      const tl = gsap.timeline();
+
+      // 2.5D Documentary Push-In & Gentle Tilt
+      tl.fromTo(
+        "#paperSheet",
+        { rotateX: 5, rotateY: -3, scale: 0.96, y: 12 },
+        { rotateX: 0.5, rotateY: 1.5, scale: 1.05, y: -14, duration: dur, ease: "sine.inOut" },
+        0
+      );
+
+      // Animate highlighter marker strokes sequentially (multi-line safe!)
+      const hlNodes = document.querySelectorAll(".hl-wrap");
+      hlNodes.forEach((node, i) => {
+        const idx = Number(node.getAttribute("data-hl-idx")) || i;
+        const cfg = highlights[idx];
+        const startAt = (cfg && typeof cfg === "object" && typeof cfg.at === "number")
+          ? cfg.at
+          : 0.55 + i * 0.85;
+        tl.to(node, { backgroundSize: "100% 82%", duration: 0.55, ease: "power2.out" }, startAt);
+        if (p.paper_tone === "dark_slate") {
+          tl.to(node, { color: "#111827", duration: 0.25 }, startAt + 0.12);
+        }
+      });
+
+      // Animate hand-drawn red pen circle
+      const circlePaths = document.querySelectorAll(".pen-circle-path");
+      circlePaths.forEach((path) => {
+        const len = path.getTotalLength ? path.getTotalLength() : 620;
+        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        const circleAt = typeof p.circle_at === "number" ? p.circle_at : Math.min(dur * 0.52, 2.2);
+        tl.to(path, { strokeDashoffset: 0, duration: 0.65, ease: "power2.inOut" }, circleAt);
+      });
+
+      // Bottom Callout pop-in
+      if (p.callout_text) {
+        const calloutAt = typeof p.callout_at === "number" ? p.callout_at : Math.min(dur * 0.45, 1.8);
+        tl.fromTo(
+          "#bottomCallout",
+          { y: 36, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+          calloutAt
+        );
+      }
+    </script>
+  </body>
+</html>

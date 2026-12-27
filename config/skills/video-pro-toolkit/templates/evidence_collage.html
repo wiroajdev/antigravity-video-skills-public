@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Sarabun:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --board-bg: #171A21;
+        --paper: #F7F3E8;
+        --ink: #111827;
+        --accent: #EF4444;
+        --gold: #FACC15;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--board-bg);
+        font-family: var(--font-display);
+        color: #F8FAFC;
+      }
+      body.transparent-mode,
+      body.transparent-mode #root {
+        background: transparent !important;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 42%, #242A36 0%, #14171F 68%, #0B0D12 100%);
+      }
+      .board-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(rgba(255,255,255,0.12) 1.5px, transparent 1.5px);
+        background-size: 38px 38px;
+        opacity: 0.35;
+      }
+      .board-grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* Safe-Zone Header (y >= 248px on 9:16) */
+      .header-bar {
+        position: absolute;
+        top: 254px;
+        left: 52px;
+        right: 110px;
+        z-index: 30;
+      }
+      body.landscape .header-bar {
+        top: 44px;
+        left: 72px;
+        right: 72px;
+      }
+      .kicker {
+        display: inline-block;
+        background: var(--accent);
+        color: #FFF;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        padding: 6px 16px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .headline {
+        font-size: 50px;
+        font-weight: 800;
+        line-height: 1.16;
+        color: #FFFFFF;
+        text-shadow: 0 6px 20px rgba(0,0,0,0.65);
+      }
+      .headline .hl { color: var(--gold); }
+
+      /* Camera Panning Canvas */
+      .board-camera {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 54%;
+        will-change: transform;
+      }
+
+      /* SVG Yarn Connectors */
+      .yarn-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 15;
+        pointer-events: none;
+      }
+      .yarn-line {
+        fill: none;
+        stroke: #EF4444;
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-dasharray: 14 10;
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55));
+      }
+      .yarn-solid {
+        fill: none;
+        stroke: #EF4444;
+        stroke-width: 5.5;
+        stroke-linecap: round;
+        filter: drop-shadow(0 5px 10px rgba(239, 68, 68, 0.45));
+      }
+
+      /* Evidence Cutout Cards */
+      .ev-card {
+        position: absolute;
+        width: 440px;
+        background: var(--paper);
+        color: var(--ink);
+        border: 10px solid #FFFFFF;
+        border-radius: 6px;
+        padding: 18px 20px 22px;
+        box-shadow:
+          0 26px 55px rgba(0, 0, 0, 0.65),
+          0 6px 14px rgba(0, 0, 0, 0.35);
+        z-index: 20;
+        transform-origin: center center;
+      }
+      .ev-card.dark-card {
+        background: #181C28;
+        color: #F8FAFC;
+        border-color: #E2E8F0;
+      }
+      .pushpin {
+        position: absolute;
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #FCA5A5 0%, #DC2626 55%, #7F1D1D 100%);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.55);
+        border: 2px solid rgba(255,255,255,0.45);
+      }
+      .ev-tag {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 18px;
+        font-weight: 700;
+        color: #FFFFFF;
+        background: #111827;
+        padding: 4px 12px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        letter-spacing: 0.05em;
+      }
+      .ev-card.dark-card .ev-tag {
+        background: var(--accent);
+      }
+      .ev-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 12px;
+        border: 2px solid rgba(0,0,0,0.1);
+      }
+      .ev-stat {
+        font-size: 52px;
+        font-weight: 800;
+        line-height: 1.05;
+        color: #DC2626;
+        margin-bottom: 6px;
+      }
+      .ev-card.dark-card .ev-stat {
+        color: var(--gold);
+      }
+      .ev-title {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.22;
+        margin-bottom: 6px;
+      }
+      .ev-desc {
+        font-family: 'Sarabun', sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.38;
+        opacity: 0.82;
+      }
+
+      /* Connector Pill Label */
+      .link-pill {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        background: #FACC15;
+        color: #111827;
+        font-size: 24px;
+        font-weight: 800;
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 3px solid #111827;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+        z-index: 25;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="board-grid" id="boardGrid"></div>
+      <div class="board-grain" id="boardGrain"></div>
+
+      <div class="header-bar" id="headerBar">
+        <div class="kicker" id="kickerText">INVESTIGATIVE BOARD</div>
+        <div class="headline" id="headlineText"></div>
+      </div>
+
+      <div class="board-camera" id="boardCamera">
+        <svg class="yarn-svg" id="yarnSvg" viewBox="0 0 __WIDTH__ __HEIGHT__"></svg>
+        <div id="cardsLayer"></div>
+        <div id="linksLayer"></div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const dur = Number("__DURATION__") || 6.0;
+      const W = __WIDTH__;
+      const H = __HEIGHT__;
+      const isLandscape = W > H;
+      if (isLandscape) document.body.classList.add("landscape");
+      if (PAYLOAD.transparent) {
+        document.body.classList.add("transparent-mode");
+        document.getElementById("boardGrid").style.display = "none";
+        document.getElementById("boardGrain").style.display = "none";
+      }
+
+      document.getElementById("kickerText").textContent = p.kicker || "เชื่อมโยงเบื้องหลัง";
+      const hlEl = document.getElementById("headlineText");
+      const rawTitle = p.title || "3 จิ๊กซอว์ที่ทำให้ <hl>ต้นทุนลดลง 10 เท่า</hl>";
+      hlEl.innerHTML = rawTitle.replace(/<hl>(.*?)<\/hl>/g, '<span class="hl">$1</span>');
+
+      const defaultCards = [
+        {
+          tag: "EVIDENCE 01",
+          stat: "3–10 ล้าน",
+          title: "กองถ่ายละครแบบเดิม",
+          desc: "ต้องจ้างทีมงาน 30+ คน ใช้เวลาถ่าย 2–3 สัปดาห์",
+          rot: -3.2,
+          dark: false
+        },
+        {
+          tag: "EVIDENCE 02",
+          stat: "1 คน + AI",
+          title: "สร้างฉาก-นักแสดงอัตโนมัติ",
+          desc: "ใช้ Gen-AI ผลิตซีน ตัดต่อ พากย์เสียงใน 48 ชม.",
+          rot: 2.8,
+          dark: true
+        },
+        {
+          tag: "EVIDENCE 03",
+          stat: "< 1 แสน ฿",
+          title: "ต้นทุนใหม่เขย่าวงการ",
+          desc: "ทำกำไรได้เร็วกว่าเดิม แม้ยอดวิวเท่ากัน",
+          rot: -2.0,
+          dark: false
+        }
+      ];
+      const cards = (p.cards && p.cards.length >= 2) ? p.cards.slice(0, 4) : defaultCards;
+      const linkLabels = p.link_labels || ["AI เข้ามาแทน", "ต้นทุนร่วง 90%"];
+
+      // Safe-zone layout coordinates for 3 or 4 cards in 9:16 vs 16:9
+      const layoutsPortrait3 = [
+        { x: 56,  y: 455, w: 450 },
+        { x: 530, y: 815, w: 450 },
+        { x: 76,  y: 1185, w: 480 }
+      ];
+      const layoutsPortrait4 = [
+        { x: 54,  y: 470, w: 430 },
+        { x: 530, y: 650, w: 430 },
+        { x: 64,  y: 960, w: 430 },
+        { x: 510, y: 1180, w: 430 }
+      ];
+      const layoutsLandscape3 = [
+        { x: 110, y: 310, w: 480 },
+        { x: 720, y: 400, w: 480 },
+        { x: 1330, y: 290, w: 480 }
+      ];
+      const posList = isLandscape
+        ? layoutsLandscape3
+        : (cards.length === 4 ? layoutsPortrait4 : layoutsPortrait3);
+
+      const cardsLayer = document.getElementById("cardsLayer");
+      const yarnSvg = document.getElementById("yarnSvg");
+      const linksLayer = document.getElementById("linksLayer");
+      const cardEls = [];
+      const pinCenters = [];
+
+      cards.forEach((c, idx) => {
+        const pos = posList[idx] || posList[posList.length - 1];
+        const card = document.createElement("div");
+        card.className = "ev-card" + (c.dark ? " dark-card" : "");
+        card.style.left = pos.x + "px";
+        card.style.top = pos.y + "px";
+        card.style.width = pos.w + "px";
+        const rot = typeof c.rot === "number" ? c.rot : (idx % 2 === 0 ? -2.8 : 2.6);
+        card.style.transform = `rotate(${rot}deg)`;
+
+        const imgHtml = c.image ? `<img class="ev-img" src="${c.image}" />` : "";
+        const statHtml = c.stat ? `<div class="ev-stat"></div>` : "";
+        card.innerHTML = `
+          <div class="pushpin"></div>
+          <div class="ev-tag"></div>
+          ${imgHtml}
+          ${statHtml}
+          <div class="ev-title"></div>
+          <div class="ev-desc"></div>
+        `;
+        card.querySelector(".ev-tag").textContent = c.tag || `EVIDENCE 0${idx + 1}`;
+        if (c.stat) card.querySelector(".ev-stat").textContent = c.stat;
+        card.querySelector(".ev-title").textContent = c.title || "";
+        card.querySelector(".ev-desc").textContent = c.desc || "";
+
+        cardsLayer.appendChild(card);
+        cardEls.push(card);
+        pinCenters.push({ x: pos.x + pos.w / 2, y: pos.y + 4 });
+      });
+
+      // Build curved red yarn lines between sequential pushpins
+      const pathEls = [];
+      const pillEls = [];
+      for (let i = 0; i < pinCenters.length - 1; i++) {
+        const a = pinCenters[i];
+        const b = pinCenters[i + 1];
+        const mx = (a.x + b.x) / 2 + (i % 2 === 0 ? 55 : -55);
+        const my = (a.y + b.y) / 2 - 20;
+        const d = `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.setAttribute("class", "yarn-solid");
+        yarnSvg.appendChild(path);
+        pathEls.push(path);
+
+        const lbl = linkLabels[i];
+        if (lbl) {
+          const pill = document.createElement("div");
+          pill.className = "link-pill";
+          const midX = (a.x + 2 * mx + b.x) / 4;
+          const midY = (a.y + 2 * my + b.y) / 4;
+          // Push pill into open negative space so it never covers card text
+          const offsetX = isLandscape ? 0 : (i % 2 === 0 ? 115 : -135);
+          const offsetY = isLandscape ? -45 : (i % 2 === 0 ? -36 : -24);
+          pill.style.left = Math.max(160, Math.min(W - 180, midX + offsetX)) + "px";
+          pill.style.top = (midY + offsetY) + "px";
+          pill.textContent = lbl;
+          linksLayer.appendChild(pill);
+          pillEls.push(pill);
+        }
+      }
+
+      // Deterministic GSAP animation: Frame 0 shows Card 1 + Header instantly
+      const tl = gsap.timeline();
+      const stepDur = Math.max(1.0, (dur - 0.8) / cards.length);
+
+      // Card 0 visible immediately with slight settle
+      tl.fromTo(cardEls[0], { scale: 0.94 }, { scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 0);
+
+      for (let i = 1; i < cardEls.length; i++) {
+        const tAt = Math.min(dur - 1.0, i * stepDur);
+        const path = pathEls[i - 1];
+        const len = path.getTotalLength ? path.getTotalLength() : 600;
+        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+
+        // Draw yarn -> stamp next evidence card -> pop connector pill
+        tl.to(path, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, tAt - 0.35);
+        tl.fromTo(
+          cardEls[i],
+          { scale: 1.18, opacity: 0, y: -28 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.5)" },
+          tAt
+        );
+        if (pillEls[i - 1]) {
+          tl.fromTo(
+            pillEls[i - 1],
+            { scale: 0, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(2)" },
+            tAt + 0.15
+          );
+        }
+      }
+
+      // Subtle documentary camera drift (zoom slightly out at the end to reveal full web)
+      tl.fromTo(
+        "#boardCamera",
+        { scale: 1.04, y: 18 },
+        { scale: 0.98, y: -12, duration: dur, ease: "sine.inOut" },
+        0
+      );
+    </script>
+  </body>
+</html>

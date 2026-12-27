@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;700;800&family=Sarabun:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ocean: #0C1726;
+        --ocean-grid: rgba(56, 189, 248, 0.12);
+        --land: #1E293B;
+        --land-stroke: #475569;
+        --accent: #FACC15;
+        --arc: #EF4444;
+        --ink: #F8FAFC;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: var(--ocean);
+        font-family: var(--font-display);
+        color: var(--ink);
+      }
+      body.parchment {
+        --ocean: #D7CEB8;
+        --ocean-grid: rgba(44, 38, 28, 0.14);
+        --land: #EFE9D8;
+        --land-stroke: #8A7C62;
+        --accent: #B91C1C;
+        --arc: #DC2626;
+        --ink: #1C1917;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 45%, rgba(56,189,248,0.08) 0%, var(--ocean) 72%);
+      }
+      body.parchment #root {
+        background: radial-gradient(circle at 50% 45%, #E6DEC8 0%, #CFC3A8 100%);
+      }
+
+      /* Map Viewport */
+      .map-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      #mapSvg {
+        width: 100%;
+        height: 100%;
+        will-change: transform;
+      }
+      .graticule {
+        stroke: var(--ocean-grid);
+        stroke-width: 1;
+        fill: none;
+      }
+      .continent {
+        fill: var(--land);
+        stroke: var(--land-stroke);
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+      }
+      .route-arc {
+        fill: none;
+        stroke: var(--arc);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.75));
+      }
+      .route-glow {
+        fill: none;
+        stroke: #FDE047;
+        stroke-width: 2.2;
+        stroke-dasharray: 10 10;
+        opacity: 0.85;
+      }
+
+      /* Safe-Zone Editorial Header (y >= 248px on 9:16) */
+      .header-bar {
+        position: absolute;
+        top: 254px;
+        left: 52px;
+        right: 110px;
+        z-index: 30;
+        pointer-events: none;
+      }
+      body.landscape .header-bar {
+        top: 46px;
+        left: 68px;
+        right: 68px;
+      }
+      .kicker {
+        display: inline-block;
+        background: #DC2626;
+        color: #FFFFFF;
+        font-size: 22px;
+        font-weight: 800;
+        padding: 5px 16px;
+        border-radius: 5px;
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .headline {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.18;
+        color: var(--ink);
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+      }
+      body.parchment .headline {
+        text-shadow: 0 2px 10px rgba(255,255,255,0.6);
+      }
+      .headline .hl { color: var(--accent); }
+
+      /* Floating Geo Stat Cards (Bottom Safe Zone) */
+      .cards-dock {
+        position: absolute;
+        left: 52px;
+        right: 110px;
+        bottom: 245px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        z-index: 30;
+      }
+      body.landscape .cards-dock {
+        bottom: 44px;
+        left: 68px;
+        right: 68px;
+        max-width: 820px;
+      }
+      .geo-card {
+        background: rgba(15, 23, 42, 0.92);
+        color: #F8FAFC;
+        border: 1.5px solid rgba(250, 204, 21, 0.45);
+        border-radius: 16px;
+        padding: 20px 22px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      }
+      .geo-card-city {
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        color: #FACC15;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      .geo-card-stat {
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1.12;
+        color: #FFFFFF;
+        margin-bottom: 4px;
+      }
+      .geo-card-sub {
+        font-family: 'Sarabun', sans-serif;
+        font-size: 22px;
+        color: #CBD5E1;
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.52) 100%);
+        pointer-events: none;
+        z-index: 20;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="__WIDTH__"
+      data-height="__HEIGHT__"
+    >
+      <div class="map-stage">
+        <svg id="mapSvg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
+          <g id="cameraGroup">
+            <g id="graticuleGroup"></g>
+            <!-- Clean stylized offline world landmass silhouettes (Equirectangular 1000x500) -->
+            <g id="landGroup">
+              <!-- North America -->
+              <path class="continent" d="M 78,76 L 148,66 L 210,72 L 266,86 L 298,118 L 284,148 L 252,164 L 222,190 L 214,218 L 198,228 L 182,216 L 154,196 L 122,164 L 96,126 Z" />
+              <!-- Greenland -->
+              <path class="continent" d="M 326,40 L 388,36 L 406,66 L 374,92 L 340,84 Z" />
+              <!-- South America -->
+              <path class="continent" d="M 248,236 L 294,244 L 336,274 L 348,314 L 320,368 L 286,418 L 266,434 L 256,410 L 252,344 L 236,288 Z" />
+              <!-- Europe -->
+              <path class="continent" d="M 464,134 L 478,98 L 516,76 L 564,78 L 598,96 L 592,134 L 564,152 L 530,152 L 502,146 L 476,154 Z" />
+              <!-- Africa -->
+              <path class="continent" d="M 462,168 L 518,162 L 564,174 L 602,216 L 614,254 L 584,314 L 552,358 L 526,356 L 508,308 L 492,262 L 456,232 L 448,196 Z" />
+              <!-- Asia -->
+              <path class="continent" d="M 588,76 L 686,66 L 796,74 L 876,94 L 882,126 L 844,152 L 826,184 L 796,204 L 766,226 L 748,248 L 732,226 L 704,228 L 682,202 L 656,196 L 626,184 L 596,162 L 588,120 Z" />
+              <!-- Japan / Islands -->
+              <path class="continent" d="M 852,142 L 866,146 L 860,172 L 844,176 Z" />
+              <!-- SE Asia / Indonesia -->
+              <path class="continent" d="M 756,256 L 802,262 L 832,272 L 818,284 L 762,272 Z" />
+              <!-- Australia -->
+              <path class="continent" d="M 806,304 L 866,298 L 908,322 L 902,366 L 864,384 L 816,370 L 798,336 Z" />
+            </g>
+            <g id="routesGroup"></g>
+            <g id="pinsGroup"></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="vignette"></div>
+
+      <div class="header-bar">
+        <div class="kicker" id="kickerText">GLOBAL AI RADAR</div>
+        <div class="headline" id="headlineText"></div>
+      </div>
+
+      <div class="cards-dock" id="cardsDock"></div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const p = PAYLOAD.props || {};
+      const dur = Number("__DURATION__") || 5.5;
+      if (__WIDTH__ > __HEIGHT__) document.body.classList.add("landscape");
+      if (p.map_style === "vox_parchment") {
+        document.body.classList.add("parchment");
+      }
+
+      document.getElementById("kickerText").textContent = p.kicker || "แผนที่เจาะลึกเหตุการณ์";
+      const rawTitle = p.title || "จาก <hl>เซี่ยงไฮ้</hl> สู่ <hl>กรุงเทพฯ</hl> คลื่น AI ระลอกใหม่";
+      document.getElementById("headlineText").innerHTML =
+        rawTitle.replace(/<hl>(.*?)<\/hl>/g, '<span class="hl">$1</span>');
+
+      // Equirectangular projection (lon -180..180 -> 0..1000, lat 90..-90 -> 0..500)
+      function proj(lat, lon) {
+        return {
+          x: ((lon + 180) / 360) * 1000,
+          y: ((90 - lat) / 180) * 500
+        };
+      }
+
+      const CITIES = {
+        bangkok: [13.75, 100.5],
+        shanghai: [31.23, 121.47],
+        beijing: [39.9, 116.4],
+        wuhan: [30.59, 114.3],
+        shenzhen: [22.54, 114.05],
+        tokyo: [35.68, 139.69],
+        singapore: [1.35, 103.82],
+        amsterdam: [52.37, 4.9],
+        london: [51.5, -0.12],
+        paris: [48.85, 2.35],
+        san_francisco: [37.77, -122.42],
+        new_york: [40.71, -74.0],
+        dubai: [25.2, 55.27],
+        seoul: [37.56, 126.97],
+        taipei: [25.03, 121.56]
+      };
+
+      // Draw graticule grid
+      const grat = document.getElementById("graticuleGroup");
+      for (let x = 0; x <= 1000; x += 50) {
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        l.setAttribute("x1", x); l.setAttribute("y1", 0);
+        l.setAttribute("x2", x); l.setAttribute("y2", 500);
+        l.setAttribute("class", "graticule");
+        grat.appendChild(l);
+      }
+      for (let y = 0; y <= 500; y += 50) {
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        l.setAttribute("x1", 0); l.setAttribute("y1", y);
+        l.setAttribute("x2", 1000); l.setAttribute("y2", y);
+        l.setAttribute("class", "graticule");
+        grat.appendChild(l);
+      }
+
+      const pinsCfg = p.pins || [
+        { city: "shanghai", label: "เซี่ยงไฮ้ (จีน)", stat: "16 ล้านบริษัท", sub: "โมเดล OPC คนเดียว + AI" },
+        { city: "bangkok", label: "กรุงเทพฯ (ไทย)", stat: "กำลังเริ่มโต", sub: "SME ไทยเริ่มใช้ AI ลดคน" }
+      ];
+
+      const pinCoords = pinsCfg.map((pin) => {
+        const ll = (typeof pin.lat === "number" && typeof pin.lon === "number")
+          ? [pin.lat, pin.lon]
+          : (CITIES[(pin.city || "bangkok").toLowerCase()] || [13.75, 100.5]);
+        return { ...pin, ...proj(ll[0], ll[1]) };
+      });
+
+      const routesGroup = document.getElementById("routesGroup");
+      const pinsGroup = document.getElementById("pinsGroup");
+      const cardsDock = document.getElementById("cardsDock");
+
+      // Create curved arcs between sequential pins
+      const arcPaths = [];
+      for (let i = 0; i < pinCoords.length - 1; i++) {
+        const a = pinCoords[i];
+        const b = pinCoords[i + 1];
+        const dist = Math.hypot(b.x - a.x, b.y - a.y);
+        const cx = (a.x + b.x) / 2;
+        const cy = Math.min(a.y, b.y) - Math.max(28, dist * 0.28);
+        const d = `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
+        const arc = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        arc.setAttribute("d", d);
+        arc.setAttribute("class", "route-arc");
+        routesGroup.appendChild(arc);
+        arcPaths.push(arc);
+      }
+
+      // Create pulsing pins & bottom info cards (sized for 1.8x-2.4x SVG zoom!)
+      const zoomStart = typeof p.zoom_start === "number" ? p.zoom_start : 1.75;
+      const zoomEnd = typeof p.zoom_end === "number" ? p.zoom_end : 2.15;
+      const invS = 1 / Math.max(1.2, zoomEnd);
+
+      pinCoords.forEach((pt, idx) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", `pin${idx}`);
+        const lblText = pt.label || pt.city;
+        const boxW = Math.max(54, lblText.length * 4.6 + 14) * invS;
+        const boxH = 16 * invS;
+        g.innerHTML = `
+          <circle class="pulse-ring" cx="${pt.x}" cy="${pt.y}" r="${8 * invS}" fill="none" stroke="#FACC15" stroke-width="${1.6 * invS}" opacity="0.85"/>
+          <circle cx="${pt.x}" cy="${pt.y}" r="${4.2 * invS}" fill="#EF4444" stroke="#FFFFFF" stroke-width="${1.5 * invS}"/>
+          <rect x="${pt.x - boxW / 2}" y="${pt.y - boxH - 7 * invS}" width="${boxW}" height="${boxH}" rx="${3.5 * invS}" fill="rgba(15,23,42,0.92)" stroke="#FACC15" stroke-width="${1.0 * invS}"/>
+          <text x="${pt.x}" y="${pt.y - 11.5 * invS}" text-anchor="middle" fill="#FFFFFF" font-family="Kanit" font-size="${8.8 * invS}" font-weight="700">${lblText}</text>
+        `;
+        pinsGroup.appendChild(g);
+
+        const card = document.createElement("div");
+        card.className = "geo-card";
+        card.id = `geoCard${idx}`;
+        card.innerHTML = `
+          <div class="geo-card-city">${lblText}</div>
+          <div class="geo-card-stat">${pt.stat || ""}</div>
+          <div class="geo-card-sub">${pt.sub || ""}</div>
+        `;
+        cardsDock.appendChild(card);
+      });
+
+      // Compute camera framing around all pins
+      const avgX = pinCoords.reduce((s, c) => s + c.x, 0) / pinCoords.length;
+      const avgY = pinCoords.reduce((s, c) => s + c.y, 0) / pinCoords.length;
+
+      const cam = document.getElementById("cameraGroup");
+      const firstPt = pinCoords[0];
+      const tl = gsap.timeline();
+
+      // Smooth documentary camera pan from Pin 0 -> Center of all pins
+      tl.fromTo(
+        cam,
+        {
+          attr: {
+            transform: `translate(500 250) scale(${zoomStart}) translate(${-firstPt.x} ${-firstPt.y})`
+          }
+        },
+        {
+          attr: {
+            transform: `translate(500 250) scale(${zoomEnd}) translate(${-avgX} ${-avgY})`
+          },
+          duration: dur,
+          ease: "power1.inOut"
+        },
+        0
+      );
+
+      // Animate arcs & pins sequentially
+      arcPaths.forEach((arc, i) => {
+        const len = arc.getTotalLength ? arc.getTotalLength() : 400;
+        gsap.set(arc, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(arc, { strokeDashoffset: 0, duration: 1.15, ease: "power2.inOut" }, 0.55 + i * 1.1);
+      });
+
+      pinCoords.forEach((_, i) => {
+        if (i > 0) {
+          tl.fromTo(`#pin${i}`, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 1.45 + (i - 1) * 1.1);
+        }
+        tl.fromTo(
+          `#geoCard${i}`,
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+          0.25 + i * 1.15
+        );
+      });
+
+      // Subtle radar pulse on all pins
+      tl.to(".pulse-ring", { attr: { r: 16 * invS }, opacity: 0, duration: 1.4, repeat: Math.ceil(dur / 1.4), ease: "power1.out" }, 0);
+    </script>
+  </body>
+</html>
