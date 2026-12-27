@@ -340,6 +340,13 @@ def main() -> int:
     work_dir = Path(tempfile.mkdtemp(prefix="hf_vpt_"))
     try:
         (work_dir / "index.html").write_text(html, encoding="utf-8")
+        # Copy bundled local geo data if referenced by template
+        if "world_countries_50m.json" in html:
+            geo_src = SCRIPT_DIR.parent / "data" / "world_countries_50m.json"
+            if geo_src.exists():
+                assets_dir = work_dir / "assets"
+                assets_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(geo_src, assets_dir / "world_countries_50m.json")
         (work_dir / "hyperframes.json").write_text(
             json.dumps(
                 {
