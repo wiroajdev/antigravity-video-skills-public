@@ -505,20 +505,22 @@
           routesGroup.appendChild(arc);
           arcPaths.push(arc);
 
-          // Real straight-line distance pill at arc midpoint
-          const km = haversineKm(a.lat, a.lon, b.lat, b.lon);
-          const mx = (a.x + 2 * cx + b.x) / 4;
-          const my = (a.y + 2 * cy + b.y) / 4;
-          const dg = document.createElementNS("http://www.w3.org/2000/svg", "g");
-          dg.setAttribute("id", `distPill${i}`);
-          const dTxt = `${km.toLocaleString("en-US")} กม.`;
-          const pw = Math.max(138, dTxt.length * 14 + 34);
-          dg.innerHTML = `
-            <rect x="${mx - pw / 2}" y="${my - 22}" width="${pw}" height="42" rx="21" fill="#FACC15" stroke="#111827" stroke-width="3"/>
-            <text x="${mx}" y="${my + 7}" text-anchor="middle" fill="#111827" font-family="Kanit" font-size="24" font-weight="800">${dTxt}</text>
-          `;
-          routesGroup.appendChild(dg);
-          distPills.push(dg);
+          // Real straight-line distance pill at arc midpoint (opt-out via show_distance: false)
+          if (p.show_distance !== false) {
+            const km = haversineKm(a.lat, a.lon, b.lat, b.lon);
+            const mx = (a.x + 2 * cx + b.x) / 4;
+            const my = (a.y + 2 * cy + b.y) / 4;
+            const dg = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            dg.setAttribute("id", `distPill${i}`);
+            const dTxt = `${km.toLocaleString("en-US")} กม.`;
+            const pw = Math.max(138, dTxt.length * 14 + 34);
+            dg.innerHTML = `
+              <rect x="${mx - pw / 2}" y="${my - 22}" width="${pw}" height="42" rx="21" fill="#FACC15" stroke="#111827" stroke-width="3"/>
+              <text x="${mx}" y="${my + 7}" text-anchor="middle" fill="#111827" font-family="Kanit" font-size="24" font-weight="800">${dTxt}</text>
+            `;
+            routesGroup.appendChild(dg);
+            distPills.push(dg);
+          }
         }
 
         // 5. Crisp Pins & City Label Pills (1:1 screen pixels — never distorted!)
