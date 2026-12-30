@@ -38,10 +38,13 @@ This is a **joint mission** between the user and Antigravity. Every relevant ses
   - **~30% Track B — Deep Utility (Tutorial & Tool/Software Review):** *Proof-First / Result-First* within the first 3 seconds to maximize Save Rate (`>= 1.5%`) and follower conversion ("must follow so I don't miss the next tool").
 - **3. High-Retention Production Stack:**
   - Always produce with `video-pro-toolkit` (Whisper word-level sync, Openverse real SFX, HyperFrames 9:16 HarfBuzz Thai motion graphics, A/B/C visual pacing, 3-Clock timing, 2.5D parallax) + best-fit specialist skill (`tech-neon-breakdown-reel`, `3d-tech-explainer-reel`, `cutaway-lab-reel`, `ww-marvel-epic`, `paul-kimmy-netflix-doc`, `github-skill-tutorial-video`, `thai-geo-story-reel`, `gadget-review-studio`).
-- **4. Non-Negotiable Viral Mechanics (Every Video):**
-  - **0–3s Hook:** Immediate visual change/proof + high-contrast 3-color Thai headline + spoken curiosity/dilemma tension (no greetings, no slow logos).
-  - **Pacing:** Visual/graphic beat change every **3–6 seconds** (never > 8s static).
-  - **Follower Conversion Engine:** End with a sharp **2-sided comment prompt** (drives debate/replies) + **Mandatory Outro CTA**: `"ทันโลก AI ทันทุกประเด็นสำคัญ กดติดตามช่องไว้เลยครับ"` (and when possible, a "Part 2 / ซีรีส์ตอนต่อไป" reason to follow).
+- **4. Non-Negotiable Viral Mechanics (Every Video — Script & Storyboard Gate):**
+  - **0–3s Stack Hook (Attention Density >= 3 Layers — Locked 2026-12-30):** NEVER use a weak Single Hook (1 reason to watch). In `0–3s`, simultaneously stack **3 independent channels** (see `tiktok_knowledge_base.md` Section 10):
+    1. **Verbal Hook:** Combine `Target Callout + Stakes (Thai wallet/career/life) + Contradiction/Contrast + Curiosity Gap` in 1–2 punchy spoken sentences (no greetings, no slow logos).
+    2. **Text Hook (Frame 0, 100% opaque, NON-VERBATIM):** High-contrast 3-color Thai headline that adds a **2nd independent curiosity/contrast layer** (NEVER verbatim repeat the spoken opener).
+    3. **Visual Hook:** Immediate bright, high-motion real-world footage (`0% AI in 0–10s`) showing tangible tension/proof.
+  - **8-Layer Storytelling & Mid-Video Rehooks:** Structure every script/storyboard with `Storytelling Arc + Curiosity Gap + Contrast + Stakes + Pattern Interrupt (every 3–6s, never > 8s static) + Explicit Mid-Video Rehooks (every 20–35s)` so viewers cannot swipe away mid-clip.
+  - **Follower Conversion Engine:** End with a sharp **2-sided comment prompt** (drives debate/replies) + **Mandatory Outro CTA**: `"ทันโลก AI ทันทุกประเด็นสำคัญ กดติดตามช่องไว้เลยครับ"` (and when possible, a "Part 2 / ซีรีส์ตอนต่อไป" or re-watch loop reason to follow).
 
 ## 4. Relentless Execution Boundaries
 - Execute with maximum urgency, data rigor, and creative aggression — **strictly via authentic, high-retention content and organic growth**.
