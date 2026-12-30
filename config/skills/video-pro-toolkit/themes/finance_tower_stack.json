@@ -1,0 +1,98 @@
+{
+  "name": "finance_tower_stack",
+  "display_name": "Finance Tower Stack (Progressive Tier-Reveal UI)",
+  "media_type": "video",
+  "category": "finance_explainer",
+  "description_th": "สไตล์อธิบายหุ้น/เศรษฐกิจ/จัดอันดับเป็นชั้นๆ แบบ Code-Rendered (ต้นแบบ @phlikchiwit.us): แถบหอคอย Progress ซ้าย 12 ชั้นที่ค่อยๆ เปิดตัวเลขทีละกลุ่ม + การ์ดรายละเอียดขวาพร้อมโลโก้บริษัทและตัวเลขวิ่ง Count-Up + ล็อกชั้นแชมป์ด้วยแม่กุญแจไว้เฉลยท้ายคลิป + ตัวการ์ตูน Chibi มุมล่างขวาพร้อมบับเบิลรีแอ็กชัน",
+  "description": "Code-rendered 9:16 finance, market, and multi-tier ranking explainer style modeled after @phlikchiwit.us: darkened Wikimedia archival photo backdrop with candlestick chart watermark & floating 4-point sparkles, persistent top brand/topic/year HUD, progressive left-column vertical tower (12 tiers) that reveals color-coded percentage returns beat-by-beat with a purple locked mystery tier withheld for the climax, right-column rounded dark detail cards with white company-logo pills and rolling count-up numbers, bold white bottom-center subtitles, and a bottom-right 2D chibi mascot with reactive 1-2 word speech bubbles.",
+  "source": "TikTok @phlikchiwit.us (video 7725013999745568006 — 'หุ้น AI 12 ชั้น ชั้นไหนรวยสุด?') analyzed frame-by-frame + audio LUFS + pixel color sampling",
+  "reference_image": "data/references/finance_tower_stack.png",
+  "aspect_ratios": [
+    "9:16"
+  ],
+  "colors": {
+    "bg": "#0A0F1A",
+    "bg_alt": "#0E1324",
+    "card_bg": "#0E0E20",
+    "card_border": "rgba(148, 163, 184, 0.28)",
+    "accent": "#2DCD7E",
+    "accent_2": "#FFD36C",
+    "accent_gold_dark": "#C28925",
+    "danger_red": "#FF4C4C",
+    "mystery_purple": "#A489F8",
+    "badge_red": "#E13B3B",
+    "ink": "#FFFFFF",
+    "ink_dark": "#0A0F1A",
+    "ink_muted": "#94A3B8",
+    "logo_pill_bg": "#FFFFFF",
+    "bubble_bg": "#FFFFFF"
+  },
+  "typography": {
+    "font_display": "'Kanit', 'Prompt', 'Noto Sans Thai', sans-serif",
+    "font_body": "'Kanit', 'Noto Sans Thai', sans-serif",
+    "font_mono": "'IBM Plex Mono', 'JetBrains Mono', monospace",
+    "effect_preset": "clean_tech",
+    "weights": {
+      "top_hud": 700,
+      "hook_headline": 800,
+      "tier_label": 700,
+      "metric_number": 800,
+      "subtitle": 700,
+      "mascot_bubble": 700,
+      "footnote": 400
+    },
+    "notes": "Hook headline: 2-line centered Bold/ExtraBold (Line 1 pure white #FFFFFF, Line 2 warm gold #FFD36C with subtle dark drop shadow). Metric percentages use tabular count-up numerals in Emerald #2DCD7E (positive), Coral Red #FF4C4C (negative), or Violet #A489F8 (mystery/locked). Subtitles: bold white #FFFFFF centered at y=1440..1530px with clean dark shadow, no box. Mascot reaction bubble: crisp white pill with dark bold 1-2 word Thai punchline.",
+    "font_match": {
+      "method": "font_match.py live comparison against all 34 Thai Google Fonts in thai_google_fonts.json on headline + subtitle crops",
+      "best": "Kanit",
+      "alternates": [
+        "Prompt",
+        "Noto Sans Thai"
+      ],
+      "detail": "Kanit Bold/ExtraBold (700-800) matches the squared-geometric loopless Thai glyphs (ห, น, ช, ไ, ร, ส, ด, แ, ล) and crisp bold Latin/digits (AI 12, Micron, SanDisk, +178.6%) in the reference frames. Prompt and Noto Sans Thai are close alternates.",
+      "confidence": "high",
+      "sheet": "data/references/font_match_ai_tower_display.png"
+    }
+  },
+  "layout": {
+    "persistent_chrome": {
+      "background": "Darkened Wikimedia Commons / archival market photo with navy vignette scrim + subtle red/green candlestick chart watermark at bottom + drifting 4-point white sparkles",
+      "top_hud": "y=155..215px: left circular avatar + channel pill; right dark topic badge + coral-red year/edition badge (recommend shifting to y>=215px on TikTok for search-bar clearance)",
+      "stage_zone": "y=260..1380px: Full-width Hook/Overview -> 2-Column Split (Left 35% 12-Tier Progress Tower, Right 61% Stacked Detail Cards)",
+      "subtitle_zone": "y=1430..1540px: Bold white centered phrase-synced subtitles (no background box)",
+      "mascot_zone": "y=1580..1800px: Bottom-right 2D flat-vector chibi narrator + left-pointing white speech bubble with 1-2 word reaction",
+      "footer_credits": "y=1815..1900px: Muted gray photo credit + data source & educational disclaimer"
+    },
+    "scene_patterns": [
+      "1_hook_contrast_cards: 2-line white+gold headline + 2 stacked dark cards (Red loser benchmark card with rolling % vs Purple/Green mystery winner card 'ชั้น ? ราคา x2.8')",
+      "2_full_tower_overview: Full-width 12-row vertical stack showing all tier numbers [ชั้น 1..12 | ?] + Thai sector labels building bottom-up",
+      "3_split_tower_detail_cards: Left 35% persistent 12-tier sidebar (dimmed unrevealed, color-coded revealed, gold active border, purple locked mystery floor) + Right 61% 1-3 stacked detail cards with white company-logo pills, rolling % counters, and bottom highlight takeaway pill",
+      "4_locked_curiosity_gap: Skip a mid-stack floor (e.g. Floor 7) with a purple '🔒 ?' badge and 'ขอเก็บไว้ก่อน' banner to hold retention until the final third",
+      "5_champion_climax_reveal: Active left-tower floor turns solid gold (#FFD36C) with crown; right column expands into gold-bordered Champion Card with giant green rolling % and 'ราคาเกือบ 3 เท่า!' pill",
+      "6_summary_leaderboard: Left full tower + Right Top-3 medal rows (🥇🥈🥉) + Bottom-1 row (📉) + blue-bordered 2-line lesson box",
+      "7_cta_and_question_outro: Clean channel CTA buttons followed by left tower + purple-bordered engagement question card + gold comment prompt pill"
+    ]
+  },
+  "motion_dna": {
+    "number_count_up": "All key percentage figures roll smoothly from 0% to target value over 0.9-1.4s with ease-out deceleration synced to spoken reveal.",
+    "group_crossfade": "Right-side detail card groups transition cleanly via 0.25-0.35s opacity crossfade + subtle vertical settle while the left 12-tier tower remains anchored in place.",
+    "active_tier_highlight": "Active left-tower rows snap to bright gold border/fill as their corresponding right-side cards enter; completed rows settle into green (positive) or red (negative) tinted dark pills.",
+    "mascot_micro_motion": "2D chibi narrator swaps expression/pose per beat (curious, pointing, shocked, holding cash, waving) with gentle idle bounce while speech bubble text updates.",
+    "ambient_sparkles": "Low-opacity 4-point star sparkles twinkle and drift gently in the dark lower canvas to keep static frames visually alive."
+  },
+  "audio_dna": {
+    "integrated_lufs": -17.1,
+    "loudness_range_lu": 2.2,
+    "voice_style": "Calm, authoritative male Thai narration (steady informative pacing, zero shouting)",
+    "bgm_and_sfx": "Soft chill lo-fi electric piano / muted beat bed with subtle soft pop/whoosh accents on floor reveals"
+  },
+  "signature_templates": [
+    "finance_chart_anim",
+    "callout_card",
+    "tier_hud_overlay",
+    "karaoke_subs"
+  ],
+  "image_prompt_hints": "Darkened authentic archival finance/tech/industry photographs (stock exchange floor, data center, semiconductor fab, trading terminal) used as low-contrast atmospheric backdrops behind high-contrast dark-navy UI cards.",
+  "usage_th": "ใช้กับคลิปวิเคราะห์หุ้น เศรษฐกิจ จัดอันดับ 5-12 ชั้น/กลุ่มอุตสาหกรรม เปรียบเทียบผลตอบแทนแบบค่อยๆ เฉลยทีละชั้น พร้อมล็อกตัวแชมป์ไว้หักมุมท้ายคลิปเพื่อดึง Retention",
+  "style_notes": "Keep left progress tower strictly anchored across beats so viewers always feel spatial progression; always withhold the #1 surprise tier with a lock icon until 70-75% into the video."
+}
