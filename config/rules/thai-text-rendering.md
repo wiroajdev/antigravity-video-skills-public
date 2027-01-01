@@ -21,4 +21,7 @@ description: Mandatory Windows Thai text rendering via HarfBuzz + FreeType (thai
 - **TikTok Safe-Zone Pixel Guardrails (`1080×1920`, Verified on Live TikTok UI 2026-12-19):**
   - **Top Search Bar Clearance (`y >= 210px`):** NEVER place any top pill, header bar, episode badge, or headline above **`y = 210px`** — TikTok's `"Find related content | Search"` bar overlaps `y = 0..205px`!
   - **Cover 3:4 Profile-Grid Safe Zone (`y <= 1380px`):** On `cover_9x16.jpg`, place ALL text and value-prop strips inside **`y = 96..1380px`** so TikTok's 3:4 profile grid crop never slices off bottom info cards.
+- **Horizontal Badge / Pill + Thai Text Vertical Alignment (Mandatory — Locked 2027-01-01):**
+  - Whenever placing a date pill, step badge, or tag beside Thai text in HTML/CSS (e.g., Timeline rows, Spec rows, List items), **ALWAYS use `display: flex; align-items: center`** on single-line rows (NEVER `align-items: flex-start` with ad-hoc `margin-top` offsets that leave Thai text sitting visually higher than the badge).
+  - Style every pill/badge with `display: inline-flex; align-items: center; justify-content: center; line-height: 1.1` and match the adjacent Thai label with balanced `line-height: 1.25` (zero vertical drift). Visually verify alignment on zoomed-in QC screenshots before finalizing.
 
