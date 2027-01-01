@@ -139,6 +139,11 @@ When planning or producing any video, **proactively select and mix the best-fit 
 - **Web / App / Chat / AI Tool Demo Beat:** `screen_studio_3d` (3D tilted macOS browser or iPhone mockup + smooth keyframe zoom & click ripple).
 - **Real Moving B-Roll & Unified Film Look:** Use `broll_fetcher.py --rank --trim-sec` (Pixabay 4K/HD watermark-free, Primary→Backup key failover) + `film_polish.py` (`vox_editorial`, `tech_cobalt`, `cinema_teal_orange`, `high_contrast_news` + smooth `xfade` transitions) to keep multi-source footage cohesive.
 
+## 16. Zero-Flash Seams & Smooth Cut Transitions (Mandatory — Locked 2027-01-01)
+- **NEVER use `ffmpeg -f concat -c copy` to join separately encoded sub-shots or scene clips.** Stream-copy concatenation of heterogeneous `libx264` chunks produces **1–3 frame garbage/flash glitches** at cut seams.
+- **ALWAYS normalize every shot (`setpts=PTS-STARTPTS,fps=30,format=yuv420p`) and stitch via `filter_complex` re-encode** — using either smooth `xfade=transition=fade:duration=0.18` (subtle 5–6 frame cross-dissolve between B-roll shots) or clean frame-accurate `concat=n=N:v=1:a=0` inside `filter_complex` (single encode pass per scene, and single re-encoded/normalized final assembly).
+- Visually inspect seam frames across consecutive cuts before delivery — zero flash frames, zero black blink frames, zero abrupt strobing cuts.
+
 
 
 
