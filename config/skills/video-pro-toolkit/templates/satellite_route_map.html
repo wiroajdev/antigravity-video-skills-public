@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Kanit:wght@500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --gold: #F5C542;
+        --gold-soft: #FDE68A;
+        --crimson: #E84A3C;
+        --river: #38BDF8;
+        --ink: #FFFFFF;
+        --ink-muted: #CBD5E1;
+        --font-display: 'Kanit', 'Noto Sans Thai', sans-serif;
+        --font-body: 'Prompt', 'Noto Sans Thai', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: __WIDTH__px;
+        height: __HEIGHT__px;
+        overflow: hidden;
+        background: #141B12;
+        font-family: var(--font-display);
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #mapCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .vignette-top {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 440px;
+        background: linear-gradient(180deg, rgba(8, 12, 8, 0.88) 0%, rgba(8, 12, 8, 0.56) 52%, rgba(8, 12, 8, 0) 100%);
+        pointer-events: none;
+        z-index: 10;
+      }
+      .vignette-bottom {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 480px;
+        background: linear-gradient(0deg, rgba(8, 12, 8, 0.90) 0%, rgba(8, 12, 8, 0.50) 55%, rgba(8, 12, 8, 0) 100%);
+        pointer-events: none;
+        z-index: 10;
+      }
+      /* Chapter Header (TikTok Safe Zone: y >= 224px) */
+      .chapter-hud {
+        position: absolute;
+        top: 224px;
+        left: 48px;
+        right: 120px;
+        z-index: 30;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .chapter-eyebrow {
+        font-family: var(--font-body);
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--gold);
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        margin-bottom: 4px;
+      }
+      .chapter-title {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.18;
+        color: #FFFFFF;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+      }
+      .brand-tag {
+        text-align: right;
+        opacity: 0.85;
+      }
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: #FFFFFF;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      }
+      .brand-sub {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        color: var(--gold-soft);
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      }
+
+      /* Big Stat Callout */
+      .stat-overlay {
+        position: absolute;
+        top: 344px;
+        left: 48px;
+        right: 48px;
+        text-align: center;
+        z-index: 32;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .stat-value {
+        font-family: var(--font-display);
+        font-size: 86px;
+        font-weight: 800;
+        line-height: 1.04;
+        color: var(--gold);
+        -webkit-text-stroke: 3px rgba(10, 14, 10, 0.88);
+        paint-order: stroke fill;
+        filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85));
+      }
+      .stat-value.danger {
+        color: #F87171;
+      }
+      .stat-sub {
+        margin-top: 6px;
+        font-family: var(--font-body);
+        font-size: 27px;
+        font-weight: 600;
+        color: #FFFFFF;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+      }
+
+      /* Elevation Profile Panel */
+      .elev-panel {
+        position: absolute;
+        top: 348px;
+        left: 48px;
+        right: 48px;
+        z-index: 32;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .elev-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .elev-title {
+        font-family: var(--font-body);
+        font-size: 26px;
+        font-weight: 600;
+        color: #F8FAFC;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+      }
+      .elev-readout {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--gold);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+      }
+      #elevSvg {
+        width: 100%;
+        height: 150px;
+        overflow: visible;
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
+      }
+
+      /* Polaroid Photo Callout Cards */
+      .polaroid-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 35;
+        pointer-events: none;
+      }
+      .polaroid-card {
+        position: absolute;
+        width: 390px;
+        background: #F8F7F2;
+        padding: 14px 14px 18px 14px;
+        border-radius: 4px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.35);
+        opacity: 0;
+        transform-origin: center center;
+      }
+      .polaroid-img-wrap {
+        width: 100%;
+        height: 230px;
+        overflow: hidden;
+        background: #1E293B;
+        position: relative;
+      }
+      .polaroid-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .polaroid-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #1E3A2F 0%, #0F172A 100%);
+        color: var(--gold-soft);
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 700;
+        padding: 18px;
+        text-align: center;
+      }
+      .polaroid-cap {
+        margin-top: 12px;
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.2;
+      }
+      .polaroid-sub {
+        margin-top: 2px;
+        font-family: var(--font-body);
+        font-size: 19px;
+        font-weight: 500;
+        color: #4B5563;
+        line-height: 1.25;
+      }
+
+      /* Scale Bar & North Compass (Bottom Right Safe Zone) */
+      .scale-hud {
+        position: absolute;
+        bottom: 392px;
+        right: 112px;
+        z-index: 28;
+        display: flex;
+        align-items: flex-end;
+        gap: 18px;
+        pointer-events: none;
+      }
+      .scale-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .scale-label {
+        font-family: var(--font-body);
+        font-size: 22px;
+        font-weight: 600;
+        color: #F8FAFC;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+        margin-bottom: 5px;
+      }
+      .scale-bar {
+        height: 10px;
+        border-left: 3px solid #FFFFFF;
+        border-right: 3px solid #FFFFFF;
+        border-bottom: 3px solid #FFFFFF;
+        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
+      }
+      .compass-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.95));
+      }
+      .compass-n {
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-top: 2px;
+      }
+
+      /* Outro Summary Card (Bottom Half — Save Bait) */
+      .outro-panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 46px 54px 360px 54px;
+        background: linear-gradient(180deg, rgba(10, 14, 10, 0) 0%, rgba(10, 14, 10, 0.92) 14%, rgba(8, 11, 8, 0.98) 100%);
+        z-index: 40;
+        opacity: 0;
+        transform: translateY(80px);
+        pointer-events: none;
+      }
+      .outro-heading {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--gold);
+        text-align: center;
+        margin-bottom: 24px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      }
+      .outro-list {
+        border-top: 1px solid rgba(255, 255, 255, 0.24);
+      }
+      .outro-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 20px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .outro-num {
+        font-family: var(--font-mono);
+        font-size: 38px;
+        font-weight: 700;
+        color: var(--gold);
+        min-width: 56px;
+        line-height: 1.1;
+      }
+      .outro-info {
+        flex: 1;
+      }
+      .outro-title {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 700;
+        color: #FFFFFF;
+        line-height: 1.2;
+      }
+      .outro-route {
+        font-family: var(--font-body);
+        font-size: 23px;
+        font-weight: 600;
+        color: var(--gold-soft);
+        margin-top: 3px;
+      }
+      .outro-note {
+        font-family: var(--font-body);
+        font-size: 20px;
+        color: var(--ink-muted);
+        margin-top: 2px;
+      }
+
+      /* Landscape 16:9 adjustments */
+      body.landscape .chapter-hud { top: 44px; left: 56px; right: 56px; }
+      body.landscape .stat-overlay { top: 132px; }
+      body.landscape .elev-panel { top: 140px; left: 64px; right: 52%; }
+      body.landscape .scale-hud { bottom: 42px; right: 56px; }
+      body.landscape .outro-panel { padding: 36px 96px 56px 96px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="satellite-route-map" data-start="0" data-duration="__DURATION__">
+      <canvas id="mapCanvas" width="__WIDTH__" height="__HEIGHT__"></canvas>
+      <div class="vignette-top"></div>
+      <div class="vignette-bottom"></div>
+
+      <div class="chapter-hud">
+        <div>
+          <div class="chapter-eyebrow" id="chEyebrow"></div>
+          <div class="chapter-title" id="chTitle"></div>
+        </div>
+        <div class="brand-tag" id="brandTag" style="display:none;">
+          <div class="brand-name" id="brandName"></div>
+          <div class="brand-sub" id="brandSub"></div>
+        </div>
+      </div>
+
+      <div class="stat-overlay" id="statOverlay">
+        <div class="stat-value" id="statValue"></div>
+        <div class="stat-sub" id="statSub"></div>
+      </div>
+
+      <div class="elev-panel" id="elevPanel">
+        <div class="elev-head">
+          <div class="elev-title" id="elevTitle"></div>
+          <div class="elev-readout" id="elevReadout"></div>
+        </div>
+        <svg id="elevSvg" viewBox="0 0 980 150"></svg>
+      </div>
+
+      <div class="polaroid-layer" id="polaroidLayer"></div>
+
+      <div class="scale-hud" id="scaleHud">
+        <div class="scale-box">
+          <div class="scale-label" id="scaleLabel">10 กม.</div>
+          <div class="scale-bar" id="scaleBar" style="width:120px;"></div>
+        </div>
+        <div class="compass-box">
+          <svg width="24" height="32" viewBox="0 0 24 32">
+            <polygon points="12,1 21,26 12,20 3,26" fill="#FFFFFF" />
+          </svg>
+          <div class="compass-n">N</div>
+        </div>
+      </div>
+
+      <div class="outro-panel" id="outroPanel">
+        <div class="outro-heading" id="outroHeading"></div>
+        <div class="outro-list" id="outroList"></div>
+      </div>
+    </div>
+
+    <script>
+      const PAYLOAD = __PAYLOAD_JSON__;
+      const W = PAYLOAD.width || 1080;
+      const H = PAYLOAD.height || 1920;
+      const DUR = PAYLOAD.duration || 15.0;
+      const P = PAYLOAD.props || {};
+      const T = PAYLOAD.theme || {};
+
+      if (W > H) document.body.classList.add("landscape");
+      if (T.font_display) document.documentElement.style.setProperty("--font-display", T.font_display);
+
+      // Brand watermark (optional)
+      if (P.brand && P.brand.name) {
+        document.getElementById("brandTag").style.display = "block";
+        document.getElementById("brandName").textContent = P.brand.name;
+        document.getElementById("brandSub").textContent = P.brand.sub || "";
+      }
+
+      // Basemap metadata & Web Mercator helpers
+      const BM = P.basemap || {
+        image_path: "",
+        zoom: 10,
+        origin_world_x: 0,
+        origin_world_y: 0,
+        width: 2048,
+        height: 2048,
+      };
+
+      function latLonToWorldPx(lat, lon, zoom) {
+        const clamped = Math.max(-85.05112878, Math.min(85.05112878, lat));
+        const siny = Math.sin((clamped * Math.PI) / 180);
+        const n = 256 * Math.pow(2, zoom);
+        const x = ((lon + 180) / 360) * n;
+        const y = (0.5 - Math.log((1 + siny) / (1 - siny)) / (4 * Math.PI)) * n;
+        return [x, y];
+      }
+
+      function latLonToBasePx(lat, lon) {
+        const [wx, wy] = latLonToWorldPx(lat, lon, BM.zoom);
+        return [wx - BM.origin_world_x, wy - BM.origin_world_y];
+      }
+
+      // Pre-project all routes, rivers, pins, shields, polaroids into basemap pixel space
+      const ROUTES = (P.routes || []).map((rt) => {
+        const pts = (rt.points || []).map(([lat, lon]) => latLonToBasePx(lat, lon));
+        const cumLen = [0];
+        for (let i = 1; i < pts.length; i++) {
+          const dx = pts[i][0] - pts[i - 1][0];
+          const dy = pts[i][1] - pts[i - 1][1];
+          cumLen.push(cumLen[i - 1] + Math.hypot(dx, dy));
+        }
+        return {
+          ...rt,
+          pxPts: pts,
+          cumLen,
+          totalLen: cumLen[cumLen.length - 1] || 1,
+        };
+      });
+
+      const RIVERS = (P.rivers || []).map((line) =>
+        line.map(([lat, lon]) => latLonToBasePx(lat, lon))
+      );
+
+      const PINS = (P.pins || []).map((pin) => {
+        const [bx, by] = latLonToBasePx(pin.lat, pin.lon);
+        return { ...pin, bx, by };
+      });
+
+      const SHIELDS = (P.shields || []).map((sh) => {
+        const [bx, by] = latLonToBasePx(sh.lat, sh.lon);
+        return { ...sh, bx, by };
+      });
+
+      // Build Polaroid DOM cards
+      const polLayer = document.getElementById("polaroidLayer");
+      const POLAROIDS = (P.polaroids || []).map((pol, idx) => {
+        const [bx, by] = latLonToBasePx(pol.lat, pol.lon);
+        const card = document.createElement("div");
+        card.className = "polaroid-card";
+        card.id = `polCard${idx}`;
+        const cardW = pol.width || 390;
+        const left = pol.x !== undefined ? pol.x : (idx % 2 === 0 ? 52 : W - cardW - 110);
+        const top = pol.y !== undefined ? pol.y : (H - 760);
+        const rot = pol.rot !== undefined ? pol.rot : (idx % 2 === 0 ? -2.2 : 2.0);
+        card.style.width = `${cardW}px`;
+        card.style.left = `${left}px`;
+        card.style.top = `${top}px`;
+        card.style.transform = `rotate(${rot}deg)`;
+
+        const imgHtml = pol.image
+          ? `<img src="${pol.image}" alt="" />`
+          : `<div class="polaroid-fallback">${pol.title || ""}</div>`;
+
+        card.innerHTML = `
+          <div class="polaroid-img-wrap">${imgHtml}</div>
+          <div class="polaroid-cap">${pol.title || ""}</div>
+          ${pol.sub ? `<div class="polaroid-sub">${pol.sub}</div>` : ""}
+        `;
+        polLayer.appendChild(card);
+
+        // Anchor point on card edge for leader line
+        const anchorX = left + cardW * 0.5;
+        const anchorY = top + 16;
+        return { ...pol, idx, bx, by, card, left, top, cardW, rot, anchorX, anchorY };
+      });
+
+      // Build Outro Summary Card
+      const OUTRO = P.outro || null;
+      if (OUTRO) {
+        document.getElementById("outroHeading").textContent = OUTRO.heading || "";
+        const listEl = document.getElementById("outroList");
+        (OUTRO.items || []).forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "outro-row";
+          row.innerHTML = `
+            <div class="outro-num">${it.num || ""}</div>
+            <div class="outro-info">
+              <div class="outro-title">${it.title || ""}</div>
+              ${it.route ? `<div class="outro-route">${it.route}</div>` : ""}
+              ${it.note ? `<div class="outro-note">${it.note}</div>` : ""}
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+
+      // Build Elevation Profile SVG if provided
+      const ELEV = P.elevation_chart || null;
+      let elevPathEl = null;
+      let elevDotEl = null;
+      let elevPtsSvg = [];
+      let elevProfileData = [];
+      if (ELEV) {
+        document.getElementById("elevTitle").textContent = ELEV.title || "";
+        // Grab profile from explicit array or linked route_id
+        let prof = ELEV.profile || [];
+        if (!prof.length && ELEV.route_id) {
+          const rMatch = ROUTES.find((r) => r.id === ELEV.route_id);
+          if (rMatch && rMatch.elevation_profile) prof = rMatch.elevation_profile;
+        }
+        elevProfileData = prof;
+        if (prof.length >= 2) {
+          const svg = document.getElementById("elevSvg");
+          const maxKm = prof[prof.length - 1].km || 1;
+          const minM = Math.min(...prof.map((d) => d.m));
+          const maxM = Math.max(...prof.map((d) => d.m));
+          const spanM = Math.max(100, maxM - minM);
+
+          // Horizontal reference grid lines
+          for (let g = 0; g < 3; g++) {
+            const gy = 20 + g * 50;
+            const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            ln.setAttribute("x1", "0");
+            ln.setAttribute("x2", "980");
+            ln.setAttribute("y1", String(gy));
+            ln.setAttribute("y2", String(gy));
+            ln.setAttribute("stroke", "rgba(255,255,255,0.18)");
+            ln.setAttribute("stroke-width", "1.5");
+            ln.setAttribute("stroke-dasharray", "6 6");
+            svg.appendChild(ln);
+          }
+
+          elevPtsSvg = prof.map((d) => {
+            const sx = (d.km / maxKm) * 960 + 10;
+            const sy = 132 - ((d.m - minM) / spanM) * 106;
+            return [sx, sy, d.km, d.m];
+          });
+
+          const dStr = elevPtsSvg
+            .map((pt, i) => `${i === 0 ? "M" : "L"} ${pt[0].toFixed(1)} ${pt[1].toFixed(1)}`)
+            .join(" ");
+
+          // Subtle area fill
+          const areaStr =
+            dStr +
+            ` L ${elevPtsSvg[elevPtsSvg.length - 1][0].toFixed(1)} 140 L ${elevPtsSvg[0][0].toFixed(1)} 140 Z`;
+          const areaEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          areaEl.setAttribute("d", areaStr);
+          areaEl.setAttribute("fill", "rgba(245, 197, 66, 0.14)");
+          svg.appendChild(areaEl);
+
+          elevPathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          elevPathEl.setAttribute("d", dStr);
+          elevPathEl.setAttribute("fill", "none");
+          elevPathEl.setAttribute("stroke", "#F5C542");
+          elevPathEl.setAttribute("stroke-width", "5");
+          elevPathEl.setAttribute("stroke-linecap", "round");
+          elevPathEl.setAttribute("stroke-linejoin", "round");
+          svg.appendChild(elevPathEl);
+
+          elevDotEl = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          elevDotEl.setAttribute("r", "9");
+          elevDotEl.setAttribute("fill", "#FFFFFF");
+          elevDotEl.setAttribute("stroke", "#F5C542");
+          elevDotEl.setAttribute("stroke-width", "4");
+          svg.appendChild(elevDotEl);
+        }
+      }
+
+      // Utility: sample point + tangent angle along a route at progress p in [0, 1]
+      function sampleRoute(rt, p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        const target = clamped * rt.totalLen;
+        let idx = 0;
+        while (idx < rt.cumLen.length - 2 && rt.cumLen[idx + 1] < target) idx++;
+        const segStart = rt.cumLen[idx];
+        const segEnd = rt.cumLen[idx + 1] || segStart + 1;
+        const frac = segEnd > segStart ? (target - segStart) / (segEnd - segStart) : 0;
+        const a = rt.pxPts[idx];
+        const b = rt.pxPts[Math.min(idx + 1, rt.pxPts.length - 1)];
+        const x = a[0] + (b[0] - a[0]) * frac;
+        const y = a[1] + (b[1] - a[1]) * frac;
+        const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        return { x, y, angle, idx, frac };
+      }
+
+      // Smooth cubic ease-in-out
+      function easeInOutCubic(x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      }
+
+      // Camera keyframe interpolation (lat, lon, scale)
+      const CAM_KFS = (P.camera_keyframes || []).length
+        ? P.camera_keyframes.map((kf) => {
+            const [bx, by] = latLonToBasePx(kf.lat, kf.lon);
+            return { ...kf, bx, by };
+          })
+        : [{ t: 0, lat: 18.78, lon: 98.98, scale: 1.0, bx: BM.width / 2, by: BM.height / 2 }];
+
+      function getCameraAt(t) {
+        if (CAM_KFS.length === 1 || t <= CAM_KFS[0].t) {
+          return { bx: CAM_KFS[0].bx, by: CAM_KFS[0].by, lat: CAM_KFS[0].lat, scale: CAM_KFS[0].scale || 1.0 };
+        }
+        for (let i = 0; i < CAM_KFS.length - 1; i++) {
+          const a = CAM_KFS[i];
+          const b = CAM_KFS[i + 1];
+          if (t >= a.t && t <= b.t) {
+            const raw = b.t > a.t ? (t - a.t) / (b.t - a.t) : 1;
+            const e = easeInOutCubic(Math.max(0, Math.min(1, raw)));
+            return {
+              bx: a.bx + (b.bx - a.bx) * e,
+              by: a.by + (b.by - a.by) * e,
+              lat: a.lat + (b.lat - a.lat) * e,
+              scale: (a.scale || 1.0) + ((b.scale || 1.0) - (a.scale || 1.0)) * e,
+            };
+          }
+        }
+        const last = CAM_KFS[CAM_KFS.length - 1];
+        return { bx: last.bx, by: last.by, lat: last.lat, scale: last.scale || 1.0 };
+      }
+
+      // Draw a crisp top-down 2D car icon rotated along road tangent
+      function drawTopDownCar(ctx, sx, sy, angle, isHero, bodyColor) {
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(angle);
+
+        if (isHero) {
+          // Warm golden circular halo
+          const grad = ctx.createRadialGradient(0, 0, 6, 0, 0, 44);
+          grad.addColorStop(0, "rgba(250, 204, 21, 0.72)");
+          grad.addColorStop(0.55, "rgba(245, 197, 66, 0.28)");
+          grad.addColorStop(1, "rgba(245, 197, 66, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 44, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const L = isHero ? 36 : 26;
+        const B = isHero ? 19 : 14;
+        // Shadow
+        ctx.fillStyle = "rgba(0,0,0,0.55)";
+        ctx.beginPath();
+        ctx.roundRect(-L / 2 + 2, -B / 2 + 3, L, B, 5);
+        ctx.fill();
+
+        // Car body
+        ctx.fillStyle = bodyColor || (isHero ? "#F8FAFC" : "#E2E8F0");
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = isHero ? 2.4 : 1.8;
+        ctx.beginPath();
+        ctx.roundRect(-L / 2, -B / 2, L, B, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Front windshield
+        ctx.fillStyle = "#1E293B";
+        ctx.beginPath();
+        ctx.roundRect(L * 0.06, -B * 0.36, L * 0.24, B * 0.72, 2);
+        ctx.fill();
+
+        // Rear window
+        ctx.fillStyle = "#334155";
+        ctx.beginPath();
+        ctx.roundRect(-L * 0.34, -B * 0.32, L * 0.16, B * 0.64, 2);
+        ctx.fill();
+
+        // Headlights (hero)
+        if (isHero) {
+          ctx.fillStyle = "#FEF08A";
+          ctx.fillRect(L * 0.44, -B * 0.36, 3, 4);
+          ctx.fillRect(L * 0.44, B * 0.36 - 4, 3, 4);
+        }
+        ctx.restore();
+      }
+
+      // Draw Highway Shield badge (Thai standard white with red or yellow top bar)
+      function drawHighwayShield(ctx, sx, sy, num, variant) {
+        const txt = String(num);
+        const bw = Math.max(54, txt.length * 16 + 24);
+        const bh = 44;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.shadowColor = "rgba(0,0,0,0.65)";
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 4;
+
+        // White body
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top stripe (red for main/congested, gold for bypass)
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.fillStyle = variant === "red" ? "#DC2626" : "#EAB308";
+        ctx.beginPath();
+        ctx.roundRect(-bw / 2 + 2, -bh / 2 + 2, bw - 4, 11, [5, 5, 0, 0]);
+        ctx.fill();
+
+        // Highway number
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "800 22px 'IBM Plex Mono', 'Kanit', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(txt, 0, 6);
+        ctx.restore();
+      }
+
+      // Load satellite basemap image + Polaroid images before ready
+      const satImg = new Image();
+      const loadPromises = [];
+      if (BM.image_path) {
+        loadPromises.push(
+          new Promise((res) => {
+            satImg.onload = res;
+            satImg.onerror = res;
+            satImg.src = BM.image_path;
+          })
+        );
+      }
+      POLAROIDS.forEach((pol) => {
+        const imgEl = pol.card.querySelector("img");
+        if (imgEl) {
+          loadPromises.push(
+            new Promise((res) => {
+              if (imgEl.complete) return res();
+              imgEl.onload = res;
+              imgEl.onerror = res;
+            })
+          );
+        }
+      });
+
+      const canvas = document.getElementById("mapCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function renderFrame(t) {
+        const cam = getCameraAt(t);
+        const s = cam.scale;
+
+        // Helper: basemap pixel -> screen pixel
+        function toScreen(bx, by) {
+          return [(bx - cam.bx) * s + W / 2, (by - cam.by) * s + H / 2];
+        }
+
+        // 1. Dark-graded satellite basemap
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#161E14";
+        ctx.fillRect(0, 0, W, H);
+
+        if (satImg.complete && satImg.naturalWidth > 0) {
+          ctx.save();
+          ctx.filter = P.sat_filter || "brightness(0.60) contrast(1.18) saturate(0.76)";
+          const dx = W / 2 - cam.bx * s;
+          const dy = H / 2 - cam.by * s;
+          ctx.drawImage(satImg, dx, dy, BM.width * s, BM.height * s);
+          ctx.restore();
+        }
+
+        // Subtle warm-olive atmospheric tint
+        ctx.fillStyle = "rgba(14, 22, 14, 0.14)";
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Vivid cobalt-blue rivers
+        if (RIVERS.length) {
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          RIVERS.forEach((line) => {
+            if (line.length < 2) return;
+            // Dark casing
+            ctx.beginPath();
+            line.forEach(([bx, by], i) => {
+              const [sx, sy] = toScreen(bx, by);
+              if (i === 0) ctx.moveTo(sx, sy);
+              else ctx.lineTo(sx, sy);
+            });
+            ctx.strokeStyle = "rgba(7, 24, 42, 0.72)";
+            ctx.lineWidth = Math.max(4, 3.2 * s);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#38BDF8";
+            ctx.lineWidth = Math.max(2.2, 1.8 * s);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // 3. Animated routes (congested crimson / dashed preview / glowing gold bypass)
+        ROUTES.forEach((rt) => {
+          if (rt.pxPts.length < 2) return;
+          const startT = rt.draw_start !== undefined ? rt.draw_start : 0;
+          const endT = rt.draw_end !== undefined ? rt.draw_end : DUR;
+          const fadeOut = rt.fade_out !== undefined ? rt.fade_out : DUR + 10;
+          if (t < startT - 0.05) return;
+
+          const drawProg =
+            endT > startT ? Math.max(0, Math.min(1, (t - startT) / (endT - startT))) : 1;
+          const alpha = t > fadeOut ? Math.max(0, 1 - (t - fadeOut) / 0.5) : 1;
+          if (alpha <= 0.01) return;
+
+          const isRed = rt.style === "congested" || rt.style === "red";
+          const isDashed = rt.style === "preview" || rt.dashed;
+          const mainColor = rt.color || (isRed ? "#E84A3C" : "#F5C542");
+          const glowColor = isRed ? "rgba(232, 74, 60, 0.65)" : "rgba(245, 197, 66, 0.65)";
+
+          // Build partial polyline up to drawProg
+          const targetLen = drawProg * rt.totalLen;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+
+          ctx.beginPath();
+          let first = true;
+          for (let i = 0; i < rt.pxPts.length; i++) {
+            const [sx, sy] = toScreen(rt.pxPts[i][0], rt.pxPts[i][1]);
+            if (first) {
+              ctx.moveTo(sx, sy);
+              first = false;
+            } else if (rt.cumLen[i] <= targetLen) {
+              ctx.lineTo(sx, sy);
+            } else {
+              const prevLen = rt.cumLen[i - 1];
+              const segLen = rt.cumLen[i] - prevLen;
+              const f = segLen > 0 ? (targetLen - prevLen) / segLen : 0;
+              const bx = rt.pxPts[i - 1][0] + (rt.pxPts[i][0] - rt.pxPts[i - 1][0]) * f;
+              const by = rt.pxPts[i - 1][1] + (rt.pxPts[i][1] - rt.pxPts[i - 1][1]) * f;
+              const [ex, ey] = toScreen(bx, by);
+              ctx.lineTo(ex, ey);
+              break;
+            }
+          }
+
+          if (isDashed) {
+            ctx.setLineDash([14, 12]);
+            ctx.strokeStyle = "rgba(253, 230, 138, 0.85)";
+            ctx.lineWidth = 5;
+            ctx.stroke();
+          } else {
+            // Outer bloom
+            ctx.shadowColor = glowColor;
+            ctx.shadowBlur = 18;
+            ctx.strokeStyle = "rgba(12, 16, 12, 0.90)";
+            ctx.lineWidth = 14;
+            ctx.stroke();
+
+            // Main bright stroke
+            ctx.shadowBlur = 14;
+            ctx.strokeStyle = mainColor;
+            ctx.lineWidth = 8.5;
+            ctx.stroke();
+
+            // Inner bright core
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = isRed ? "#FCA5A5" : "#FEF08A";
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // 3b. Traffic jam queue of 2D top-down cars (for congested routes)
+          if (rt.traffic_cars && rt.traffic_cars > 0) {
+            const count = rt.traffic_cars;
+            const palette = ["#F8FAFC", "#CBD5E1", "#94A3B8", "#E2E8F0"];
+            for (let c = 0; c < count; c++) {
+              const baseFrac = ((c + 0.5) / count + t * 0.012) % 0.94 + 0.03;
+              if (baseFrac <= drawProg) {
+                const pos = sampleRoute(rt, baseFrac);
+                const [sx, sy] = toScreen(pos.x, pos.y);
+                drawTopDownCar(ctx, sx, sy, pos.angle, false, palette[c % palette.length]);
+              }
+            }
+          }
+
+          // 3c. Hero moving car with warm halo (for bypass/story routes)
+          if (rt.hero_car) {
+            const carStart = rt.car_start !== undefined ? rt.car_start : startT;
+            const carEnd = rt.car_end !== undefined ? rt.car_end : endT;
+            if (t >= carStart && t <= (rt.car_hide_at || DUR + 10)) {
+              const cp = carEnd > carStart ? Math.max(0, Math.min(1, (t - carStart) / (carEnd - carStart))) : 1;
+              const pos = sampleRoute(rt, cp);
+              const [sx, sy] = toScreen(pos.x, pos.y);
+              drawTopDownCar(ctx, sx, sy, pos.angle, true, "#FFFFFF");
+            }
+          }
+        });
+
+        // 4. Pins, concentric target rings & bold white-halo Thai place labels
+        PINS.forEach((pin) => {
+          const showAt = pin.show_at !== undefined ? pin.show_at : 0;
+          const hideAt = pin.hide_at !== undefined ? pin.hide_at : DUR + 10;
+          if (t < showAt || t > hideAt) return;
+          const fadeIn = showAt <= 0 ? 1 : Math.min(1, (t - showAt) / 0.35);
+          const [sx, sy] = toScreen(pin.bx, pin.by);
+
+          ctx.save();
+          ctx.globalAlpha = fadeIn;
+
+          // Concentric target ring (if highlighted destination)
+          if (pin.ring) {
+            const pulse = 1 + 0.14 * Math.sin(t * 4.5);
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 26 * pulse, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = "rgba(245, 197, 66, 0.55)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 42 * pulse, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Pin dot
+          const dotColor = pin.color || (pin.variant === "red" ? "#E84A3C" : "#F5C542");
+          ctx.fillStyle = dotColor;
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(sx, sy, pin.size || 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Bold Thai label with heavy dark halo
+          if (pin.label) {
+            const ox = pin.label_dx || 0;
+            const oy = pin.label_dy !== undefined ? pin.label_dy : -26;
+            const fs = pin.font_size || 30;
+            ctx.font = `700 ${fs}px 'Kanit', 'Noto Sans Thai', sans-serif`;
+            ctx.textAlign = pin.align || "center";
+            ctx.textBaseline = "middle";
+            ctx.lineJoin = "round";
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = "rgba(8, 12, 8, 0.92)";
+            ctx.strokeText(pin.label, sx + ox, sy + oy);
+            ctx.fillStyle = pin.label_color || "#FFFFFF";
+            ctx.fillText(pin.label, sx + ox, sy + oy);
+
+            if (pin.sub) {
+              ctx.font = `600 20px 'Prompt', 'Noto Sans Thai', sans-serif`;
+              ctx.lineWidth = 6;
+              ctx.strokeText(pin.sub, sx + ox, sy + oy + fs * 0.85);
+              ctx.fillStyle = "#FDE68A";
+              ctx.fillText(pin.sub, sx + ox, sy + oy + fs * 0.85);
+            }
+          }
+          ctx.restore();
+        });
+
+        // 5. Highway Shields
+        SHIELDS.forEach((sh) => {
+          const showAt = sh.show_at !== undefined ? sh.show_at : 0;
+          const hideAt = sh.hide_at !== undefined ? sh.hide_at : DUR + 10;
+          if (t < showAt || t > hideAt) return;
+          const [sx, sy] = toScreen(sh.bx, sh.by);
+          ctx.save();
+          ctx.globalAlpha = showAt <= 0 ? 1 : Math.min(1, (t - showAt) / 0.3);
+          drawHighwayShield(ctx, sx, sy, sh.num, sh.variant || "gold");
+          ctx.restore();
+        });
+
+        // 6. Polaroid Photo Cards + Crisp White Leader Lines tethered to exact [lat, lon]
+        POLAROIDS.forEach((pol) => {
+          const showAt = pol.show_at !== undefined ? pol.show_at : 0;
+          const hideAt = pol.hide_at !== undefined ? pol.hide_at : DUR + 10;
+          let vis = 0;
+          if (t >= showAt && t <= hideAt) {
+            const enter = Math.min(1, (t - showAt) / 0.38);
+            const exit = hideAt < DUR ? Math.min(1, (hideAt - t) / 0.32) : 1;
+            vis = Math.max(0, Math.min(enter, exit));
+          }
+          const scaleAnim = 0.88 + 0.12 * vis;
+          pol.card.style.opacity = vis.toFixed(3);
+          pol.card.style.transform = `rotate(${pol.rot}deg) scale(${scaleAnim.toFixed(3)})`;
+
+          if (vis > 0.05) {
+            const [tx, ty] = toScreen(pol.bx, pol.by);
+            // Connect card top-center (or bottom-center if card is above target) to map point
+            const ax = pol.left + pol.cardW * 0.5;
+            const ay = ty > pol.top + 160 ? pol.top + 290 : pol.top + 14;
+            ctx.save();
+            ctx.globalAlpha = vis * 0.92;
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 2.6;
+            ctx.shadowColor = "rgba(0,0,0,0.85)";
+            ctx.shadowBlur = 6;
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+
+            // Endpoint white dot on map
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
+            ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+
+        // 7. Update Dynamic Scale Bar (true meters/px at current latitude & zoom)
+        const metersPerBasePx =
+          (156543.03392 * Math.cos((cam.lat * Math.PI) / 180)) / Math.pow(2, BM.zoom);
+        const metersPerScreenPx = metersPerBasePx / Math.max(0.05, s);
+        const niceKmSteps = [1, 2, 5, 10, 20, 40, 50, 100, 200];
+        let chosenKm = 10;
+        let barW = 120;
+        for (const km of niceKmSteps) {
+          const px = (km * 1000) / metersPerScreenPx;
+          if (px >= 76 && px <= 210) {
+            chosenKm = km;
+            barW = Math.round(px);
+            break;
+          }
+        }
+        document.getElementById("scaleLabel").textContent = `${chosenKm} กม.`;
+        document.getElementById("scaleBar").style.width = `${barW}px`;
+
+        // 8. Chapter Header Switching
+        const chapters = P.chapters || [];
+        let activeCh = chapters[0] || { eyebrow: "", title: "" };
+        for (const ch of chapters) {
+          if (t >= (ch.at || 0)) activeCh = ch;
+        }
+        document.getElementById("chEyebrow").textContent = activeCh.eyebrow || "";
+        document.getElementById("chTitle").textContent = activeCh.title || "";
+
+        // 9. Stat Overlays
+        const stats = P.stats || [];
+        const statEl = document.getElementById("statOverlay");
+        let activeStat = null;
+        for (const st of stats) {
+          if (t >= st.start && t <= st.end) {
+            activeStat = st;
+            break;
+          }
+        }
+        if (activeStat) {
+          const enter = Math.min(1, (t - activeStat.start) / 0.35);
+          const exit = Math.min(1, (activeStat.end - t) / 0.30);
+          statEl.style.opacity = Math.max(0, Math.min(enter, exit)).toFixed(3);
+          const vEl = document.getElementById("statValue");
+          vEl.textContent = activeStat.value || "";
+          vEl.className = "stat-value" + (activeStat.variant === "danger" ? " danger" : "");
+          document.getElementById("statSub").textContent = activeStat.sub || "";
+        } else {
+          statEl.style.opacity = "0";
+        }
+
+        // 10. Elevation Profile Graph animation
+        const elevPanel = document.getElementById("elevPanel");
+        if (ELEV && elevPathEl && elevPtsSvg.length >= 2) {
+          const es = ELEV.start !== undefined ? ELEV.start : 0;
+          const ee = ELEV.end !== undefined ? ELEV.end : DUR;
+          if (t >= es && t <= ee) {
+            const enter = Math.min(1, (t - es) / 0.35);
+            const exit = ee < DUR ? Math.min(1, (ee - t) / 0.30) : 1;
+            elevPanel.style.opacity = Math.max(0, Math.min(enter, exit)).toFixed(3);
+
+            const drawDur = Math.max(0.5, (ELEV.draw_end || ee) - es);
+            const prog = Math.max(0.02, Math.min(1, (t - es) / drawDur));
+            const totalLen = elevPathEl.getTotalLength();
+            elevPathEl.style.strokeDasharray = `${totalLen}`;
+            elevPathEl.style.strokeDashoffset = `${totalLen * (1 - prog)}`;
+
+            const idxF = prog * (elevPtsSvg.length - 1);
+            const i0 = Math.floor(idxF);
+            const i1 = Math.min(elevPtsSvg.length - 1, i0 + 1);
+            const f = idxF - i0;
+            const dx = elevPtsSvg[i0][0] + (elevPtsSvg[i1][0] - elevPtsSvg[i0][0]) * f;
+            const dy = elevPtsSvg[i0][1] + (elevPtsSvg[i1][1] - elevPtsSvg[i0][1]) * f;
+            const curKm = elevPtsSvg[i0][2] + (elevPtsSvg[i1][2] - elevPtsSvg[i0][2]) * f;
+            const curM = elevPtsSvg[i0][3] + (elevPtsSvg[i1][3] - elevPtsSvg[i0][3]) * f;
+            elevDotEl.setAttribute("cx", dx.toFixed(1));
+            elevDotEl.setAttribute("cy", dy.toFixed(1));
+            document.getElementById("elevReadout").textContent =
+              `${curKm.toFixed(1)} กม. • ${Math.round(curM).toLocaleString("en-US")} ม.`;
+          } else {
+            elevPanel.style.opacity = "0";
+          }
+        }
+
+        // 11. Outro Summary Card slide-up
+        if (OUTRO) {
+          const op = document.getElementById("outroPanel");
+          const os = OUTRO.start !== undefined ? OUTRO.start : DUR - 3.5;
+          if (t >= os) {
+            const p = easeInOutCubic(Math.min(1, (t - os) / 0.65));
+            op.style.opacity = p.toFixed(3);
+            op.style.transform = `translateY(${((1 - p) * 90).toFixed(1)}px)`;
+            // Hide scale bar when outro rises
+            document.getElementById("scaleHud").style.opacity = (1 - p).toFixed(3);
+          } else {
+            op.style.opacity = "0";
+            document.getElementById("scaleHud").style.opacity = "1";
+          }
+        }
+      }
+
+      // Deterministic GSAP master clock for HyperFrames frame-by-frame capture
+      const state = { t: 0 };
+      const readyPromise = Promise.all(loadPromises).then(() => {
+        renderFrame(0);
+        const tl = gsap.timeline();
+        tl.to(state, {
+          t: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: () => renderFrame(state.t),
+        });
+        window.__hfSeek = (sec) => {
+          tl.pause(sec);
+          renderFrame(sec);
+        };
+      });
+      window.__hfReady = readyPromise;
+    </script>
+  </body>
+</html>

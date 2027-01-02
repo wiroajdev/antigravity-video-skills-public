@@ -156,7 +156,7 @@ def main() -> int:
     parser.add_argument(
         "--template",
         required=True,
-        help="Template name (title_card, lower_third, callout_card, karaoke_subs, broll_overlay_beat, news_highlighter, evidence_collage, finance_chart_anim, world_geo_map, workflow_pipeline, isometric_stack, case_study_kpi_flow, screen_studio_3d, etc.) or path to .html",
+        help="Template name (title_card, lower_third, callout_card, karaoke_subs, broll_overlay_beat, news_highlighter, evidence_collage, finance_chart_anim, world_geo_map, satellite_route_map, workflow_pipeline, isometric_stack, case_study_kpi_flow, screen_studio_3d, etc.) or path to .html",
     )
     parser.add_argument(
         "--theme",
@@ -324,28 +324,52 @@ def main() -> int:
                     f"<style>:root {{ --font-display: {theme['font_display']}; }} body {{ font-family: {theme['font_display']}; }} {effect_css}</style>"
                 )
 
-    html = tpl_path.read_text(encoding="utf-8")
-    html = (
-        html.replace("__WIDTH__", str(w))
-        .replace("__HEIGHT__", str(h))
-        .replace("__DURATION__", str(payload["duration"]))
-        .replace("__PAYLOAD_JSON__", json.dumps(payload, ensure_ascii=False))
-    )
-    if extra_head_html and "</head>" in html:
-        html = html.replace("</head>", extra_head_html + "\n</head>", 1)
-
     out_path = Path(args.output).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     work_dir = Path(tempfile.mkdtemp(prefix="hf_vpt_"))
     try:
+        # Stage any local image paths inside props (e.g. satellite_route_map basemap & polaroids) into work_dir/assets
+        assets_dir = work_dir / "assets"
+        staged_idx = 0
+
+        def stage_local_asset(raw_path: Any) -> Any:
+            nonlocal staged_idx
+            if not isinstance(raw_path, str) or not raw_path.strip():
+                return raw_path
+            if raw_path.startswith(("http://", "https://", "data:", "./assets/")):
+                return raw_path
+            p_src = Path(raw_path)
+            if p_src.exists() and p_src.is_file():
+                assets_dir.mkdir(parents=True, exist_ok=True)
+                staged_idx += 1
+                dst_name = f"asset_{staged_idx}_{p_src.name}"
+                shutil.copy2(p_src, assets_dir / dst_name)
+                return f"./assets/{dst_name}"
+            return raw_path
+
+        if isinstance(props.get("basemap"), dict) and props["basemap"].get("image_path"):
+            props["basemap"]["image_path"] = stage_local_asset(props["basemap"]["image_path"])
+        for pol in props.get("polaroids", []) if isinstance(props.get("polaroids"), list) else []:
+            if isinstance(pol, dict) and pol.get("image"):
+                pol["image"] = stage_local_asset(pol["image"])
+
+        html = tpl_path.read_text(encoding="utf-8")
+        html = (
+            html.replace("__WIDTH__", str(w))
+            .replace("__HEIGHT__", str(h))
+            .replace("__DURATION__", str(payload["duration"]))
+            .replace("__PAYLOAD_JSON__", json.dumps(payload, ensure_ascii=False))
+        )
+        if extra_head_html and "</head>" in html:
+            html = html.replace("</head>", extra_head_html + "\n</head>", 1)
+
         (work_dir / "index.html").write_text(html, encoding="utf-8")
         # Copy bundled local geo data if referenced by template
         for geo_file in ("world_countries_50m.json", "world_topo_relief.jpg"):
             if geo_file in html:
                 geo_src = SCRIPT_DIR.parent / "data" / geo_file
                 if geo_src.exists():
-                    assets_dir = work_dir / "assets"
                     assets_dir.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(geo_src, assets_dir / geo_file)
         (work_dir / "hyperframes.json").write_text(
